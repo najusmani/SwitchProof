@@ -349,23 +349,32 @@ function swAdd(on) {
   swCards();
 }
 
-async function swSave() {
+let swSaving = Promise.resolve(), swTurn = 0;   // the address on its way to SwitchProof: whatever uses it waits for this
+
+/** Saves the address. One save after another, each with what the form said at that moment: a quick second change can't be overtaken by the first. */
+function swSave() {
   const msg = (text, cls) => { $('tfMsg').className = 'tf-msg ' + (cls || ''); $('tfMsg').textContent = text; if (cls === 'ok') setTimeout(() => { if ($('tfMsg').textContent === text) $('tfMsg').textContent = ''; }, 4000); };
   const host = $('tfHost').value.trim(), port = Number($('tfPort').value);
-  if (!host || !port) { msg('Fill in the address and the port.', 'bad'); return; }
-  const isNew = swAdding;
+  if (!host || !port) { msg('Fill in the address and the port.', 'bad'); return swSaving; }
+  const isNew = swAdding, turn = ++swTurn;
+  const form = { id: isNew ? null : $('tfId').value, name: $('tfName').value.trim() || host, host, port, profile: $('tfProfile').value || null, makeActive: isNew };
+  if (isNew) $('tfSave').disabled = true;   // a double click adds one switch
   msg('Saving…');
-  try {
-    targetsState = await targetsApi('/api/targets', { id: isNew ? null : $('tfId').value, name: $('tfName').value.trim() || host, host, port, profile: $('tfProfile').value || null, makeActive: isNew });
-    if (isNew) {
-      const t = activeTarget();
-      swAdd(false);
-      renderTargets();
-      if (swNewEnv === 'production') secSet('env', 'production');
-      toast(`${t.name} added`, 'ok');
-    } else renderTargets();
-    msg(isNew ? '' : 'Saved', 'ok');
-  } catch (e) { msg(e.message, 'bad'); }
+  swSaving = swSaving.then(async () => {
+    try {
+      targetsState = await targetsApi('/api/targets', form);
+      if (isNew) {
+        const t = activeTarget();
+        swAdd(false);
+        renderTargets();
+        if (swNewEnv === 'production') secSet('env', 'production');
+        toast(`${t.name} added`, 'ok');
+      } else if (turn === swTurn) renderTargets();   // else a newer change is behind it, and the form shows that one
+      msg(isNew ? '' : 'Saved', 'ok');
+    } catch (e) { msg(e.message, 'bad'); }
+    finally { if (isNew) $('tfSave').disabled = false; }
+  });
+  return swSaving;
 }
 
 function swOpen() { swFill(); swCards(); swDraw(); }
@@ -377,6 +386,7 @@ $('targetList').addEventListener('click', async (e) => {
   if (!b) return;
   if (swAdding) swAdd(false);
   if (b.dataset.id === targetsState.active) return;
+  await swSaving;
   await saveTargetFields();
   try { targetsState = await targetsApi('/api/targets/active', { id: b.dataset.id }); $('tfMsg').textContent = ''; renderTargets(); }
   catch (err) { toast(err.message, 'bad'); }
@@ -448,9 +458,11 @@ function swNoAnswer(r) {
 }
 
 async function swRun() {
+  if (swBusy) return;
+  await swSaving;   // the address may have been changed a moment ago
+  await saveTargetFields();
   const t = activeTarget();
   if (!t || swBusy) return;
-  await saveTargetFields();
   swBusy = t.id;
   const steps = CHECKS.map(name => ({ name, state: 'wait' }));
   const draw = () => { if ((activeTarget() || {}).id === t.id) swDraw(steps); };
