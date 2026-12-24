@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261112230012">
+<link rel="stylesheet" href="style.css?v=20261224200330">
 <script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 </head>
 <body class="doc-page">
@@ -59,13 +59,13 @@
   <summary>Topics</summary>
   <nav aria-label="Help topics">
     <div class="hp-grp"><p>Start</p>
-      <a href="#start">Start here</a><a href="#install">Install</a><a href="#connect">Sign in and connect</a><a href="#target">Add your switch</a><a href="#first-test">First test</a>
+      <a href="#start">Start here</a><a href="#install">Install</a><a href="#connect">Sign in and connect</a><a href="#target">Add your switch</a><a href="#check">Check the switch</a><a href="#first-test">First test</a>
     </div>
     <div class="hp-grp"><p>Screens</p>
-      <a href="#load">Load test</a><a href="#results">Load test results</a><a href="#open">Open transactions</a><a href="#uat">UAT test cases</a><a href="#uat-run">Running UAT</a><a href="#sim">Simulator</a><a href="#standin">Stand-in</a><a href="#setup">Switch setup</a>
+      <a href="#overview">Overview</a><a href="#send">Send one</a><a href="#atm">Cash machine</a><a href="#pos">Card terminal</a><a href="#uat">Test cases</a><a href="#uat-run">Running test cases</a><a href="#load">Load test</a><a href="#results">Reading a load test</a><a href="#runs">Results and evidence</a><a href="#open">Open transactions</a><a href="#sim">Simulator</a><a href="#standin">Stand-in</a><a href="#setup">Switch setup</a>
     </div>
     <div class="hp-grp"><p>Settings</p>
-      <a href="#settings">Target settings</a><a href="#sources">Sources</a><a href="#types">Your own types</a><a href="#security">PIN, chip data, MAC</a><a href="#formats">Message formats</a><a href="#money">Money checks</a>
+      <a href="#settings">Switch settings</a><a href="#sources">Sources</a><a href="#types">Your own types</a><a href="#security">PIN, chip data, MAC</a><a href="#formats">Message formats</a><a href="#money">Money checks</a>
     </div>
     <div class="hp-grp"><p>More</p>
       <a href="#cli">Command line</a><a href="#account">Plans and account</a><a href="#data">Your data</a><a href="#trouble">Troubleshooting</a><a href="#codes">Response codes</a><a href="#glossary">Glossary</a>
@@ -82,15 +82,16 @@
   <p class="hp-none" id="hpNone" hidden>No topic matches. Try another word, or write to <a href="mailto:support@switchproof.online">support@switchproof.online</a>.</p>
 
   <!-- ================= Start ================= -->
-  <section class="hp-sec" id="start" data-k="overview introduction what is getting started begin">
+  <section class="hp-sec" id="start" data-k="introduction what is getting started begin">
     <h2>Start here</h2>
     <p>SwitchProof tests your card switch with real ISO 8583 messages. The console runs in this browser. <b>SwitchProof for Windows</b>, on a PC inside your network, sends the messages and keeps your data.</p>
     <ol class="hp-start">
       <li><a href="#install"><span class="hp-n">1</span><b>Install</b><span>SwitchProof for Windows</span></a></li>
       <li><a href="#connect"><span class="hp-n">2</span><b>Connect</b><span>Pair it with this site</span></a></li>
-      <li><a href="#target"><span class="hp-n">3</span><b>Add your switch</b><span>Host, port, format</span></a></li>
-      <li><a href="#first-test"><span class="hp-n">4</span><b>First test</b><span>A sign-on, then a balance</span></a></li>
+      <li><a href="#target"><span class="hp-n">3</span><b>Add your switch</b><span>Address, port, format</span></a></li>
+      <li><a href="#first-test"><span class="hp-n">4</span><b>First test</b><span>Send one transaction</span></a></li>
     </ol>
+    <p>A label such as <span class="hp-plan">Team</span> names the plan a feature belongs to. <span class="hp-plan">1.6</span> means it needs SwitchProof 1.6 or newer on your PC: the account menu shows your version.</p>
   </section>
 
   <section class="hp-sec" id="install" data-k="download installer setup exe windows smartscreen protected update upgrade version">
@@ -109,7 +110,7 @@
       </tbody>
     </table>
     <h3 id="update">Updating</h3>
-    <p>When a new version is out, <b>Update SwitchProof</b> appears in the account menu. Run the installer it downloads: it closes SwitchProof, updates it and starts it again. Your targets, test cases and evidence are kept. If this site needs a newer version than yours, it shows <b>Update SwitchProof</b> before anything else and carries on by itself once the new one is running.</p>
+    <p>When a new version is out, <b>Update SwitchProof</b> appears in the account menu. Run the installer it downloads: it closes SwitchProof, updates it and starts it again. Your switches, test cases and evidence are kept. If this site needs a newer version than yours, it shows <b>Update SwitchProof</b> before anything else and carries on by itself once the new one is running.</p>
   </section>
 
   <section class="hp-sec" id="connect" data-k="sign in login password pair pairing code allow local network loopback blocked agent not answering disconnect">
@@ -117,7 +118,7 @@
     <ol class="hp-steps">
       <li>Sign in with your email, or <b>Create an account</b>.</li>
       <li>On <b>Connect your agent</b>, press <b>Connect</b>. If the browser asks whether this site can reach apps on this device, choose <b>Allow</b>.</li>
-      <li>The console opens. Your switch shows top right, under <b>Target</b>.</li>
+      <li>The console opens on the <a href="#overview">Overview</a>.</li>
     </ol>
     <h3>If something goes wrong</h3>
     <dl class="hp-fix">
@@ -129,135 +130,142 @@
     </dl>
   </section>
 
-  <section class="hp-sec" id="target" data-k="target switch host ip port add edit remove test reachable targets.json environment uat production">
+  <section class="hp-sec" id="target" data-k="switches switch target host ip address port add edit remove environment uat test production live red bar type the name">
     <h2>Add your switch</h2>
-    <p>A <b>target</b> is one switch: its address, port and message format. Keep one per environment, such as UAT and production.</p>
+    <p>Everything about a switch is on one screen, <b>Switches</b>. Keep one per environment, such as UAT and production.</p>
     <ol class="hp-steps">
-      <li>Click <b>Target</b>, top right.</li>
-      <li>Fill in <b>Name</b>, <b>IP / host</b> and <b>Port</b>.</li>
-      <li>Pick the <b>Message format</b> your switch speaks: see <a href="#formats">Message formats</a>.</li>
-      <li>Press <b>Test</b>. It shows <i>reachable</i> and how long the connection took, or why it failed.</li>
-      <li>Press <b>Add target</b>, then click it in the list to use it.</li>
+      <li>Open <b>Switches</b> and press <b>Add a switch</b>.</li>
+      <li><b>Where is it?</b> A name, its address as this PC reaches it, and its port.</li>
+      <li><b>How does it speak?</b> Pick the <b>Message format</b>: see <a href="#formats">Message formats</a>.</li>
+      <li><b>Which card and account?</b> A test card and an account that may be used for tests.</li>
+      <li>Press <b>Check</b>. It tries the switch step by step and says what to change: see <a href="#check">Check the switch</a>.</li>
     </ol>
     <table class="doc-tbl">
       <thead><tr><th>Setting</th><th>What it is</th><th>Example</th></tr></thead>
       <tbody>
         <tr><td>Name</td><td>What you call this switch</td><td>UAT switch</td></tr>
-        <tr><td>IP / host</td><td>The switch's address, as this PC reaches it</td><td>10.20.30.40</td></tr>
+        <tr><td>Address</td><td>The switch's IP address or host name</td><td>10.20.30.40</td></tr>
         <tr><td>Port</td><td>The port the switch listens on for acquirer traffic</td><td>2100</td></tr>
-        <tr><td>Message format</td><td>How the switch writes ISO 8583</td><td>FLEXCUBE (ISO 8583:1987)</td></tr>
+        <tr><td>For testing · Production</td><td>Marks a switch with real accounts</td><td>For testing</td></tr>
       </tbody>
     </table>
-    <figure class="hp-fig"><img src="help-target.webp" width="520" height="381" loading="lazy" alt="The Switch targets list with one target, UAT switch at 127.0.0.1 port 8592, and the form to add a target: name, IP or host, port and message format."><figcaption>The target list, top right. Test data throughout this guide.</figcaption></figure>
-    <p>Each target in the list has buttons to <b>test</b> its connection, set up its <b>bank database</b> (<a href="#money">Money checks</a>), <b>edit</b> it or <b>remove</b> it. Each target also keeps its own <a href="#settings">settings</a>, <a href="#sources">sources</a>, <a href="#security">keys</a> and <a href="#roles">account roles</a>: switching target switches all of them.</p>
+    <figure class="hp-fig"><img src="help-switches.webp" width="1280" height="900" loading="lazy" alt="The Switches screen for a switch named UAT switch: name, address and port, testing or production, the message format, and at the right the check with all five steps passed."><figcaption>One switch and its check. Test data throughout this guide.</figcaption></figure>
+    <h3 id="production">A production switch</h3>
+    <p>Choose <b>Production</b> for a switch with real accounts. The top bar turns red, and nothing is sent to it until you type its name. A switch with <i>prod</i>, <i>production</i> or <i>live</i> in its name is treated the same way until you choose. With SwitchProof 1.6 the choice is saved with the switch, and the <a href="#cli">command line</a> asks for <code>--production</code>; with older versions it is kept in this browser only.</p>
+    <p>Each switch keeps its own <a href="#settings">settings</a>, <a href="#sources">sources</a>, <a href="#security">keys</a> and <a href="#roles">account roles</a>. Click a switch at the top of the screen to use it. <b>Remove this switch</b> is at the bottom.</p>
+  </section>
+
+  <section class="hp-sec" id="check" data-k="check connection test reachable reached secure tls sign on signed on card works account found nobody answers ready to test">
+    <h2>Check the switch</h2>
+    <p><b>Check</b>, at the right of <b>Switches</b>, goes through five steps and stops at the first problem, with a button that takes you to the setting to change.</p>
+    <table class="doc-tbl">
+      <thead><tr><th>Step</th><th>What it does</th><th>If it fails</th></tr></thead>
+      <tbody>
+        <tr><td>Reached</td><td>Connects to the address and port</td><td>Address, port, VPN or firewall</td></tr>
+        <tr><td>Secure</td><td>Checks the certificate, when TLS is on. Without TLS it says <i>Not encrypted</i></td><td>TLS on or off, or the certificate fingerprint</td></tr>
+        <tr><td>Signed on</td><td>Sends a sign-on (0800) and reads the answer</td><td>Usually the message format</td></tr>
+        <tr><td>Card works</td><td>Asks a balance with your test card, and the PIN if you send one</td><td>The card, the PIN or its key</td></tr>
+        <tr><td>Account found</td><td>The same answer for your test account</td><td>The account number</td></tr>
+      </tbody>
+    </table>
+    <p>It moves no money. On a <a href="#production">production switch</a> it asks for the switch's name before the sign-on. When you change a setting it uses, check again.</p>
   </section>
 
   <section class="hp-sec" id="first-test" data-k="first test sign on signon 0800 0810 echo balance inquiry try">
     <h2>Send a first test</h2>
     <ol class="hp-steps">
-      <li><b>Load test</b>, step 01: pick <b>Sign On</b>. It needs no account.</li>
-      <li>Step 03: set <b>Executions</b> to 1.</li>
-      <li>Press <b>Run test</b>. A working switch answers with a network response (0810): <i>Approved 1</i>.</li>
-      <li>Now pick <b>Balance Inquiry</b>, paste one test account under step 02, and run again.</li>
+      <li>In <b>Switches</b>, press <b>Check</b> until it says <i>Ready to test</i>.</li>
+      <li>Open <b>Send one</b>, pick <b>Balance</b> and press <b>Send</b>.</li>
+      <li>Then try <b>Withdraw</b> with a small amount, and press <b>Reverse it</b> to give it back.</li>
     </ol>
     <p>No answer? See <a href="#trouble">Troubleshooting</a>.</p>
   </section>
 
   <!-- ================= Screens ================= -->
-  <section class="hp-sec" id="load" data-k="load test performance stress tps throughput bundle preset balance-neutral atm day pos day data set csv rows executions over seconds ramp-up at once concurrency burst run abort">
-    <h2>Load test</h2>
-    <p>Send many messages at a set pace and see how your switch copes.</p>
+  <section class="hp-sec" id="overview" data-k="overview home left before sign-off checklist top bar find search plain technical detail iso fields menu rrn">
+    <h2>Overview</h2>
+    <p>What is left before sign-off on the switch you picked, one line for each part: the switch answers, the test cases pass, the load test holds, no transaction is left open, and the evidence is signed. The button on each line does the next thing.</p>
+    <p><b>Sign-off</b> opens when the other four are done and every case passed in one run. With two or more runs, a small chart shows how many cases passed each time, and what was fixed or broke since.</p>
+    <figure class="hp-fig"><img src="help-overview.webp" width="1280" height="800" loading="lazy" alt="The Overview with two things left before sign-off: the switch answers, nine of ten test cases pass, the load test held, and some transactions are still open."><figcaption>What is left, and the button for each.</figcaption></figure>
+    <h3 id="bar">The bar at the top</h3>
+    <table class="doc-tbl">
+      <tbody>
+        <tr><td>Your switch</td><td>Its name and when it last answered. SwitchProof never sends a message by itself to find out. Click it for <b>Switches</b></td></tr>
+        <tr><td>Find</td><td>Type an RRN, a test case or the name of a setting, and go straight to it</td></tr>
+        <tr><td>Plain · Technical</td><td><b>Technical</b> adds message types, fields and codes to every screen, such as <code>0200</code>, <code>F39</code> and <code>F4</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="hp-sec" id="send" data-k="send one transaction form withdraw purchase balance transfer deposit refund amount account card reverse settle save test case sent today atm pos cash machine terminal">
+    <h2>Send one transaction</h2>
+    <p>One message, one answer, in words. Use the form, or the drawn cash machine and card terminal.</p>
     <ol class="hp-steps">
-      <li><b>01 Transaction</b>: one type, or a <b>Bundle</b> that mixes several types in the shares you set. <b>Your types</b> adds your own (<a href="#types">Your own types</a>).</li>
-      <li><b>02 Data set</b>: the accounts to use, one row per message. Drop a CSV or paste rows. <b>Template</b> gives the columns for the type.</li>
-      <li><b>03 Load profile</b>: how many, and how fast.</li>
-      <li><b>04 Message defaults</b>: the amount, currency, terminal, institutions and card used when a row leaves them blank (<a href="#settings">Target settings</a>).</li>
-      <li>Press <b>Run test</b>. <b>Abort</b> stops it. Then read the <a href="#results">results</a>.</li>
+      <li>Pick what to do: <b>Withdraw</b>, <b>Purchase</b>, <b>Balance</b>, <b>Transfer</b>, <b>Deposit</b>, <b>Refund</b> or one of the others.</li>
+      <li>Complete the sentence: the amount and currency, the account, the card.</li>
+      <li>Press <b>Send</b>.</li>
     </ol>
-    <h3 id="bundle">Bundles and presets <span class="hp-plan">Team</span></h3>
-    <p>Click types to add them to the bundle, set each one's share, and choose what follows an approval: <b>No follow-up</b>, <b>Reverse after approval</b> or <b>Settle after approval</b>. The presets fill a bundle for you:</p>
     <table class="doc-tbl">
+      <thead><tr><th>Then</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td>Balance-neutral</td><td>Every money-moving message is reversed straight after approval, so accounts end where they started</td></tr>
-        <tr><td>ATM day</td><td>Withdrawals, balance inquiries, mini statements and a few transfers</td></tr>
-        <tr><td>POS day</td><td>Purchases (settled), cash advances, offline purchases and refunds</td></tr>
+        <tr><td>Reverse it · Settle it</td><td>Gives the money back, or takes a held amount for good</td></tr>
+        <tr><td>Save as a test case</td><td>Keeps it with the answer you got as the answer to expect</td></tr>
+        <tr><td>Send 1,000 of these</td><td>Opens the <a href="#load">load test</a> with this transaction (200 on the Free plan)</td></tr>
+        <tr><td>Sent today</td><td>The last twelve. Click one to see it again</td></tr>
       </tbody>
     </table>
-    <h3 id="data-set">Data set</h3>
-    <table class="doc-tbl">
-      <thead><tr><th>Type</th><th>Columns</th></tr></thead>
-      <tbody>
-        <tr><td>Withdrawal, purchase, refund, deposit, cash advance, offline purchase</td><td><code>from_account,amount,currency</code></td></tr>
-        <tr><td>Transfer, bill payment</td><td><code>from_account,to_account,amount,currency</code></td></tr>
-        <tr><td>Balance inquiry, mini statement</td><td><code>from_account</code></td></tr>
-        <tr><td>Sign on</td><td>None</td></tr>
-      </tbody>
-    </table>
-    <p>The header row is optional. Comma, semicolon or tab. Currency as <code>840</code> or <code>USD</code>. Example row: <code>000123456001,20.00,USD</code>.</p>
-    <h3 id="load-profile">Load profile</h3>
-    <table class="doc-tbl">
-      <thead><tr><th>Setting</th><th>What it does</th><th>Example</th></tr></thead>
-      <tbody>
-        <tr><td>Executions</td><td>Messages in total</td><td>600</td></tr>
-        <tr><td>Over (seconds)</td><td>Spread them over this long. 0 = a burst, as fast as possible</td><td>60 = 10 a second</td></tr>
-        <tr><td>Ramp-up (seconds)</td><td>The rate climbs from zero to full over this long, then holds</td><td>10</td></tr>
-        <tr><td>At once</td><td>Messages waiting for their reply at the same moment. Each one is a connection to the switch</td><td>20</td></tr>
-        <tr><td>Match executions to uploaded rows</td><td>One message per row of the data set</td><td>On</td></tr>
-      </tbody>
-    </table>
-    <p>The rate you'll get shows next to the heading, such as <i>≈ 10 tx/s</i>. The Free plan runs up to 200 messages, 5 at once.</p>
-  </section>
+    <p>With <b>Technical</b> on, both messages show field by field.</p>
 
-  <section class="hp-sec" id="results" data-k="results latency percentile p95 p99 median half slowest per second chart response codes errors recent transactions switch report pace not sent at the pace asked csv">
-    <h2>Load test results</h2>
-    <figure class="hp-fig"><img src="help-results.webp" width="740" height="705" loading="lazy" alt="Results of 300 withdrawals over 30 seconds: 270 approved, 30 declined, no errors, 10 a second, half within 38 ms, 95% within 47 ms, 99% within 53 ms, slowest 59 ms; the throughput chart; response codes 00 and 61."><figcaption>300 withdrawals against the simulator: 30 declined by one of its rules (61).</figcaption></figure>
+    <h3 id="atm">The cash machine</h3>
+    <p>Press <b>ATM</b>. Put the card in, enter the PIN if the switch uses one, and withdraw, pay in, ask the balance or a mini statement, as a customer would. Each choice sends the real message. <b>What the switch saw</b> lists them, and compares the cash given with what left the account.</p>
+    <figure class="hp-fig"><img src="help-atm.webp" width="1280" height="1060" loading="lazy" alt="The drawn cash machine after a withdrawal of 100.00 USD of which only 40.00 came out, and beside it the withdrawal, the reversal of 60.00, and the check that cash given and money off the account match."><figcaption>Only part of the cash came out: the rest goes back to the account.</figcaption></figure>
     <table class="doc-tbl">
-      <thead><tr><th>Tile</th><th>Means</th></tr></thead>
+      <thead><tr><th>What goes wrong</th><th>What the machine does</th></tr></thead>
       <tbody>
-        <tr><td>Sent · Completed</td><td>Messages sent, and those finished (answered or failed)</td></tr>
-        <tr><td>Approved · Declined</td><td>By the response code: see <a href="#codes">Response codes</a></td></tr>
-        <tr><td>Errors</td><td>No usable answer: see <a href="#errors">the kinds of error</a></td></tr>
-        <tr><td>Per second</td><td>Messages sent per second</td></tr>
-        <tr><td>Half within · 95% within · 99% within</td><td>Half, 95 and 99 of every 100 answers came within this time, from request to reply</td></tr>
-        <tr><td>Slowest</td><td>The slowest answer of the run</td></tr>
+        <tr><td>No cash comes out</td><td>Reverses the whole withdrawal</td></tr>
+        <tr><td>Only part comes out <span class="hp-plan">1.6</span></td><td>Reverses the part that stayed in the machine</td></tr>
+        <tr><td>The answer gets lost</td><td>Reverses, because it can't know whether the money moved</td></tr>
       </tbody>
     </table>
-    <p><b>Not sent at the pace asked</b> means SwitchProof itself ran short of free connections, so the switch isn't to blame for the slow pace. Press <b>Use N at once</b> (or raise <b>At once</b>) and run again.</p>
-    <table class="doc-tbl">
-      <tbody>
-        <tr><td>By transaction type</td><td>For a bundle: each type and its follow-ups, with their own counts and times</td></tr>
-        <tr><td>Throughput &amp; latency</td><td>Sent per second and answer time, second by second, for the whole run</td></tr>
-        <tr><td>Response codes</td><td>How many answers carried each code</td></tr>
-        <tr><td>Errors</td><td>Messages with no usable answer, by kind</td></tr>
-        <tr><td>Recent transactions</td><td>The newest 200, with type, RRN, accounts, amount, result and time</td></tr>
-        <tr><td>Switch report</td><td>Every request and response of the run, field by field</td></tr>
-        <tr><td>Money trail · Check money side</td><td>What each transaction did to the money: see <a href="#money">Money checks</a></td></tr>
-      </tbody>
-    </table>
-  </section>
 
-  <section class="hp-sec" id="open" data-k="open transactions settle completion 0220 reverse reversal 0400 authorization pending export csv remove">
-    <h2>Open transactions</h2>
-    <p>Approved financial transactions land here, below the results, so you can finish them.</p>
+    <h3 id="pos">The card terminal</h3>
+    <p>Press <b>POS</b>. Choose <b>Sale</b> or <b>Refund</b>, type the amount, press the green key, then <b>Tap</b>, <b>Insert</b> or <b>Swipe</b>. A small tap (up to 50.00 in USD) asks for no PIN. <b>Void it</b> takes a sale back. When only part is approved, <b>Pay the rest</b> asks for the remainder.</p>
+    <table class="doc-tbl">
+      <thead><tr><th>What goes wrong</th><th>What the terminal does</th></tr></thead>
+      <tbody>
+        <tr><td>The answer gets lost</td><td>Reverses the sale</td></tr>
+        <tr><td>The chip can't be read <span class="hp-plan">1.6</span></td><td>Asks you to swipe instead, and tells the switch it is a fallback</td></tr>
+      </tbody>
+    </table>
     <ul>
-      <li><b>Settle</b> sends a completion (0220) for an authorization. The settle amount can differ from the authorized one.</li>
-      <li><b>Reverse</b> sends a reversal (0400) with the original RRN.</li>
-      <li><b>Select…</b> picks rows: all shown, authorizations, or those older than 15 minutes. Then <b>Settle selected</b> or <b>Reverse selected</b>.</li>
-      <li><b>Remove from list</b> drops rows without sending anything. <b>Export CSV</b> downloads the rows shown, or the selection.</li>
-      <li>Filter by type, RRN, account or approval code.</li>
+      <li><b>PIN <span class="hp-plan">1.6</span>:</b> the PIN you type is the one that is sent, so a wrong one can be tried. It needs a test PIN and its key under <b>Switches</b>, <b>Send a PIN</b> (<a href="#security">PIN, chip data, MAC</a>). Older versions always send the switch's test PIN.</li>
+      <li><b>How the card was read <span class="hp-plan">1.6</span>:</b> goes out in field 22 (<code>071</code> tap, <code>051</code> chip, <code>901</code> swipe, <code>801</code> swipe after a failed chip) in 1987 messages, when your switch's format has that field. If nothing was sent, the terminal says so.</li>
+      <li><b>Part of the money back <span class="hp-plan">1.6</span>:</b> see <a href="#part">Reversing a part</a>.</li>
+      <li><b>Keyboard:</b> the number keys, Enter, Backspace (Clear) and Escape (Cancel) work on both machines.</li>
+      <li><b>Save as a test case</b> keeps the whole visit, reversals included. It isn't offered after a part went back, because a test case always reverses in full.</li>
     </ul>
+    <figure class="hp-fig"><img src="help-pos.webp" width="1280" height="1040" loading="lazy" alt="The drawn card terminal after a sale of 72.50 USD paid with chip and PIN: Approved on its screen, the receipt above it, and beside it the purchase as the switch saw it, with money in the till and money off the account matching."><figcaption>A sale paid with chip and PIN, and what the switch saw.</figcaption></figure>
   </section>
 
-  <section class="hp-sec" id="uat" data-k="uat test case cases new case import export template csv steps expect expected code roles @role account roles negative">
-    <h2>UAT test cases</h2>
-    <p>A test case is a short chain of steps, each with the answer you expect. Run cases against any target and keep the evidence.</p>
+  <section class="hp-sec" id="uat" data-k="uat test case cases new case import export template csv spreadsheet steps expect expected code roles @role account roles negative accept">
+    <h2>Test cases</h2>
+    <p>A test case is a short chain of steps, each with the answer you expect. The list is on the left, the case on the right, with what you expect and what you got side by side.</p>
     <ol class="hp-steps">
-      <li><b>UAT</b> tab, <b>+ New case</b>. Or <b>Import</b> a CSV: <b>Template</b> downloads the layout.</li>
-      <li>Give it a name and a scenario. A pre-condition and expected result are optional and appear on the report.</li>
-      <li>Add steps: <b>POS purchase</b>, <b>Withdrawal</b>, <b>Transfer</b>, <b>Balance</b>, <b>+ Settle</b>, <b>+ Reverse</b>.</li>
-      <li>For each step: the accounts, amount, currency and what to <b>Expect</b>.</li>
-      <li><b>Save case</b>.</li>
+      <li><b>New case</b>, or <b>Import</b> a spreadsheet: <b>More</b>, <b>Spreadsheet template</b> gives the layout. You can also press <b>Save as a test case</b> after <a href="#send">sending one</a>.</li>
+      <li><b>Add a step</b>: a withdrawal, purchase, transfer, refund or balance, or settle or reverse an earlier step. <b>Others…</b> opens the full editor.</li>
+      <li>Set the amount and the answer to <b>Expect</b> right in the step. They're saved as you go.</li>
+      <li><b>Run this case</b>.</li>
     </ol>
+    <table class="doc-tbl">
+      <thead><tr><th>On a step</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Accept 51 as right</td><td>The answer you got becomes the one to expect</td></tr>
+        <tr><td>Send this step by itself</td><td>Opens it in <b>Send one</b>, to look closer</td></tr>
+        <tr><td>Try again</td><td>Runs the case again after no answer</td></tr>
+      </tbody>
+    </table>
+    <p><b>More</b> on a case has <b>Edit everything</b>, <b>Make a copy</b> and <b>Delete</b>. <b>Need a look</b> lists the cases that failed, got no answer or changed since they ran.</p>
+    <h3 id="expect">What to expect</h3>
     <table class="doc-tbl">
       <thead><tr><th>Expect</th><th>Passes when the answer is</th></tr></thead>
       <tbody>
@@ -266,43 +274,160 @@
         <tr><td><code>!00</code></td><td>Any decline</td></tr>
       </tbody>
     </table>
+    <p>Pick a code from the list, or <b>Something else…</b> to write one. The answer must also belong to its request, whatever its code: see <a href="#errors">Wrong reply</a>.</p>
+    <h3 id="case-editor">Edit everything</h3>
     <table class="doc-tbl">
       <thead><tr><th>Step column</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td>Settle amt · Of RRN</td><td>Settle and Reverse act on the latest approved step above them, or on the RRN you enter</td></tr>
+        <tr><td>Settle amt · Of RRN</td><td>What to settle, which can be less than was held. Settle and Reverse act on the latest approved step above them, or on the RRN you enter</td></tr>
         <tr><td>Source</td><td>Whose card, which acquirer: see <a href="#sources">Sources</a></td></tr>
         <tr><td>Card</td><td>A card number for this step only</td></tr>
         <tr><td>Proc</td><td>A processing code for this step only</td></tr>
-        <tr><td>Remote</td><td>Sent with the target's remote acquirer (remote on-us)</td></tr>
+        <tr><td>Remote</td><td>Sent with the other bank's acquirer (remote on-us)</td></tr>
       </tbody>
     </table>
+    <p>The name, scenario, pre-condition and expected result appear on the report.</p>
     <h3 id="roles">Account roles</h3>
-    <p>Write <code>@ROLE</code> instead of an account number, such as <code>@SAVINGS</code>. Each target maps a role to its own account (<b>Execute</b>, <b>Account roles for this target</b>), so the same cases run on UAT and production. Negative cases need an account prepared for them, such as one with a debit freeze.</p>
-    <h3 id="uat-csv">CSV layout</h3>
+    <p>Write <code>@ROLE</code> instead of an account number, such as <code>@SAVINGS</code>. Each switch has its own account for it (<b>Switches</b>, <b>Accounts by role</b>), so the same cases run on every switch. If a role has no account yet, the screen says so before you run. Negative cases need an account prepared for them, such as one with a debit freeze.</p>
+    <h3 id="uat-csv">Spreadsheet layout</h3>
     <p>One row per step; the case's own columns only on its first row. Importing a <code>case_id</code> that exists replaces that case.</p>
     <pre class="doc-code">case_id,case_name,category,description,precondition,expected_result,step,action,from_account,to_account,amount,currency,settle_amount,of_rrn,card,remote,processing_code,expected_code,note
 TC-102,Transfer then reverse,,,,,1,TRANSFER,000123456001,000123456002,9.00,840,,,,,,00,
 TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
   </section>
 
-  <section class="hp-sec" id="uat-run" data-k="run uat execute tester report pdf evidence csv bank sheet run history uat-runs pass fail check money again watermark">
-    <h2>Running UAT</h2>
+  <section class="hp-sec" id="uat-run" data-k="run uat execute stop tester report pdf evidence csv bank sheet run history uat-runs pass fail check money again watermark not run">
+    <h2>Running test cases</h2>
     <ol class="hp-steps">
-      <li>Tick cases on the left, or <b>All</b>. Filter by id, name or action.</li>
-      <li><b>Tester</b>: the name on the report.</li>
-      <li>Press <b>Run selected</b>. Each step shows the answer against what you expected: pass or fail.</li>
+      <li><b>Tested by</b>: the name on the evidence.</li>
+      <li>Press <b>Run all</b>, or tick some cases first and press <b>Run chosen</b>.</li>
+      <li><b>Stop</b> <span class="hp-plan">1.6</span> ends the run after the message on its way. What was not run says so, and the run can't pass for sign-off.</li>
+      <li>Every run is kept under <a href="#runs">Results</a>.</li>
     </ol>
-    <figure class="hp-fig"><img src="help-uat.webp" width="1280" height="900" loading="lazy" alt="The UAT screen: test cases on the left; on the right, a finished run with all 11 cases passed and one case opened to show each step's RRN, accounts, amount, expected code and actual code."><figcaption>Cases on the left; a finished run on the right, with one case opened to its steps.</figcaption></figure>
+    <figure class="hp-fig"><img src="help-uat.webp" width="1280" height="800" loading="lazy" alt="Test cases: nine of ten pass; the list at the left, and at the right the case that needs a look, with what each step expected and what came back."><figcaption>The case that needs a look, with what was expected and what came back.</figcaption></figure>
+    <p>The evidence shows each message as it was sent, with the chip data and MAC. Card numbers are masked, and a PIN, a PIN block or track data is never kept. A <b>Reverse</b> step after a step that got no answer takes that transaction back.</p>
+    <p>The Free plan runs up to 10 cases at a time, and its reports carry a <i>Free</i> watermark.</p>
+  </section>
+
+  <section class="hp-sec" id="load" data-k="load test performance stress tps throughput quick check normal day payday find the limit mix bundle preset atm day pos day balance neutral rows count rate over seconds ramp-up at once concurrency run stop limit 95%">
+    <h2>Load test</h2>
+    <p>Pick a goal, press <b>Run</b>, and read the answer first: <i>The switch kept up</i>, or what went wrong and when.</p>
     <table class="doc-tbl">
+      <thead><tr><th>Goal</th><th>Starts as</th></tr></thead>
       <tbody>
-        <tr><td>Open report</td><td>The printable report: print it to PDF for sign-off</td></tr>
-        <tr><td>Evidence CSV</td><td>Every step: message type, RRN, the code expected and the code received, time taken, and the money check</td></tr>
-        <tr><td>Bank sheet CSV</td><td>One row per case, in the bank's test-sheet columns</td></tr>
-        <tr><td>Check money again</td><td>FLEXCUBE can post minutes after the switch approves: look again now (<a href="#money">Money checks</a>)</td></tr>
-        <tr><td>Run history</td><td>Every run, saved in <code>uat-runs</code> in your data folder. Click one to open it</td></tr>
+        <tr><td>Quick check</td><td>100 transactions, 5 a second</td></tr>
+        <tr><td>Normal day <span class="hp-plan">Team</span></td><td>12,000 transactions, 40 a second</td></tr>
+        <tr><td>Payday <span class="hp-plan">Team</span></td><td>36,000 transactions, 120 a second</td></tr>
+        <tr><td>Find the limit <span class="hp-plan">Team</span></td><td>10 a second, then faster every 30 seconds up to 250, until 95% take longer than your limit</td></tr>
       </tbody>
     </table>
-    <p>The Free plan runs up to 10 cases at a time, and its reports carry a <i>Free</i> watermark.</p>
+    <ol class="hp-steps">
+      <li>Change the numbers in the sentence: how many, how many a second, and the time 95% must answer within. Your numbers are kept for each goal.</li>
+      <li>Choose what to send. <b>Add a type</b> mixes several <span class="hp-plan">Team</span>.</li>
+      <li>Fill in the account, or press <b>Use a file of accounts</b>.</li>
+      <li><b>Run</b>. The line beside it says how long it takes and how much money it moves. <b>Stop</b> ends it early.</li>
+    </ol>
+    <h3 id="bundle">Mixes <span class="hp-plan">Team</span></h3>
+    <p>Click a type to add it, set each one's share, and choose what follows an approval: leave it, reverse it or settle it. <b>More settings</b> has ready-made mixes:</p>
+    <table class="doc-tbl">
+      <tbody>
+        <tr><td>ATM day</td><td>Withdrawals, balance inquiries, mini statements and a few transfers</td></tr>
+        <tr><td>POS day</td><td>Purchases (settled), cash advances, offline purchases and refunds</td></tr>
+        <tr><td>Balances end as they began</td><td>Every money-moving message is reversed straight after approval</td></tr>
+      </tbody>
+    </table>
+    <h3 id="data-set">A file of accounts</h3>
+    <p>One row per message, taken in turn. Drop a CSV or paste rows. <b>Template</b> gives the columns for the type.</p>
+    <table class="doc-tbl">
+      <thead><tr><th>Type</th><th>Columns</th></tr></thead>
+      <tbody>
+        <tr><td>Withdrawal, purchase, refund, deposit, cash advance, offline purchase</td><td><code>from_account,amount,currency</code></td></tr>
+        <tr><td>Transfer, bill payment</td><td><code>from_account,to_account,amount,currency</code></td></tr>
+        <tr><td>Balance inquiry, mini statement</td><td><code>from_account</code></td></tr>
+      </tbody>
+    </table>
+    <p>The header row is optional. Comma, semicolon or tab. Example row: <code>000123456001,20.00,USD</code>. <b>Send each row once</b> sends as many messages as there are rows.</p>
+    <p id="currencies">Any ISO 4217 currency, as letters or digits: <code>USD</code> or <code>840</code>. Amounts are sent in the currency's own decimals: 1.250 KWD, 1000 JPY. An amount with more decimals than its currency has is marked, not rounded. SwitchProof 1.5.0 and older get this wrong for currencies with three decimals or none, so the console doesn't send those with them.</p>
+    <h3 id="load-profile">More settings</h3>
+    <table class="doc-tbl">
+      <thead><tr><th>Setting</th><th>What it does</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Over, seconds</td><td>How long the run takes. A longer run is a slower one. 0 = as fast as it goes</td><td>60</td></tr>
+        <tr><td>Ramp-up, seconds</td><td>The rate climbs from zero to full over this long, then holds</td><td>10</td></tr>
+        <tr><td>Waiting at once</td><td>How many messages may wait for their reply at the same moment. Each one is a connection to the switch, unless connections are kept open. It follows from the pace unless you set it</td><td>20</td></tr>
+        <tr><td>Amount · Currency</td><td>Used where a row has none. The currency starts as the switch's own</td><td>10.00 · USD</td></tr>
+        <tr><td>Your own types</td><td>See <a href="#types">Your own transaction types</a></td><td></td></tr>
+      </tbody>
+    </table>
+    <p>The Free plan sends up to 200 messages, 5 at once.</p>
+  </section>
+
+  <section class="hp-sec" id="results" data-k="load results latency percentile p95 p99 median half slowest per second chart response codes errors every transaction switch report pace fell behind kept up csv">
+    <h2>Reading a load test</h2>
+    <p>A run passes when three things hold: 95% answered within your limit, fewer than 1 in 1,000 got no answer, and SwitchProof could keep the pace you asked for.</p>
+    <figure class="hp-fig"><img src="help-results.webp" width="1024" height="560" loading="lazy" alt="A load test that passed: The switch kept up, with 95% within the limit, all answered and the pace held; the answer time and the answers a second over the run, and the codes that came back."><figcaption>The verdict, the three checks, and the whole run second by second.</figcaption></figure>
+    <table class="doc-tbl">
+      <tbody>
+        <tr><td>Average answer time</td><td>Over the whole run, with your limit as a dashed line. Point at the chart for the numbers of a moment</td></tr>
+        <tr><td>Answered a second</td><td>How many answers came back in each second</td></tr>
+        <tr><td>What came back</td><td>How many answers carried each code: see <a href="#codes">Response codes</a></td></tr>
+        <tr><td>Answer times</td><td>With <b>Technical</b> on: half within, 95% within, 99% within and the slowest, from request to reply</td></tr>
+        <tr><td>No usable answer</td><td>By <a href="#errors">kind of error</a>. Those that may have moved money are listed under <a href="#open">Open transactions</a></td></tr>
+        <tr><td>Every transaction</td><td>For a mix, each type with its own counts and times; then the newest 200. <b>Message report</b> shows every request and response field by field. <b>Money trail</b> and <b>Check the money side</b> show what each did to the money (<a href="#money">Money checks</a>)</td></tr>
+      </tbody>
+    </table>
+    <p><b>Not sent at the pace asked</b> means SwitchProof itself ran short of free connections, so the switch isn't to blame. Press <b>Use N at once</b> and run again.</p>
+  </section>
+
+  <section class="hp-sec" id="runs" data-k="results runs history compare earlier print report evidence sign signature reviewer reviewed by seal sealed edited sha-256 tamper csv bank test sheet delete">
+    <h2>Results and evidence</h2>
+    <p><b>Results</b> lists every run, newest first: test cases and load tests. Click one for its sheet: the verdict, what changed since an earlier run, and the names.</p>
+    <figure class="hp-fig"><img src="help-evidence.webp" width="1280" height="850" loading="lazy" alt="The Results screen: runs at the left; at the right the sheet of a run in which all ten cases passed, compared with the run before, in which one had failed; not edited since the run, tested by Sam Tester and reviewed by Dana Reviewer."><figcaption>A run that passed, with its check mark, tester and reviewer.</figcaption></figure>
+    <table class="doc-tbl">
+      <tbody>
+        <tr><td>Compared with</td><td>Pick an earlier run to see what was fixed, and what fails now</td></tr>
+        <tr><td>Print</td><td>The full report of a test case run, or the sheet of a load test: print it to PDF for sign-off</td></tr>
+        <tr><td>More</td><td>Save as CSV (every step), save as a bank test sheet (one row per case), check the money side again, run these cases again, delete</td></tr>
+        <tr><td>Every step</td><td>Each step with its RRN, account, amount, what was expected and what came back</td></tr>
+      </tbody>
+    </table>
+    <h3 id="review">Reviewer <span class="hp-plan">1.6</span></h3>
+    <p>Whoever checks the run types their name under <b>Reviewed by</b> and presses <b>Sign</b>. The name and time go on the report. A run is signed once. It is a name typed on this PC, not a digital signature with an identity behind it.</p>
+    <h3 id="seal">Edited or not <span class="hp-plan">1.6</span></h3>
+    <p>Each finished run of test cases is sealed on the PC that ran it, and its sheet and report say whether the file was changed since:</p>
+    <table class="doc-tbl">
+      <tbody>
+        <tr><td>Not edited since the run</td><td>The file is as SwitchProof wrote it</td></tr>
+        <tr><td>Edited after the run</td><td>Something in it was changed by hand. It can't be signed</td></tr>
+        <tr><td>Can't be checked here</td><td>It was sealed on another PC or Windows account</td></tr>
+        <tr><td>Not sealed</td><td>It is from a version before 1.6</td></tr>
+      </tbody>
+    </table>
+    <p>Test case runs are saved in <code>uat-runs</code> in your data folder. The last twenty load tests are kept in this browser.</p>
+  </section>
+
+  <section class="hp-sec" id="open" data-k="open transactions settle completion 0220 reverse reversal 0400 authorization pending export csv remove timeout no answer in doubt partial approval part reversal field 95 reverse all">
+    <h2>Open transactions</h2>
+    <p>Under <b>Results</b>. Approved financial transactions land here, so you can finish them. So do those that got no usable answer: the switch may have posted them, so reverse them, as a terminal does after a timeout. <b>Reverse all</b> gives everything back in one go.</p>
+    <ul>
+      <li><b>Settle</b> sends a completion (0220) for an authorization. The settle amount can differ from the authorized one.</li>
+      <li><b>Reverse</b> sends a reversal (0400) with the original RRN.</li>
+      <li><b>Without an answer:</b> the approval code column says why, such as <i>No reply</i>. These can be reversed, not settled. If the switch says it never had one, remove it from the list.</li>
+      <li><b>Approved in part</b> (code 10; 002 in 1993 and 2003): the amount shown is the one approved, and that is what is settled or reversed.</li>
+      <li><b>Select…</b> picks rows: all shown, authorizations, those without an answer, or those older than 15 minutes. Then <b>Settle selected</b> or <b>Reverse selected</b>.</li>
+      <li><b>Remove from list</b> drops rows without sending anything. <b>Export CSV</b> downloads the rows shown, or the selection.</li>
+      <li>Filter by type, RRN, account or approval code.</li>
+    </ul>
+    <h3 id="part">Reversing a part <span class="hp-plan">1.6</span></h3>
+    <p>When a cash machine gives out less than was approved, only the rest goes back. The drawn <a href="#atm">cash machine</a> does this for you.</p>
+    <table class="doc-tbl">
+      <thead><tr><th>Format</th><th>What is sent</th></tr></thead>
+      <tbody>
+        <tr><td>1987, FLEXCUBE</td><td><code>0400</code> with the original amount in field 4, and what the customer keeps in field 95</td></tr>
+        <tr><td>1993, 2003</td><td><code>x420</code> with function code 401 (field 24), what the customer keeps in field 4, and the original amount in field 30</td></tr>
+      </tbody>
+    </table>
+    <p>Switches differ here: compare with your switch's specification before you rely on it. An authorization isn't reversed in part: settle it for the lower amount.</p>
   </section>
 
   <section class="hp-sec" id="sim" data-k="simulator emulator pretend switch issuer host listen port rules answers decline delay timeout no reply balances atm pos test without host">
@@ -314,11 +439,11 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
       <li><b>Balances</b>: tick <b>Keep balances</b> to give every account an opening balance that moves with what is approved.</li>
       <li>Press <b>Start simulator</b>, then point your ATM, POS or switch at this PC's address and the port.</li>
     </ol>
-    <figure class="hp-fig"><img src="help-sim.webp" width="1280" height="829" loading="lazy" alt="The simulator running on port 8592 with one rule, Over the limit, answering 61; its log of withdrawals with their answers, and the balances it keeps for each account."><figcaption>The simulator answering a load test: one rule, and balances kept.</figcaption></figure>
+    <figure class="hp-fig"><img src="help-sim.webp" width="1280" height="900" loading="lazy" alt="The simulator running on port 8594 with one rule, Over the limit, answering 61; its log of withdrawals with their answers, and the balances it keeps for each account."><figcaption>The simulator answering a load test: one rule, and balances kept.</figcaption></figure>
     <table class="doc-tbl">
       <thead><tr><th>Rule setting</th><th>Example</th></tr></thead>
       <tbody>
-        <tr><td>Answer code</td><td><code>05</code></td></tr>
+        <tr><td>Answer code</td><td><code>05</code>. With balances kept, <code>10</code> approves what is left on the account</td></tr>
         <tr><td>Message (100, 200 …)</td><td><code>200</code> = financial requests only</td></tr>
         <tr><td>Processing code starts · Card starts</td><td><code>01</code> = withdrawals · <code>400000</code> = cards of that BIN</td></tr>
         <tr><td>Account · Amount from / to</td><td>Only this account, or only amounts in this range</td></tr>
@@ -326,7 +451,8 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
         <tr><td>Don't reply at all</td><td>To test what your side does on a timeout</td></tr>
       </tbody>
     </table>
-    <p>Network messages (0800) are always approved. Advices and reversals are acknowledged unless a rule says otherwise. With balances kept, a debit beyond the available balance is declined (51), and each reply carries the balances in field 54. The log shows every message and its answer.</p>
+    <p>Network messages (0800) are always approved. Advices and reversals are acknowledged unless a rule says otherwise. The log shows every message and its answer.</p>
+    <p>With balances kept, an authorization holds the money, its settlement releases the hold and posts the final amount, a transfer credits the other account, and a reversal undoes the original once. The same message sent again gets the same answer and moves nothing. A request beyond the available balance is declined (51), and each reply carries the balances in field 54.</p>
     <p>From a script: <code>switchproof-cli simulator</code> runs it with the same settings until stopped (<a href="#cli">Command line</a>).</p>
   </section>
 
@@ -344,7 +470,7 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
       <li><b>Fully online</b>: the switch leaves stand-in. Balance inquiries check what customers now see.</li>
       <li><b>Clearing</b>: the authorizations still open are cleared, by 0220 advices or a clearing file the bank loads. Or <b>Finish without clearing</b>.</li>
     </ol>
-    <p>Reconciling reads the bank database, so set it up for the target first (<a href="#money">Money checks</a>). <b>Report</b> and <b>CSV</b> keep the evidence, <b>Problems only</b> filters the list, and <b>Rehearsals</b> lists earlier ones.</p>
+    <p>Reconciling reads the bank database, so set it up for the switch first (<a href="#money">Money checks</a>). <b>Report</b> and <b>CSV</b> keep the evidence, <b>Problems only</b> filters the list, and <b>Rehearsals</b> lists earlier ones.</p>
   </section>
 
   <section class="hp-sec" id="setup" data-k="switch setup customize customization processing code literal product life cycle stages rules hooks charges pack change pack deploy sql backup commit review upload setup read setup">
@@ -361,32 +487,42 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
   </section>
 
   <!-- ================= Settings ================= -->
-  <section class="hp-sec" id="settings" data-k="target settings message defaults amount currency terminal acquiring institution forwarding f32 f33 f41 pan card remote acquirer rotate pans connection kept open echo tls certificate fingerprint pin timeout">
-    <h2>Target settings</h2>
-    <p>Under <b>04 Message defaults</b> on the Load test screen. They're saved per target, and UAT runs use them too.</p>
+  <section class="hp-sec" id="settings" data-k="switch settings switches target settings message defaults currency terminal acquirer acquiring institution forwarding forwarder f32 f33 f41 pan card remote acquirer rotate cards connection kept open echo tls certificate fingerprint timeout more fields">
+    <h2>Switch settings</h2>
+    <p>Under <b>Switches</b>. They're saved with the switch as you type, and every screen uses them.</p>
     <table class="doc-tbl">
       <thead><tr><th>Setting</th><th>What it does</th><th>Example</th></tr></thead>
       <tbody>
-        <tr><td>Default amount · currency</td><td>Used when a row leaves them blank</td><td>10.00 · 840</td></tr>
-        <tr><td>Terminal ID</td><td>Field 41</td><td>ATM1</td></tr>
-        <tr><td>Acquiring inst.</td><td>Field 32</td><td>100001</td></tr>
-        <tr><td>Forwarding inst.</td><td>Field 33. Blank = not sent</td><td></td></tr>
-        <tr><td>Card number (PAN)</td><td>Field 2: the test card</td><td>4000000000000002</td></tr>
-        <tr><td>Remote acquirer</td><td>Sent on UAT steps marked Remote (remote on-us)</td><td></td></tr>
-        <tr><td>Check balances in UAT runs</td><td>See <a href="#money">Money checks</a></td><td>Don't check</td></tr>
-        <tr><td>Rotate PANs</td><td>Cards to take turns, one per line. Overrides the card above</td><td></td></tr>
-        <tr><td>Sources</td><td>See <a href="#sources">Sources</a></td><td></td></tr>
+        <tr><td>Test card</td><td>Field 2</td><td>4000000000000002</td></tr>
+        <tr><td>Account</td><td>The account tests start with. The first one you use is remembered here</td><td>000123456001</td></tr>
+        <tr><td>Terminal</td><td>Field 41</td><td>ATM1</td></tr>
+        <tr><td>Accounts by role</td><td>The accounts behind <code>@SAVINGS</code> and others: see <a href="#roles">Account roles</a></td><td></td></tr>
+        <tr><td>Sources</td><td>Whose card, and who acquired it: see <a href="#sources">Sources</a></td><td></td></tr>
+        <tr><td>Money checks</td><td>What happened to the account after each step: see <a href="#money">Money checks</a></td><td>Don't check</td></tr>
       </tbody>
     </table>
-    <h3 id="connection">Connection to the switch</h3>
+    <p>And under <b>More fields</b>:</p>
+    <table class="doc-tbl">
+      <thead><tr><th>Setting</th><th>What it does</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Currency</td><td>Field 49, when nothing else is chosen</td><td>USD</td></tr>
+        <tr><td>Acquirer</td><td>Field 32</td><td>100001</td></tr>
+        <tr><td>Forwarder</td><td>Field 33. Blank = not sent</td><td></td></tr>
+        <tr><td>Other bank's acquirer</td><td>For test steps marked Remote (remote on-us)</td><td></td></tr>
+        <tr><td>More test cards</td><td>One per line, used in turn by load tests instead of the test card</td><td></td></tr>
+      </tbody>
+    </table>
+    <h3 id="connection">How it speaks</h3>
     <table class="doc-tbl">
       <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td>Connections</td><td><b>One per message</b>: opened, used once, closed. <b>Kept open</b>: messages share connections that stay open, as an acquirer's link does; replies are matched by trace number</td></tr>
-        <tr><td>How many when kept open</td><td>Connections to keep. 1 for a switch that allows only one</td></tr>
-        <tr><td>Echo test seconds quiet</td><td>An echo test (0800) on a kept-open connection that has been quiet this long. No answer: the connection is opened again. Blank = no echo</td></tr>
-        <tr><td>TLS</td><td>Off: plain TCP. On: encrypted</td></tr>
-        <tr><td>Certificate fingerprint</td><td>For a switch with its own certificate: its SHA-256 fingerprint, which <b>Test</b> shows. Blank = the certificate must be trusted by this PC and name the switch's address</td></tr>
+        <tr><td>Message format</td><td>How the switch writes ISO 8583: see <a href="#formats">Message formats</a></td></tr>
+        <tr><td>Secure connection (TLS)</td><td>Off: plain TCP. On: encrypted</td></tr>
+        <tr><td>Certificate fingerprint</td><td>For a switch with its own certificate: its SHA-256 fingerprint, which <b>Check</b> shows and can fill in. Blank = the certificate must be trusted by this PC and name the switch's address</td></tr>
+        <tr><td>Keep the connection open</td><td>Off: each message opens its own connection and closes it. On: messages share connections that stay open, as an acquirer's link does; replies are matched by trace number</td></tr>
+        <tr><td>Connections kept open</td><td>How many. 1 for a switch that allows only one</td></tr>
+        <tr><td>Echo test after quiet seconds</td><td>An echo test (0800) on a kept-open connection that has been quiet this long. No answer: the connection is opened again. Blank = no echo</td></tr>
+        <tr><td>Send a PIN · Sign messages (MAC) · Send chip data</td><td>See <a href="#security">PIN, chip data and MAC</a></td></tr>
       </tbody>
     </table>
     <p>SwitchProof waits 10 seconds to connect and 40 seconds for a reply. To change the reply wait, set <code>responseTimeoutMs</code> in <code>agent.properties</code> in your data folder and restart SwitchProof.</p>
@@ -394,12 +530,12 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
 
   <section class="hp-sec" id="sources" data-k="sources source bin card acquirer on-us remote on-us off-us international abroad mcc entry mode should post gl">
     <h2>Sources</h2>
-    <p>Where transactions come from: whose card (field 2, by its BIN) and who acquired it (field 32). Pick a source per run, bundle item or UAT step. Open them under <b>Message defaults</b>, <b>Edit sources</b>.</p>
+    <p>Where transactions come from: whose card (field 2, by its BIN) and who acquired it (field 32). Set them up under <b>Switches</b>, <b>Edit sources</b>. Then pick one as the card in <b>Send one</b>, for a type in a load test, or for a step of a test case.</p>
     <table class="doc-tbl">
       <thead><tr><th>Column</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td>Kind</td><td>On-us, remote on-us, off-us, international, our card abroad, or custom</td></tr>
-        <tr><td>Card F2 · Acquirer F32 · Forwarding F33 · Terminal F41</td><td>The values this source sends. Blank = the message defaults</td></tr>
+        <tr><td>Card F2 · Acquirer F32 · Forwarding F33 · Terminal F41</td><td>The values this source sends. Blank = the switch's own</td></tr>
         <tr><td>MCC F18 · Entry F22</td><td>Merchant category and how the card was read</td></tr>
         <tr><td>Should post</td><td>To the customer's account or to a GL: what <a href="#money">money checks</a> expect</td></tr>
       </tbody>
@@ -410,11 +546,11 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
   <section class="hp-sec" id="types" data-k="your own transaction types custom type new type fields placeholders random date stan rrn test send submit for approval">
     <h2>Your own transaction types <span class="hp-plan">Team</span></h2>
     <ol class="hp-steps">
-      <li>Load test, <b>01 Transaction</b>, <b>Your types</b>, then <b>New type</b>.</li>
+      <li><b>Load test</b>, <b>More settings</b>, <b>Your own types</b>, then <b>New type</b>.</li>
       <li><b>Start from</b> the built-in type closest to yours. Give it a name, message class and processing code.</li>
       <li>Change or add <b>fields</b>. Values can hold placeholders, filled in for each message.</li>
-      <li><b>Test send to the active target</b>: <b>Send one message</b> and see the answer.</li>
-      <li><b>Save</b>. It then shows with the built-in types.</li>
+      <li><b>Test send to the switch</b>: <b>Send one message</b> and see the answer.</li>
+      <li><b>Save</b>. It then shows with the built-in types, in <b>Send one</b> too.</li>
     </ol>
     <p>Placeholders: <code>{random:8}</code> <code>{date:MMdd}</code> <code>{account}</code> <code>{to}</code> <code>{amount}</code> <code>{currency}</code> <code>{terminal}</code> <code>{stan}</code> <code>{rrn}</code> <code>{pan}</code>. Example: field 48 = <code>TKN{random:8}</code>.</p>
     <p><b>Submit for approval</b> sends the structure of your type to SwitchProof for review. If it's approved, it becomes a built-in type for everyone in a later release. Fixed values are masked (letters become A, digits 9) unless you choose to share them.</p>
@@ -422,7 +558,7 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
 
   <section class="hp-sec" id="security" data-k="pin pin block iso format 0 1 3 key kcv check value chip emv field 55 arqc cryptogram mac x9.19 x9.9 triple des cbc field 64 128 security hsm">
     <h2>PIN, chip data and MAC</h2>
-    <p>Add a PIN block, chip data and a MAC to card requests, as a real terminal does. Under <b>Message defaults</b>, <b>Security</b>, saved per target.</p>
+    <p>Add a PIN block, chip data and a MAC to card requests, as a real terminal does. Under <b>Switches</b>, <b>How does it speak?</b>, saved with the switch.</p>
     <div class="doc-box"><p><b>Test keys only.</b> SwitchProof is not an HSM: never give it production keys.</p></div>
     <table class="doc-tbl">
       <thead><tr><th>Setting</th><th>What it does</th><th>Example</th></tr></thead>
@@ -437,14 +573,15 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <ul>
       <li>After saving, only the key's <b>check value</b> (KCV) shows. Compare it with the switch's. <b>Change</b> or <b>Remove</b> a key any time.</li>
       <li>Keys are kept on this PC, protected with your Windows account.</li>
-      <li>The PIN and chip data go on card requests (authorizations and financial requests). The MAC goes on every message to this target: in field 64, or field 128 when the message has fields above 64.</li>
+      <li>On the drawn <a href="#send">cash machine and card terminal</a> you type the PIN yourself <span class="hp-plan">1.6</span>. Everywhere else the test PIN is sent.</li>
+      <li>The PIN and chip data go on card requests (authorizations and financial requests). The MAC goes on every message to this switch: in field 64, or field 128 when the message has fields above 64.</li>
       <li>The chip cryptogram is a placeholder, so a host that checks it declines. MACs on replies aren't checked yet.</li>
     </ul>
   </section>
 
   <section class="hp-sec" id="formats" data-k="message format formats iso 8583 1987 1993 2003 flexcube ebcdic ascii packed bcd bitmap length header profile">
     <h2>Message formats</h2>
-    <p>A format tells SwitchProof how your switch writes ISO 8583: text or packed digits, ASCII or EBCDIC, the bitmap, the length in front. Four are built in: FLEXCUBE, ISO 1987, ISO 1993 and ISO 2003. Make your own under <b>Target</b>, <b>New format</b>, and check it against a message from your switch before anything is sent. Saving your own formats is part of the Team plan.</p>
+    <p>A format tells SwitchProof how your switch writes ISO 8583: text or packed digits, ASCII or EBCDIC, the bitmap, the length in front. Four are built in: FLEXCUBE, ISO 1987, ISO 1993 and ISO 2003. Make your own under <b>Switches</b>, <b>New format</b>, and check it against a message from your switch before anything is sent. Saving your own formats is part of the Team plan.</p>
     <p class="hp-more"><a href="formats.html">Read the formats guide</a>: each setting, with examples.</p>
   </section>
 
@@ -452,28 +589,28 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <h2>Money checks <span class="hp-plan">Enterprise</span></h2>
     <p>Check what each transaction really did to the money, not only its response code.</p>
     <h3 id="bank-db">Bank database</h3>
-    <p>For each RRN, SwitchProof reads the switch log, the accounting entries and the amount blocks. It only reads (SELECT): use a read-only database user. The details stay on this PC. Open it from the database button on a target in the <b>Target</b> list, or from <b>Switch setup</b>.</p>
+    <p>For each RRN, SwitchProof reads the switch log, the accounting entries and the amount blocks. It only reads (SELECT): use a read-only database user. The details stay on this PC. Open it under <b>Switches</b>, <b>Money checks</b>, <b>Bank database</b>, or from <b>Switch setup</b>.</p>
     <table class="doc-tbl">
       <thead><tr><th>Setting</th><th>Example</th></tr></thead>
       <tbody>
         <tr><td>Host · Port · Service name</td><td>10.0.0.20 · 1521 · the UAT database's service</td></tr>
         <tr><td>Schema owner</td><td>The schema that owns the FLEXCUBE tables. Blank when the read-only user has synonyms for them</td></tr>
         <tr><td>User · Password</td><td>The read-only user. The password is protected with your Windows account</td></tr>
-        <tr><td>In UAT runs</td><td>Report problems, fail the step on a problem, or don't check</td></tr>
+        <tr><td>In test case runs</td><td>Report problems, fail the step on a problem, or don't check</td></tr>
         <tr><td>Driver path</td><td>Oracle's <code>ojdbc8.jar</code> or <code>ojdbc11.jar</code>, or its folder. In File Explorer, hold Shift, right-click the file, <b>Copy as path</b></td></tr>
       </tbody>
     </table>
     <p>Press <b>Test connection</b>, then <b>Save</b>.</p>
     <h3 id="balance-check">Without the database: balance check</h3>
-    <p><b>Check balances in UAT runs by balance inquiry</b> (Message defaults) sends a balance inquiry before and after each UAT step that moves money, and checks the change: two extra messages per account, per step. Choose <b>Check, and report differences</b> or <b>Check, and fail the step on a difference</b>. It's not used once a bank database is set up for the target.</p>
+    <p><b>Ask the balance before and after</b> (<b>Switches</b>, <b>Money checks</b>) sends a balance inquiry around each test case step that moves money, and checks the change: two extra messages per account, per step. Choose <b>Report differences</b> or <b>Fail the step on a difference</b>. It's not used once a bank database is set up for the switch.</p>
     <h3 id="money-trail">What did this transaction do?</h3>
-    <p><b>Money trail</b> (under the results, and in Open transactions) looks up one RRN: every message, amount block, accounting entry and balance. Clicking the money result next to a transaction opens its trail directly.</p>
+    <p><b>Money trail</b> (under <b>Every transaction</b> of a load test, and in <b>Open transactions</b>) looks up one RRN: every message, amount block, accounting entry and balance. Clicking the money result next to a transaction opens its trail directly.</p>
   </section>
 
   <!-- ================= More ================= -->
   <section class="hp-sec" id="cli" data-k="command line cli script ci pipeline jenkins azure devops github actions junit xml exit code automation switchproof-cli">
     <h2>Command line</h2>
-    <p>Run test cases and load tests from a script or a CI pipeline, with JUnit results and an exit code. <code>switchproof-cli.exe</code> is installed with SwitchProof 1.5.0 and newer, in <code>%LOCALAPPDATA%\SwitchProof</code>. It uses the same targets, cases and settings as the console.</p>
+    <p>Run test cases and load tests from a script or a CI pipeline, with JUnit results and an exit code. <code>switchproof-cli.exe</code> is installed with SwitchProof 1.5.0 and newer, in <code>%LOCALAPPDATA%\SwitchProof</code>. It uses the same switches, cases and settings as the console.</p>
     <table class="doc-tbl">
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
@@ -491,15 +628,17 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
         <tr><td>--cases all | A,B</td><td>uat</td><td>Which cases, by id or name</td></tr>
         <tr><td>--tester NAME</td><td>uat</td><td>Shown on the report</td></tr>
         <tr><td>--type TYPE</td><td>load</td><td>Such as WITHDRAWAL, PURCHASE, TRANSFER, BALANCE_INQUIRY. Default SIGNON</td></tr>
-        <tr><td>--count · --seconds · --ramp · --at-once</td><td>load</td><td>As in the load profile. Defaults 100, 0, 0, 10</td></tr>
+        <tr><td>--count · --seconds · --ramp · --at-once</td><td>load</td><td>How many, over how long, ramp-up, waiting at once. Defaults 100, 0, 0, 10</td></tr>
         <tr><td>--from A,B · --to A · --amount · --currency</td><td>load</td><td>Accounts (<code>@ROLE</code> works) and amount</td></tr>
         <tr><td>--max-errors-percent P</td><td>load</td><td>Fail above this share with no usable answer. Default 0</td></tr>
         <tr><td>--max-declined-percent P · --max-p95-ms MS</td><td>load</td><td>Fail above this share declined, or when 95% took longer</td></tr>
         <tr><td>--junit FILE · --report FILE · --json FILE</td><td>uat, load</td><td>JUnit XML, the HTML report, the full evidence (uat)</td></tr>
+        <tr><td>--production <span class="hp-plan">1.6</span></td><td>uat, load</td><td>Needed when the switch is marked <a href="#production">Production</a>, so a script can't send there by mistake</td></tr>
         <tr><td>--port N · --network</td><td>simulator</td><td>Another port; accept other machines</td></tr>
         <tr><td>--data DIR</td><td>any</td><td>Use this data folder</td></tr>
       </tbody>
     </table>
+    <p>When a load test gets no usable answer for a transaction, the switch may still have posted it. The command lists those RRNs (the first 20) so you can check or reverse them at the switch: the console's Open transactions doesn't show what the command line sent.</p>
     <p>Exit code: <b>0</b> passed, <b>1</b> a test failed, <b>2</b> it could not run. A Linux bundle (Java 8 or later) is available on request.</p>
     <pre class="doc-code">"%LOCALAPPDATA%\SwitchProof\switchproof-cli.exe" uat --target "UAT switch" --cases all --junit uat.xml
 "%LOCALAPPDATA%\SwitchProof\switchproof-cli.exe" load --type WITHDRAWAL --from @SAVINGS --amount 10.00 --count 600 --seconds 60 --max-p95-ms 800 --junit load.xml</pre>
@@ -511,7 +650,7 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
       <thead><tr><th>Plan</th><th>Adds</th></tr></thead>
       <tbody>
         <tr><td>Free</td><td>Load tests up to 200 messages, 5 at once. UAT runs up to 10 cases, with a watermark. ISO 8583:1987 formats</td></tr>
-        <tr><td>Team</td><td>Unlimited load tests, bundles, full UAT runs, your own types and formats, ISO 1993 and 2003, the simulator</td></tr>
+        <tr><td>Team</td><td>Unlimited load tests, mixes, full UAT runs, your own types and formats, ISO 1993 and 2003, the simulator</td></tr>
         <tr><td>Enterprise</td><td>Everything in Team, plus money checks, stand-in rehearsals and switch setup</td></tr>
       </tbody>
     </table>
@@ -536,8 +675,9 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <h2>Your data</h2>
     <ul>
       <li>Messages go from SwitchProof on your PC straight to your switch. Switch addresses, accounts and evidence never reach this site.</li>
-      <li>Everything is kept in <code>%USERPROFILE%\SwitchProof</code>: targets (<code>targets.json</code>), test cases (<code>uat-cases.json</code>), runs and evidence (<code>uat-runs</code>), formats (<code>profiles</code>), your types (<code>types</code>), simulator settings and stand-in rehearsals.</li>
-      <li>Database passwords and keys are protected with your Windows account. To move to another PC, copy the folder, then enter the passwords and keys again there.</li>
+      <li>Everything is kept in <code>%USERPROFILE%\SwitchProof</code>: switches (<code>targets.json</code>), test cases (<code>uat-cases.json</code>), runs and evidence (<code>uat-runs</code>), formats (<code>profiles</code>), your types (<code>types</code>), simulator settings and stand-in rehearsals.</li>
+      <li>Database passwords and keys are protected with your Windows account. To move to another PC, copy the folder, then enter the passwords and keys again there. Runs sealed on the old PC then read <i>can't be checked here</i>: see <a href="#seal">Edited or not</a>.</li>
+      <li>The last twenty load tests, today's list in <b>Send one</b> and how you like the screens are kept in this browser.</li>
       <li>Use test cards, test keys and a read-only database user.</li>
     </ul>
     <p>More in the <a href="privacy.html">Privacy Policy</a>.</p>
@@ -547,15 +687,17 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <h2>Troubleshooting</h2>
     <h3 id="errors">The kinds of error</h3>
     <dl class="hp-fix">
-      <dt>No connection</dt><dd>The switch couldn't be reached or refused. Check the address and port from this PC, the VPN, firewalls, and whether the switch accepts this PC's address. <b>Test</b> on the target shows the cause.</dd>
+      <dt>No connection</dt><dd>The switch couldn't be reached or refused. Check the address and port from this PC, the VPN, firewalls, and whether the switch accepts this PC's address. <b>Check</b> under <b>Switches</b> shows the cause.</dd>
       <dt>No reply</dt><dd>The message arrived but nothing came back within 40 seconds. Usually the switch can't read it: the length header, bitmap or encoding differs (<a href="#formats">Message formats</a>). The switch's own log tells you more.</dd>
-      <dt>Dropped</dt><dd>The switch closed or reset the connection without replying. Often the same as No reply. A switch that allows one connection: <b>Kept open</b>, <b>How many</b> 1 (<a href="#connection">Connection</a>).</dd>
+      <dt>Dropped</dt><dd>The switch closed or reset the connection without replying. Often the same as No reply. A switch that allows one connection: <b>Keep the connection open</b>, 1 connection (<a href="#connection">How it speaks</a>).</dd>
+      <dt>Wrong reply</dt><dd>The switch answered, but not this message: another message type, trace number or RRN, or an approval for another amount or currency. The error says which. If your switch puts its own RRN in replies, say so in the format file: see <a href="formats.html#file">Formats as files</a>.</dd>
       <dt>Unreadable reply</dt><dd>The reply doesn't fit the format. Paste its hex in <b>New format</b> to see where reading stops.</dd>
       <dt>Not sent</dt><dd>The message couldn't be built, so nothing left this PC. The message says why, such as a missing key or a value too long for its field.</dd>
     </dl>
+    <p>After any of these but No connection and Not sent, the switch may have posted the transaction. It's listed under <a href="#open">Open transactions</a> to be reversed.</p>
     <h3 id="declines">Declines that point at the setup</h3>
     <dl class="hp-fix">
-      <dt>30 or 904, format error</dt><dd>The switch read the message differently. Compare the <b>Switch report</b> with your switch's specification, and the format's fields with it.</dd>
+      <dt>30 or 904, format error</dt><dd>The switch read the message differently. Compare the <b>Message report</b>, or both messages in <b>Send one</b> with <b>Technical</b> on, with your switch's specification, and the format's fields with it.</dd>
       <dt>96 or 909, system malfunction</dt><dd>The switch or the core failed on it: look the RRN up in the switch's log.</dd>
       <dt>91 or 911</dt><dd>The switch couldn't reach the core or issuer.</dd>
       <dt>55 or 117, incorrect PIN</dt><dd>The PIN key or block format differs from the switch's. Compare the key check values (<a href="#security">PIN, chip data, MAC</a>).</dd>
@@ -564,7 +706,7 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     </dl>
     <h3>Other problems</h3>
     <dl class="hp-fix">
-      <dt>Not sent at the pace asked</dt><dd>Raise <b>At once</b>, or press <b>Use N at once</b> (<a href="#results">Results</a>).</dd>
+      <dt>Not sent at the pace asked</dt><dd>Raise <b>Waiting at once</b>, or press <b>Use N at once</b> (<a href="#results">Reading a load test</a>).</dd>
       <dt>Part of the Team or Enterprise plan</dt><dd>That feature needs a higher plan: see <a href="#account">Plans</a>.</dd>
       <dt>Bank database: Test connection fails</dt><dd>Check the driver path, then host, port and service name, then the user's grants. Leave Schema owner blank only when the user has synonyms.</dd>
       <dt>Simulator: other machines can't connect</dt><dd>Choose <b>The network</b> under Listen, and check that Windows Firewall lets SwitchProof accept connections.</dd>
@@ -572,14 +714,15 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     </dl>
   </section>
 
-  <section class="hp-sec" id="codes" data-k="response codes action codes field 39 approved decline meaning 00 05 51 55 91 96 000 100 116">
+  <section class="hp-sec" id="codes" data-k="response codes action codes field 39 approved decline meaning partial approval 00 05 10 51 55 91 96 000 002 100 116">
     <h2>Response codes</h2>
     <p>Field 39 of the answer. ISO 8583:1987 uses two digits; 1993 and 2003 use three-digit action codes. A format can name its own approved codes.</p>
     <table class="doc-tbl hp-codes">
       <thead><tr><th>1987</th><th>1993 / 2003</th><th>Meaning</th></tr></thead>
       <tbody>
         <tr><td>00</td><td>000</td><td>Approved</td></tr>
-        <tr><td></td><td>001 · 002</td><td>Honour with identification · approved for a partial amount</td></tr>
+        <tr><td></td><td>001</td><td>Honour with identification</td></tr>
+        <tr><td>10</td><td>002</td><td>Approved for part of the amount: field 4 of the reply says how much</td></tr>
         <tr><td>04</td><td></td><td>Pick up the card</td></tr>
         <tr><td>05</td><td>100</td><td>Do not honour</td></tr>
         <tr><td>06</td><td></td><td>Error</td></tr>
@@ -610,7 +753,7 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <h2>Glossary</h2>
     <dl class="hp-fix hp-gloss">
       <dt>Agent</dt><dd>SwitchProof for Windows: the program on your PC that sends the messages</dd>
-      <dt>Target</dt><dd>One switch: its address, port, format and settings</dd>
+      <dt>Switch</dt><dd>What you test: one entry under <b>Switches</b>, with its address, port, format and settings. Older versions called it a target</dd>
       <dt>MTI</dt><dd>Message type. 0100 authorization, 0200 financial request, 0220 completion or advice, 0400 / 0420 reversal, 0800 network (sign-on, echo). The answer adds 10: 0210, 0810</dd>
       <dt>Bitmap</dt><dd>The part of a message that says which fields it carries</dd>
       <dt>Processing code</dt><dd>Field 3: what the transaction is, such as 010000 withdrawal or 310000 balance inquiry</dd>
@@ -618,6 +761,7 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
       <dt>PAN · BIN</dt><dd>The card number (field 2) · its first digits, which name the issuer</dd>
       <dt>On-us · remote on-us · off-us</dt><dd>Our card at our terminal · our card at a partner's terminal · another bank's card</dd>
       <dt>Advice · completion</dt><dd>A message that tells rather than asks (0120, 0220) · the final amount of an authorization</dd>
+      <dt>Fallback</dt><dd>A chip card that was swiped because its chip could not be read</dd>
       <dt>Repeat</dt><dd>A message sent again because no answer came (0121, 0221, 0421)</dd>
       <dt>PIN block · KCV</dt><dd>The encrypted PIN in field 52 · a key check value, to compare keys without showing them</dd>
       <dt>MAC</dt><dd>A message authentication code: proof the message wasn't changed</dd>
@@ -625,7 +769,7 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
       <dt>Stand-in</dt><dd>The switch approving on its own, from a balance file, while the core is away</dd>
       <dt>Clearing</dt><dd>Settling authorizations at their final amounts</dd>
       <dt>GL</dt><dd>A general ledger account</dd>
-      <dt>Ramp-up · at once</dt><dd>The rate climbing to full · messages waiting for a reply at the same moment</dd>
+      <dt>Ramp-up · waiting at once</dt><dd>The rate climbing to full · messages waiting for a reply at the same moment</dd>
       <dt>95% within</dt><dd>95 of every 100 answers came within this time</dd>
     </dl>
   </section>

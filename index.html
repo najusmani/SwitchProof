@@ -107,69 +107,64 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261112230012">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261224200330">
+<link rel="stylesheet" href="console.css?v=20261224200330">
 </head>
-<body>
+<body class="console">
+<a class="skip" href="#main">Skip to the page</a>
 
-<header class="topbar" data-nosnippet>
-  <div class="brand" title="ISO 8583 load, function &amp; UAT console">
-    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg>
-    <div class="brand-name">SwitchProof</div>
+<nav class="rail" id="rail" aria-label="Main" data-nosnippet>
+  <a class="rail-brand" href="#overview" title="ISO 8583 load, function &amp; UAT console">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg>
+    <span>SwitchProof</span>
+  </a>
+  <div class="rail-group">
+    <a class="view-tab" href="#overview" data-view="main"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 4.5l1.6 1.6L7 3.2M2.5 12.5l1.6 1.6L7 11.2M10 5h5.5M10 13h5.5"/></svg><span>Overview</span></a>
+    <a class="view-tab" href="#send" data-view="send"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.2h12M10.8 3l3.2 3.2-3.2 3.2M16 12.2H4M7.2 9l-3.2 3.2 3.2 3.2"/></svg><span>Send one</span></a>
+    <a class="view-tab" href="#cases" data-view="uat"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13" rx="1.5"/><path d="M5.5 9.2l2.3 2.3 4.7-5"/></svg><span>Test cases</span></a>
+    <a class="view-tab" href="#load" data-view="load"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 15V11M6.6 15V7M11.3 15V9M16 15V3"/></svg><span>Load test</span></a>
+    <a class="view-tab" href="#results" data-view="results"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h7l3.5 3.5v9.5H4zM11 2.5V6h3.5M6.5 9.5h5M6.5 12.3h5"/></svg><span>Results</span><span class="rail-n" id="railOpenCount" hidden></span></a>
+  </div>
+  <div class="rail-group">
+    <span class="rail-h" id="railCutover">Cutover</span>
+    <a class="view-tab" href="#stand-in" data-view="standin" title="Rehearse a core banking cutover: stand-in, release the queue, reconcile (Enterprise)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5.5h9.5M9.5 2.5l3 3-3 3M15 12.5H5.5M8.5 9.5l-3 3 3 3"/></svg><span>Stand-in</span></a>
+    <a class="view-tab" href="#setup" data-view="setup" title="How the FLEXCUBE switch interface is set up for each processing code, and change packs (Enterprise)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h8M14 5h2M2 13h2M8 13h8"/><circle cx="12" cy="5" r="2"/><circle cx="6" cy="13" r="2"/></svg><span>Switch setup</span></a>
+    <a class="view-tab" href="#simulator" data-view="sim" title="SwitchProof answers as a switch or issuer, for testing an ATM, a POS or a switch's own link (Team)"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="4.5" y="4.5" width="9" height="9" rx="1"/><path d="M7 1.8v2.7M11 1.8v2.7M7 13.5v2.7M11 13.5v2.7M1.8 7h2.7M1.8 11h2.7M13.5 7h2.7M13.5 11h2.7"/></svg><span>Simulator</span></a>
+  </div>
+  <div class="rail-group rail-last">
+    <a class="view-tab" href="#switches" data-view="switch"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3" width="13" height="5" rx="1"/><rect x="2.5" y="10" width="13" height="5" rx="1"/><path d="M5.3 5.5h.01M5.3 12.5h.01"/></svg><span>Switches</span></a>
+    <a class="rail-help" id="railHelp" href="help.html" target="_blank" rel="noopener" title="Every screen and setting, with examples (opens in a new tab)"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.6"/><path d="M7.2 7.3a1.9 1.9 0 1 1 2.7 1.7c-.6.3-.9.7-.9 1.3M9 12.6h.01"/></svg><span>Help and guide</span></a>
+  </div>
+</nav>
+
+<div class="stage">
+<header class="bar" id="bar" data-nosnippet data-env="test" data-state="wait">
+  <button type="button" class="bar-menu" id="railBtn" aria-label="Menu" popovertarget="rail"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13"/></svg></button>
+  <a class="bar-switch" id="targetBtn" href="#switches">
+    <span class="bar-env" id="barEnv" hidden></span>
+    <span class="bar-id">
+      <span class="bar-name" id="targetName">&mdash;</span>
+      <span class="bar-state"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="barIcon" d="M4 8h8"/></svg><span id="barState">Connecting&hellip;</span></span>
+    </span>
+  </a>
+
+  <div class="finder" id="finder" role="search">
+    <label class="finder-box">
+      <svg viewBox="0 0 17 17" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.8"/><path d="M10.8 10.8L15 15"/></svg>
+      <input type="search" id="findInput" role="combobox" aria-expanded="false" aria-controls="findList" aria-autocomplete="list" aria-label="Find an RRN, a case or a setting" placeholder="Find an RRN, a case or a setting" autocomplete="off" spellcheck="false">
+    </label>
+    <ul class="find-list" id="findList" role="listbox" aria-label="Found" hidden></ul>
   </div>
 
-  <nav class="views" role="tablist" aria-label="Workspace">
-    <button type="button" role="tab" class="view-tab" data-view="load" aria-selected="true">Load test</button>
-    <button type="button" role="tab" class="view-tab" data-view="uat" aria-selected="false">UAT</button>
-    <button type="button" role="tab" class="view-tab" data-view="standin" aria-selected="false" title="Rehearse a core banking cutover: stand-in, release the queue, reconcile (Enterprise)">Stand-in</button>
-    <button type="button" role="tab" class="view-tab" data-view="setup" aria-selected="false" title="How the FLEXCUBE switch interface is set up for each processing code, and change packs (Enterprise)">Switch setup</button>
-    <button type="button" role="tab" class="view-tab" data-view="sim" aria-selected="false" title="SwitchProof answers as a switch or issuer, for testing an ATM, a POS or a switch's own link (Team)">Simulator</button>
-  </nav>
-
-  <div class="target-wrap">
-    <button class="target" id="targetBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
-      <span class="conn" id="conn"><span class="conn-dot"></span><span class="sr-only" id="connText">Connecting…</span></span>
-      <span class="target-name" id="targetName">—</span>
-      <span class="target-value mono" id="targetAddr"></span><span class="target-fmt" id="targetFmt"></span>
-      <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
-
-    <div class="target-pop" id="targetPop" role="dialog" aria-label="Switch targets" hidden>
-      <div class="pop-head">
-        <b>Switch targets</b>
-        <a class="help-q" href="help.html#target" target="_blank" rel="noopener" title="Help: adding your switch (opens in a new tab)" aria-label="Help: adding your switch">?</a>
-        <span class="summary-hint">saved in targets.json · click one to use it</span>
-      </div>
-      <ul class="target-list" id="targetList"></ul>
-
-      <form class="target-form" id="targetForm" autocomplete="off">
-        <div class="pop-sub" id="tfTitle">Add a target</div>
-        <input type="hidden" id="tfId">
-        <div class="tf-grid">
-          <label class="field"><span>Name</span><input type="text" id="tfName" placeholder="SIT FEPI"></label>
-          <label class="field"><span>IP / host</span><input type="text" id="tfHost" class="mono" placeholder="192.168.10.20" required></label>
-          <label class="field"><span>Port</span><input type="number" id="tfPort" placeholder="2100" min="1" max="65535" required></label>
-        </div>
-        <label class="field"><span>Message format <em>ISO 8583 version and field layout the switch speaks</em></span><select id="tfProfile"></select></label>
-        <div class="tf-format">
-          <button type="button" class="link-btn" id="fmtNew" hidden>New format</button>
-          <button type="button" class="link-btn" id="fmtEdit" hidden>Change this format</button>
-          <span class="tf-msg warn-t" id="fmtBroken" hidden></span>
-          <a class="link-btn" id="fmtHelp" href="formats.html" target="_blank" rel="noopener" title="Each format setting, with examples (opens in a new tab)">How formats work</a>
-        </div>
-        <div class="tf-actions">
-          <span class="tf-msg" id="tfMsg"></span>
-          <button type="button" class="btn sm ghost-plain" id="tfTest">Test</button>
-          <button type="button" class="btn sm ghost-plain" id="tfCancel" hidden>Cancel</button>
-          <button type="submit" class="btn sm primary-sm" id="tfSave">Add target</button>
-        </div>
-      </form>
-    </div>
+  <div class="segs detail-seg" role="group" aria-label="Detail">
+    <button type="button" data-detail="plain" aria-pressed="true" title="Everyday words">Plain</button>
+    <button type="button" data-detail="technical" aria-pressed="false" title="With the ISO 8583 fields and codes">Technical</button>
   </div>
 
-  <button type="button" class="plan-badge p-free" id="planBtn" title="Your plan">Free</button>
-
-  <div class="acct hosted-only">
+  <div class="bar-end">
+<button type="button" class="plan-badge p-free" id="planBtn" title="Your plan">Free</button>
+<div class="acct hosted-only">
     <button type="button" class="acct-btn" id="acctBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu" title="Account">
       <span class="acct-avatar" id="acctAvatar" aria-hidden="true"></span><span class="sr-only">Account</span>
       <span class="acct-dot" id="acctDot" hidden></span>
@@ -189,10 +184,10 @@
       <button type="button" role="menuitem" class="acct-item" data-signout>Sign out</button>
     </div>
   </div>
-
-  <button class="icon-btn" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme">
+<button class="icon-btn" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme">
     <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
   </button>
+  </div>
 </header>
 
 <div class="deal-bar" id="dealBar" role="region" aria-label="Offer" hidden>
@@ -202,71 +197,170 @@
   <button type="button" class="deal-close" id="dealClose" aria-label="Hide this offer" title="Hide">&times;</button>
 </div>
 
-<div id="viewLoad" data-nosnippet>
-<main class="layout">
-
-  <!-- ================= COMPOSE ================= -->
-  <section class="compose">
-    <div class="sample-banner" id="sampleBanner" role="alert" hidden></div>
-
-    <div class="card">
-      <div class="card-head">
-        <span class="step">01</span>
-        <h2>Transaction</h2>
-        <a class="help-q" href="help.html#load" target="_blank" rel="noopener" title="Help: load tests (opens in a new tab)" aria-label="Help: load tests">?</a>
-        <div class="mode-seg" role="tablist" aria-label="What to send">
-          <button type="button" class="mode-tab" role="tab" data-mode="single" aria-selected="true">Single type</button>
-          <button type="button" class="mode-tab" role="tab" data-mode="bundle" aria-selected="false">Bundle</button>
-        </div>
-        <button type="button" class="btn sm ghost-plain" id="typesOpen" title="Design your own transaction type from a built-in one">Your types</button>
+<main id="main" tabindex="-1">
+<!-- ================= OVERVIEW ================= -->
+<section class="view" id="viewMain" data-nosnippet aria-labelledby="ovHead" hidden>
+  <div class="ov">
+    <div class="ov-main">
+      <div class="v-top">
+        <div class="v-title"><h1 id="ovHead">Overview</h1><a class="help-q" href="help.html#overview" target="_blank" rel="noopener" title="Help: the overview (opens in a new tab)" aria-label="Help: the overview">?</a></div>
+        <p class="v-sub" id="ovSub"></p>
       </div>
-      <p class="hint bundle-only" hidden>A bundle mixes several transaction types in one run, in the shares you set. Click types to add or remove them.</p>
-      <p class="plan-hint" id="bundleLock" hidden>Bundles are part of the Team plan: you can set one up here, but running it needs Team.</p>
-      <div class="type-grid" id="typeGrid" role="radiogroup" aria-label="Transaction type"></div>
-      <label class="field src-pick" id="srcPickRow"><span>Source <em>whose card, which acquirer</em></span><select id="srcPick"></select></label>
-      <div class="bundle" id="bundleBox" hidden>
-        <div class="bundle-presets">
-          <span class="format-label">Presets</span>
-          <button type="button" class="link-btn" data-preset="neutral" title="Every money-moving message is reversed straight after approval">Balance-neutral</button>
-          <button type="button" class="link-btn" data-preset="atm">ATM day</button>
-          <button type="button" class="link-btn" data-preset="pos">POS day</button>
+      <ol class="tl" id="ovSteps"></ol>
+    </div>
+    <aside class="ov-side" id="ovSide" aria-label="Test case runs" hidden>
+      <section>
+        <h2 class="h3" id="ovBarsHead">Cases passed</h2>
+        <div class="ov-bars" id="ovBars" role="img"></div>
+        <div class="ov-axis"><span id="ovBarsFrom"></span><span id="ovBarsTo"></span></div>
+      </section>
+      <section id="ovChanges" hidden>
+        <h2 class="h3" id="ovChangesHead">Since the run before</h2>
+        <div id="ovChangesBody"></div>
+        <a class="t-link" href="#results">Compare the two runs</a>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= SEND ONE ================= -->
+<section class="view" id="viewSend" data-nosnippet aria-labelledby="sdHead" hidden>
+  <div class="v-head">
+    <div class="v-title"><h1 id="sdHead">Send one transaction</h1><a class="help-q" href="help.html#send" target="_blank" rel="noopener" title="Help: sending one transaction (opens in a new tab)" aria-label="Help: sending one transaction">?</a></div>
+    <nav class="segs" id="sdFrom" aria-label="Send from">
+      <a href="#send" data-sub="form">Form</a>
+      <a href="#send/atm" data-sub="atm">ATM</a>
+      <a href="#send/pos" data-sub="pos">POS</a>
+    </nav>
+  </div>
+  <div class="note-warn" id="sdSample" role="alert" hidden></div>
+
+  <div class="sd-cols" id="sendForm">
+    <div class="sd-main">
+      <div class="sd-types" id="sdTypes" role="group" aria-label="Transaction type"></div>
+      <form class="paper sd-paper" id="sdForm" autocomplete="off">
+        <div class="say" id="sdSay"></div>
+        <p class="say-problem" id="sdProblem" role="alert" hidden></p>
+        <div class="sd-go">
+          <button type="submit" class="b main big" id="sdSend">Send</button>
+          <span class="quiet">Terminal, date and keys come from the switch. <a href="#switches">Change</a></span>
         </div>
-        <div class="bundle-bar" id="bundleBar" aria-hidden="true"></div>
-        <ul class="bundle-list" id="bundleList"></ul>
-        <p class="bundle-effect" id="bundleEffect"></p>
+      </form>
+      <section class="sd-reply" id="sdReply" aria-live="polite" aria-label="Reply"></section>
+    </div>
+    <aside class="sd-side">
+      <h2 class="h3">Sent today</h2>
+      <div class="sent" id="sdLog"></div>
+    </aside>
+  </div>
+
+  <div id="sendAtm" hidden></div>
+  <div id="sendPos" hidden></div>
+</section>
+
+<!-- ================= TEST CASES ================= -->
+<section class="view" id="viewUat" data-nosnippet aria-labelledby="ucHead" hidden>
+  <div class="v-head">
+    <div class="v-title"><h1 id="ucHead">Test cases</h1><a class="help-q" href="help.html#uat" target="_blank" rel="noopener" title="Help: test cases (opens in a new tab)" aria-label="Help: test cases">?</a></div>
+    <div class="v-acts">
+      <details class="drop-menu" id="ucMore">
+        <summary class="b">More</summary>
+        <div class="drop-body">
+          <button type="button" id="caseTemplateBtn" title="The spreadsheet layout, with three examples">Spreadsheet template</button>
+          <button type="button" id="caseExportBtn">Export all cases</button>
+        </div>
+      </details>
+      <label class="b" title="Cases from a CSV file: a case with the same id is replaced">Import<input type="file" id="caseImport" accept=".csv,.txt,.tsv" class="sr-only"></label>
+      <button type="button" class="b" id="caseNewBtn">New case</button>
+      <button type="button" class="b main" id="uatRunBtn" disabled>Run all</button>
+      <button type="button" class="b stop" id="uatStopBtn" hidden>Stop</button>
+    </div>
+  </div>
+
+  <div class="uc-top">
+    <div class="strip" id="ucStrip" role="img" aria-label="No case has run yet"></div>
+    <div class="uc-by">
+      <label class="say-field">Tested by <input type="text" id="uatTester" class="line-in" placeholder="your name" maxlength="60" autocomplete="name"></label>
+      <span class="quiet" id="uatTargetLine"></span>
+      <span class="quiet tech mono" id="uatDefaults"></span>
+      <span class="plan-hint" id="uatLimit" hidden></span>
+    </div>
+  </div>
+  <div class="note-warn" id="uatSampleWarn" role="alert" hidden></div>
+  <div class="note-warn" id="ucRoles" role="alert" hidden></div>
+  <div class="note-bad" id="uatError" role="alert" hidden></div>
+
+  <div class="uc-cols">
+    <section class="uc-list" aria-label="Cases">
+      <div class="segs" role="group" aria-label="Show">
+        <button type="button" data-show="look" aria-pressed="false" id="ucLook">Need a look</button>
+        <button type="button" data-show="all" aria-pressed="true" id="ucAll">All <span id="caseCount">0</span></button>
       </div>
+      <div class="uc-find">
+        <label class="tick" title="Select every case shown"><input type="checkbox" id="caseAll"><span class="sr-only">Select every case shown</span></label>
+        <input type="search" id="caseSearch" placeholder="Find a case" aria-label="Find a case">
+      </div>
+      <ul class="pick-list" id="caseList"><li class="quiet pad">Loading&hellip;</li></ul>
+      <div class="uc-bulk" id="ucBulk" hidden>
+        <span id="uatSummary"></span>
+        <button type="button" class="b sm" id="caseDeleteBtn" disabled>Delete</button>
+      </div>
+    </section>
+
+    <section class="paper uc-case" id="ucCase" aria-label="Selected case"></section>
+  </div>
+</section>
+
+
+<!-- ================= LOAD TEST ================= -->
+<section class="view" id="viewLoad" data-nosnippet aria-labelledby="ldHead" hidden>
+  <div class="v-head">
+    <div class="v-title"><h1 id="ldHead">Load test</h1><a class="help-q" href="help.html#load" target="_blank" rel="noopener" title="Help: load tests (opens in a new tab)" aria-label="Help: load tests">?</a></div>
+  </div>
+  <div class="note-warn" id="sampleBanner" role="alert" hidden></div>
+
+  <section class="paper ld-set" aria-label="What to run">
+    <div class="picks" id="ldGoals" role="group" aria-label="Goal"></div>
+    <div class="say">
+      <span class="say-part" id="ldFixed"><span>Send</span>
+        <input type="number" class="say-in" id="count" aria-label="How many" value="100" min="1" step="1">
+        <span>transactions at</span>
+        <input type="number" class="say-in short" id="ldRate" aria-label="A second" value="5" min="0.1" step="any" placeholder="max">
+        <span>a second.</span></span>
+      <span class="say-part"><span id="ldLimitLead">Pass if 95% answer within</span>
+        <input type="number" class="say-in mid" id="ldLimit" aria-label="Limit in milliseconds" value="800" min="1" step="1">
+        <span>ms.</span></span>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <span class="step">02</span>
-        <h2>Data set</h2>
-        <a class="help-q" href="help.html#data-set" target="_blank" rel="noopener" title="Help: the data set (opens in a new tab)" aria-label="Help: the data set">?</a>
-        <button class="link-btn" id="templateBtn" type="button">
-          <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
-          Template
-        </button>
+    <div class="ld-mix" id="ldMix" aria-label="What to send"></div>
+    <div class="ld-opt" id="ldOpt" hidden></div>
+    <p class="plan-hint" id="bundleLock" hidden>Several types in one run, and reversals after approval, are part of the Team plan.</p>
+
+    <div class="ld-acc" id="ldAcc">
+      <span class="say-field" id="ldFromBox"><span id="ldFromLead">On account</span> <input type="text" class="line-in mono" id="ldFrom" aria-label="Account" autocomplete="off" spellcheck="false" placeholder="account number" list="accList"></span>
+      <span class="say-field" id="ldToBox" hidden>to <input type="text" class="line-in mono" id="ldTo" aria-label="To account" autocomplete="off" spellcheck="false" placeholder="account number" list="accList"></span>
+      <button type="button" class="b sm dash" id="ldFileBtn" aria-expanded="false" aria-controls="dataBox">Use a file of accounts</button>
+    </div>
+    <datalist id="accList"></datalist>
+
+    <div class="ld-data" id="dataBox" hidden>
+      <div class="ld-data-head">
+        <span class="quiet">Columns</span>
+        <div class="format-cols" id="formatCols"></div>
+        <button class="b sm" id="templateBtn" type="button">Template</button>
+        <a class="help-q" href="help.html#data-set" target="_blank" rel="noopener" title="Help: a file of accounts (opens in a new tab)" aria-label="Help: a file of accounts">?</a>
       </div>
-
-      <div id="dataArea">
-        <div class="format">
-          <span class="format-label">Row format</span>
-          <div class="format-cols" id="formatCols"></div>
-        </div>
-
-        <label class="drop" id="drop">
+<label class="drop" id="drop">
           <input type="file" id="fileInput" accept=".csv,.txt,.tsv">
           <svg viewBox="0 0 24 24" class="drop-icon"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
           <span class="drop-title">Drop a CSV here or <u>browse</u></span>
           <span class="drop-sub" id="dropSub">Header row optional · comma, semicolon or tab separated</span>
         </label>
-
-        <details class="paste" id="pasteBox">
+<details class="paste" id="pasteBox">
           <summary>Or paste / edit rows</summary>
           <textarea id="rowsText" rows="5" spellcheck="false"></textarea>
         </details>
-
-        <div class="preview" id="preview" hidden>
+<div class="preview" id="preview" hidden>
           <div class="preview-bar">
             <span class="pill ok" id="validCount">0 valid</span>
             <span class="pill bad" id="invalidCount" hidden>0 invalid</span>
@@ -280,273 +374,127 @@
             </table>
           </div>
         </div>
-      </div>
-
-      <div class="empty-note" id="noDataNote" hidden>
-        Sign On is a network message and doesn't need any account data.
-      </div>
+      <label class="tick" id="matchBox"><input type="checkbox" id="matchRows"><span>Send each row once <em id="matchHint"></em></span></label>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <span class="step">03</span>
-        <h2>Load profile</h2>
-        <a class="help-q" href="help.html#load-profile" target="_blank" rel="noopener" title="Help: the load profile (opens in a new tab)" aria-label="Help: the load profile">?</a>
-        <span class="tps" id="tpsHint">≈ 2 tx/s</span>
-        <span class="plan-hint" id="freeLimits" hidden></span>
+    <details class="more" id="ldMore">
+      <summary>More settings</summary>
+      <div class="fields four">
+        <label class="field"><span>Over, seconds</span><input type="number" id="duration" value="20" min="0" step="1" title="0 sends everything at once"></label>
+        <label class="field"><span>Ramp-up, seconds</span><input type="number" id="rampSeconds" min="0" step="1" title="The rate climbs from zero to full over this many seconds, then holds"></label>
+        <label class="field"><span>Waiting at once</span><input type="number" id="concurrency" min="1" step="1" title="How many messages may wait for their reply at the same moment"></label>
+        <label class="field"><span>Amount</span><input type="number" id="amount" value="10.00" step="any" title="Used where a row has none"></label>
+        <label class="field"><span>Currency</span><select id="ldCcy" title="Used where a row has none"></select></label>
       </div>
-      <div class="field-row four">
-        <label class="field">
-          <span>Executions</span>
-          <input type="number" id="count" value="10" min="1">
-        </label>
-        <label class="field">
-          <span>Over (seconds)</span>
-          <input type="number" id="duration" value="5" min="0" step="1">
-        </label>
-        <label class="field" title="The rate climbs from zero to full over this many seconds, then holds. 0 = full rate from the first message.">
-          <span>Ramp-up (seconds)</span>
-          <input type="number" id="rampSeconds" value="0" min="0" step="1">
-        </label>
-        <label class="field" title="How many messages wait for their reply at the same moment. Each one is a connection to the switch.">
-          <span>At once</span>
-          <input type="number" id="concurrency" value="20" min="1">
-        </label>
-      </div>
-      <label class="switch">
-        <input type="checkbox" id="matchRows" checked>
-        <span class="switch-track"></span>
-        <span class="switch-label">Match executions to uploaded rows <em id="matchHint"></em></span>
-      </label>
-    </div>
-
-    <details class="card collapsible" id="defaultsCard">
-      <summary class="card-head">
-        <span class="step">04</span>
-        <h2>Message defaults</h2>
-        <a class="help-q" href="help.html#settings" target="_blank" rel="noopener" title="Help: target settings (opens in a new tab)" aria-label="Help: target settings">?</a>
-        <span class="summary-hint" id="defaultsSummary"></span>
-        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
-      <p class="hint">Amount and currency are used when a row leaves them blank. Terminal, institutions, currency and card are <b>saved per target</b> (<span id="defaultsTarget">—</span>), so switching target loads that switch's own setup. UAT runs use them too.</p>
-      <div class="field-row two">
-        <label class="field"><span>Default amount</span><input type="number" id="amount" value="10.00" step="0.01"></label>
-        <label class="field"><span>Default currency</span><input type="text" id="currencyCode" value="840"></label>
-      </div>
-      <div class="saved-note" id="defaultsSaved" aria-live="polite"></div>
-      <div class="field-row three">
-        <label class="field"><span>Terminal ID</span><input type="text" id="terminalId" value="ATM1"></label>
-        <label class="field"><span>Acquiring inst.</span><input type="text" id="acquiringInstitution" value="100001"></label>
-        <label class="field"><span>Forwarding inst.</span><input type="text" id="forwardingInstitution" value="" placeholder="blank = omit F33"></label>
-      </div>
-      <div class="field-row two">
-        <label class="field"><span>Card number (PAN)</span><input type="text" id="pan" value="4000000000000002" class="mono"></label>
-        <label class="field"><span>Remote acquirer <em>UAT remote on-us steps</em></span><input type="text" id="remoteAcquirer" value="" class="mono" placeholder="not set"></label>
-      </div>
-      <label class="field" title="Without the bank database: SwitchProof sends a balance inquiry for the account before and after each UAT step that moves money, and checks the change. Two extra messages per account, per step. Not used when a bank database is set up for this target.">
-        <span>Check balances in UAT runs <em>by balance inquiry, when there is no bank database</em></span>
-        <select id="balanceCheck">
-          <option value="off">Don't check</option>
-          <option value="report">Check, and report differences</option>
-          <option value="enforce">Check, and fail the step on a difference</option>
-        </select>
-      </label>
-      <div class="conn-box">
-        <div><b>Connection to the switch</b> <a class="help-q" href="help.html#connection" target="_blank" rel="noopener" title="Help: the connection to the switch (opens in a new tab)" aria-label="Help: the connection to the switch">?</a> <span class="hint">saved per target</span></div>
-        <div class="field-row three">
-          <label class="field" title="A connection per message: opened, used once, closed. Kept open: messages share connections that stay open, as an acquirer's link does; replies are matched by trace number.">
-            <span>Connections</span>
-            <select id="connection"><option value="each">One per message</option><option value="keep">Kept open</option></select>
-          </label>
-          <label class="field"><span>How many <em>when kept open</em></span><input type="number" id="links" min="1" max="50" step="1" placeholder="1"></label>
-          <label class="field" title="An echo test (0800) on a kept-open connection that has been quiet this long. A connection whose echo gets no answer is closed and opened again. Blank or 0: no echo."><span>Echo test <em>seconds quiet</em></span><input type="number" id="echoSeconds" min="0" max="3600" step="1" placeholder="off"></label>
-        </div>
-        <div class="field-row two">
-          <label class="field"><span>TLS</span><select id="tls"><option value="off">Off: plain TCP</option><option value="on">On</option></select></label>
-          <label class="field" title="For a switch with its own (self-signed) certificate: its SHA-256 fingerprint. The Test button shows it. Blank: the certificate must be trusted by this PC and name the switch's address."><span>Certificate fingerprint <em>SHA-256; blank = this PC's trust</em></span><input type="text" id="tlsPin" class="mono" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="AB:CD:…"></label>
-        </div>
-      </div>
-      <div class="conn-box sec-box" id="secBox" hidden>
-        <div><b>Security</b> <a class="help-q" href="help.html#security" target="_blank" rel="noopener" title="Help: PIN, chip data and MAC (opens in a new tab)" aria-label="Help: PIN, chip data and MAC">?</a> <span class="hint">test keys only · saved per target</span></div>
-        <div class="sec-row">
-          <label class="fmt-check"><input type="checkbox" id="secPinOn"><span>Send a PIN</span></label>
-          <div class="sec-body" id="secPinBody" hidden>
-            <div class="field-row two">
-              <label class="field"><span>Test PIN</span><input type="text" id="pin" class="mono" inputmode="numeric" maxlength="12" placeholder="1234"></label>
-              <label class="field"><span>Block format</span><select id="pinFormat"><option value="0">ISO 0</option><option value="1">ISO 1</option><option value="3">ISO 3</option></select></label>
-            </div>
-          <div class="sec-key" id="secPinKey">
-            <span class="sec-have" id="secPinHave" hidden><span class="pill code ok" id="secPinKcv" title="Key check value: compare it with the switch's"></span> <span id="secPinState"></span>
-              <button type="button" class="link-btn" id="secPinChange">Change</button> <button type="button" class="link-btn danger" id="secPinRemove">Remove</button></span>
-            <span class="sec-new" id="secPinNew">
-              <label class="field"><span>PIN key <em>16, 32 or 48 hex digits</em></span><input type="password" id="secPinInput" class="mono" autocomplete="off" spellcheck="false" placeholder="Paste the test key"></label>
-              <button type="button" class="btn sm" id="secPinSave">Save key</button>
-            </span>
-          </div>
-          </div>
-        </div>
-        <div class="sec-row">
-          <label class="fmt-check"><input type="checkbox" id="secChipOn"><span>Send chip data <em>field 55</em></span></label>
-          <input type="hidden" id="chip" value="off">
-        </div>
-        <div class="sec-row">
-          <label class="fmt-check"><input type="checkbox" id="secMacOn"><span>Sign messages <em>MAC, field 64 or 128</em></span></label>
-          <input type="hidden" id="mac" value="off">
-          <div class="sec-body" id="secMacBody" hidden>
-            <label class="field"><span>Method</span><select id="secMacAlg"><option value="x919">X9.19 retail MAC</option><option value="x99">X9.9 single DES</option><option value="cbc3">Triple-DES CBC</option></select></label>
-          <div class="sec-key" id="secMacKey">
-            <span class="sec-have" id="secMacHave" hidden><span class="pill code ok" id="secMacKcv" title="Key check value: compare it with the switch's"></span> <span id="secMacState"></span>
-              <button type="button" class="link-btn" id="secMacChange">Change</button> <button type="button" class="link-btn danger" id="secMacRemove">Remove</button></span>
-            <span class="sec-new" id="secMacNew">
-              <label class="field"><span>MAC key <em>16, 32 or 48 hex digits</em></span><input type="password" id="secMacInput" class="mono" autocomplete="off" spellcheck="false" placeholder="Paste the test key"></label>
-              <button type="button" class="btn sm" id="secMacSave">Save key</button>
-            </span>
-          </div>
-          </div>
-        </div>
-        <p class="fb-msg" id="secMsg" role="status"></p>
-      </div>
-      <label class="field">
-        <span>Rotate PANs <em>optional · one per line, overrides the card above</em></span>
-        <textarea id="pansText" rows="2" spellcheck="false" placeholder="4000000000000002"></textarea>
-      </label>
-      <div class="sample-note" id="sampleWarn" hidden></div>
-      <div class="src-summary">
-        <div><b>Sources</b> <a class="help-q" href="help.html#sources" target="_blank" rel="noopener" title="Help: sources (opens in a new tab)" aria-label="Help: sources">?</a> <span class="hint" id="srcSummary">none yet</span></div>
-        <button type="button" class="btn sm" id="srcEdit">Edit sources</button>
+      <div class="ld-more-links">
+        <button type="button" class="b sm" id="typesOpen" title="Make your own transaction type from a built-in one">Your own types</button>
+        <span class="quiet">Ready-made mixes</span>
+        <button type="button" class="b sm" data-preset="atm">ATM day</button>
+        <button type="button" class="b sm" data-preset="pos">POS day</button>
+        <button type="button" class="b sm" data-preset="neutral" title="Every money-moving message is reversed straight after approval">Balances end as they began</button>
+        <a class="help-q" href="help.html#load-profile" target="_blank" rel="noopener" title="Help: pace, ramp-up and mixes (opens in a new tab)" aria-label="Help: pace, ramp-up and mixes">?</a>
       </div>
     </details>
 
-    <div class="fire-bar">
-      <div class="fire-summary" id="fireSummary">—</div>
-      <div class="fire-actions">
-        <button class="btn ghost" id="cancelBtn" disabled>Abort</button>
-        <button class="btn primary" id="startBtn">
-          <svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg>
-          Run test
-        </button>
-      </div>
+    <p class="tech mono" id="ldTech"></p>
+    <div class="note-bad" id="errorBox" role="alert" hidden></div>
+    <div class="ld-go">
+      <button type="button" class="b main big" id="startBtn">Run</button>
+      <button type="button" class="b stop big" id="cancelBtn" hidden>Stop</button>
+      <span class="quiet" id="ldTakes"></span>
+      <span class="plan-hint" id="freeLimits" hidden></span>
     </div>
-    <div class="banner" id="errorBox" hidden></div>
   </section>
 
-  <!-- ================= MONITOR ================= -->
-  <section class="monitor">
-
-    <div class="card run-card">
-      <div class="run-head">
-        <div>
-          <div class="run-title" id="runTitle">No run yet</div>
-          <div class="run-sub mono" id="progressText">Configure a test on the left and press Run.</div>
-        </div>
-        <span class="run-head-end">
-          <a class="help-q" href="help.html#results" target="_blank" rel="noopener" title="Help: reading the results (opens in a new tab)" aria-label="Help: reading the results">?</a>
-          <span id="statusPill" class="status idle">Idle</span>
-        </span>
-      </div>
-      <div class="progress"><div id="progressFill" class="progress-fill"></div></div>
-
-      <div class="kpis">
-        <div class="kpi"><span class="kpi-val" id="stSent">0</span><span class="kpi-label">Sent</span></div>
-        <div class="kpi"><span class="kpi-val" id="stCompleted">0</span><span class="kpi-label">Completed</span></div>
-        <div class="kpi ok"><span class="kpi-val" id="stApproved">0</span><span class="kpi-label">Approved</span></div>
-        <div class="kpi bad"><span class="kpi-val" id="stDeclined">0</span><span class="kpi-label">Declined</span></div>
-        <div class="kpi warn"><span class="kpi-val" id="stErrors">0</span><span class="kpi-label">Errors</span></div>
-        <div class="kpi"><span class="kpi-val" id="stThroughput">0</span><span class="kpi-label">Per second</span></div>
-        <div class="kpi" title="Half of the answers came within this time (request to reply)."><span class="kpi-val"><span id="stP50">0</span><small> ms</small></span><span class="kpi-label">Half within</span></div>
-        <div class="kpi" title="95 of every 100 answers came within this time."><span class="kpi-val"><span id="stP95">0</span><small> ms</small></span><span class="kpi-label">95% within</span></div>
-        <div class="kpi" title="99 of every 100 answers came within this time."><span class="kpi-val"><span id="stP99">0</span><small> ms</small></span><span class="kpi-label">99% within</span></div>
-        <div class="kpi" title="The slowest answer of the run."><span class="kpi-val"><span id="stMax">0</span><small> ms</small></span><span class="kpi-label">Slowest</span></div>
+  <section class="ld-res" id="ldRes" aria-label="Result" hidden>
+    <div class="ld-res-main">
+      <div class="ld-verdict" aria-live="polite">
+        <div class="v-title"><h2 class="h2 big" id="ldVerdict"></h2><a class="help-q" href="help.html#results" target="_blank" rel="noopener" title="Help: reading the result (opens in a new tab)" aria-label="Help: reading the result">?</a></div>
+        <p class="quiet" id="ldWhat"></p>
+        <div class="checks" id="ldChecks"></div>
       </div>
       <div class="pace-note" id="paceNote" role="status" hidden>
         <span id="paceText"></span>
-        <button type="button" class="btn sm" id="paceFix"></button>
+        <button type="button" class="b sm" id="paceFix"></button>
       </div>
+      <div class="ld-chart" id="ldChart" hidden></div>
     </div>
+    <aside class="ld-res-side">
+      <section><h3 class="h3">What came back</h3><div id="codeBars" class="came"></div></section>
+      <section class="tech" id="ldTimesBox"><h3 class="h3">Answer times</h3><dl class="times" id="ldTimes"></dl></section>
+      <a class="t-link" href="#results" id="ldCompare">Compare with an earlier run</a>
+    </aside>
 
-    <div class="card" id="kindCard" hidden>
-      <div class="card-head">
-        <h2>By transaction type</h2>
-        <span class="summary-hint">bundle · follow-ups on their own rows</span>
-      </div>
-      <div class="table-wrap">
-        <table class="tbl kind-tbl">
-          <thead><tr><th>Type</th><th class="num">Share</th><th class="num">Sent</th><th class="num">Approved</th><th class="num">Declined</th><th class="num">Errors</th><th class="num">Avg ms</th><th class="num">95% ms</th></tr></thead>
-          <tbody id="kindBody"></tbody>
-        </table>
-      </div>
-    </div>
+    <section class="ld-errors" id="ldErrors" hidden>
+      <div class="v-title"><h3 class="h3">No usable answer</h3><a class="help-q" href="help.html#errors" target="_blank" rel="noopener" title="Help: the kinds of error (opens in a new tab)" aria-label="Help: the kinds of error">?</a></div>
+      <ul id="errorList" class="error-list"></ul>
+    </section>
 
-    <div class="card">
-      <div class="card-head">
-        <h2>Throughput &amp; latency</h2>
-        <div class="legend">
-          <span><i class="lg lg-tps"></i>Sent per second</span>
-          <span><i class="lg lg-lat"></i>Answer time, ms</span>
-        </div>
-      </div>
-      <div class="chart-wrap"><canvas id="chart"></canvas><div class="chart-empty" id="chartEmpty">Live chart appears while a test runs</div></div>
-    </div>
-
-    <div class="split">
-      <div class="card">
-        <div class="card-head"><h2>Response codes</h2></div>
-        <div id="codeBars" class="code-bars"><div class="muted small">No responses yet</div></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><h2>Errors</h2><a class="help-q" href="help.html#errors" target="_blank" rel="noopener" title="Help: the kinds of error (opens in a new tab)" aria-label="Help: the kinds of error">?</a><span class="summary-hint">no reply from the switch</span></div>
-        <ul id="errorList" class="error-list"><li class="muted small">None</li></ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2>Recent transactions</h2>
-        <span class="summary-hint">newest first · up to 200</span>
-        <span class="money-actions">
-          <a class="btn sm ghost-plain" id="switchReportBtn" target="_blank" rel="noopener" hidden title="Every request and response of this run, field by field">Switch report</a>
-          <button type="button" class="link-btn" id="moneyTrailBtn" hidden>Money trail</button>
-          <button type="button" class="btn sm ghost-plain" id="moneyCheckBtn" hidden title="Look up what each transaction did in the core system">Check money side</button>
-        </span>
+    <details class="more ld-every" id="ldEvery">
+      <summary>Every transaction</summary>
+      <div class="ld-every-acts">
+        <a class="b sm" id="switchReportBtn" target="_blank" rel="noopener" hidden title="Every request and response of this run, field by field">Message report</a>
+        <button type="button" class="b sm" id="moneyTrailBtn" hidden>Money trail</button>
+        <button type="button" class="b sm" id="moneyCheckBtn" hidden title="Look up what each transaction did in the core system">Check the money side</button>
+        <span class="quiet">Newest first, up to 200</span>
       </div>
       <div class="money-sum" id="moneySum" hidden></div>
-      <div class="table-wrap tall">
+      <div id="kindCard" hidden>
+        <div class="table-wrap">
+          <table class="tbl kind-tbl">
+            <thead><tr><th>Type</th><th class="num">Share</th><th class="num">Sent</th><th class="num">Approved</th><th class="num">Declined</th><th class="num">Errors</th><th class="num">Average ms</th><th class="num">95% ms</th></tr></thead>
+            <tbody id="kindBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="table-wrap tall" tabindex="0" role="region" aria-label="Transactions of this run">
         <table class="tbl" id="resultsTable">
-          <thead><tr><th>#</th><th>Type</th><th>RRN</th><th>From</th><th>To</th><th class="num">Amount</th><th>Ccy</th><th>Result</th><th class="num">ms</th><th class="money-col">Money</th></tr></thead>
-          <tbody id="resultsTableBody"><tr><td colspan="9" class="muted small">Nothing sent yet</td></tr></tbody>
+          <thead><tr><th>#</th><th>Type</th><th>RRN</th><th>From</th><th>To</th><th class="num">Amount</th><th>Currency</th><th>Result</th><th class="num">ms</th><th class="money-col">Money</th></tr></thead>
+          <tbody id="resultsTableBody"></tbody>
         </table>
       </div>
-    </div>
+    </details>
   </section>
-</main>
+</section>
 
-<section class="card open-card">
-  <div class="card-head">
-    <h2>Open transactions</h2>
-    <a class="help-q" href="help.html#open" target="_blank" rel="noopener" title="Help: open transactions (opens in a new tab)" aria-label="Help: open transactions">?</a>
-    <span id="authCount" class="pill neutral">0 open</span>
-    <p class="hint inline">Approved financial transactions land here. <b>Settle</b> sends a completion (0220) for an authorization; <b>Reverse</b> sends a reversal (0400) with the original RRN. Select rows to settle or reverse many at once.</p>
-    <button type="button" class="link-btn" id="otTrailBtn" hidden>Money trail</button>
-    <button id="refreshAuthBtn" class="link-btn" type="button">
-      <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 11V5m0 6h-6"/></svg>
-      Refresh
-    </button>
+<!-- ================= RESULTS ================= -->
+<section class="view" id="viewResults" data-nosnippet aria-labelledby="rsHead" hidden>
+  <div class="v-head">
+    <div class="v-title"><h1 id="rsHead">Results</h1><a class="help-q" id="rsHelp" href="help.html#runs" target="_blank" rel="noopener" title="Help: results and evidence (opens in a new tab)" aria-label="Help: results and evidence">?</a></div>
+    <nav class="segs" id="rsTabs" aria-label="Show">
+      <a href="#results" data-sub="runs">Runs</a>
+      <a href="#results/open" data-sub="open">Open transactions <span id="rsOpenN">0</span></a>
+    </nav>
   </div>
 
-  <div class="ot-toolbar">
+  <div class="rs-cols" id="rsRuns">
+    <section aria-label="Runs"><ul class="pick-list tall" id="rsList"><li class="quiet pad">Loading&hellip;</li></ul></section>
+    <article class="paper sheet" id="rsSheet" aria-label="Evidence"></article>
+  </div>
+
+  <div class="rs-open" id="rsOpen" hidden>
+    <div class="v-head"><div class="v-title"><p class="v-sub" id="otText"></p><a class="help-q" href="help.html#open" target="_blank" rel="noopener" title="Help: open transactions (opens in a new tab)" aria-label="Help: open transactions">?</a></div>
+      <button type="button" class="b main" id="otReverseAll">Reverse all</button></div>
+<div class="ot-toolbar">
     <select id="otType" aria-label="Filter by type"><option value="">All types</option></select>
     <input type="search" id="otSearch" placeholder="Filter by RRN, account or auth code" aria-label="Filter">
     <select id="otSelect" aria-label="Select rows">
       <option value="">Select…</option>
       <option value="all">All shown</option>
       <option value="auth">Authorizations (can settle)</option>
+      <option value="doubt">Without an answer</option>
       <option value="old">Older than 15 minutes</option>
       <option value="none">None</option>
     </select>
     <button type="button" class="btn sm ghost-plain" id="otExport" title="Download the shown rows (or the selection) as CSV">Export CSV</button>
-  </div>
-
-  <div class="ot-bulk" id="otBulk" hidden>
+  <button type="button" class="link-btn" id="otTrailBtn" hidden>Money trail</button>
+<button id="refreshAuthBtn" class="link-btn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 11V5m0 6h-6"/></svg>
+      Refresh
+    </button>
+<span id="authCount" class="quiet"></span>
+</div>
+<div class="ot-bulk" id="otBulk" hidden>
     <span class="ot-bulk-count" id="otBulkCount"></span>
     <span class="ot-bulk-total mono" id="otBulkTotal"></span>
     <div class="ot-bulk-actions">
@@ -556,27 +504,184 @@
       <button type="button" class="link-btn" id="otClear">Clear selection</button>
     </div>
   </div>
-
-  <div class="ot-progress" id="otProgress" hidden>
+<div class="ot-progress" id="otProgress" hidden>
     <div class="ot-progress-line"><span id="otProgressText"></span><button type="button" class="btn sm ghost-plain" id="otStop">Stop</button></div>
     <div class="progress"><div class="progress-fill" id="otProgressFill"></div></div>
   </div>
-  <div class="ot-summary" id="otSummary" hidden></div>
-
-  <div class="table-wrap">
+<div class="ot-summary" id="otSummary" hidden></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Open transactions">
     <table class="tbl">
-      <thead><tr><th class="c"><input type="checkbox" id="otAll" aria-label="Select all shown"></th><th>Type</th><th>RRN</th><th>From</th><th>To</th><th class="num">Amount</th><th>Ccy</th><th>Auth</th><th>Age</th><th>Settle amount</th><th></th></tr></thead>
+      <thead><tr><th class="c"><input type="checkbox" id="otAll" aria-label="Select all shown"></th><th>Type</th><th>RRN</th><th>From</th><th>To</th><th class="num">Amount</th><th>Auth</th><th>Age</th><th>Settle amount</th><th></th></tr></thead>
       <tbody id="authTableBody"><tr><td colspan="11" class="muted small">No open transactions</td></tr></tbody>
     </table>
   </div>
+  </div>
 </section>
-</div>
 
-<!-- ================= UAT ================= -->
+<!-- ================= SWITCHES ================= -->
+<section class="view" id="viewSwitch" data-nosnippet aria-labelledby="swHead" hidden>
+  <div class="v-head">
+    <div class="v-title"><h1 id="swHead">Switches</h1><a class="help-q" href="help.html#target" target="_blank" rel="noopener" title="Help: adding your switch (opens in a new tab)" aria-label="Help: adding your switch">?</a></div>
+    <div class="v-acts"><button type="button" class="b" id="swAdd">Add a switch</button></div>
+  </div>
+  <div class="sw-cards" id="targetList" role="group" aria-label="Switch to send to"></div>
+
+  <div class="sw-cols">
+    <div class="sw-main">
+      <form class="sw-part" id="targetForm" autocomplete="off">
+        <h2 class="h2" id="tfTitle">Where is it?</h2>
+        <input type="hidden" id="tfId">
+        <div class="fields three">
+          <label class="field"><span>Name</span><input type="text" id="tfName" placeholder="UAT switch" maxlength="60"></label>
+          <label class="field"><span>Address</span><input type="text" id="tfHost" class="mono" placeholder="192.168.10.20" required spellcheck="false"></label>
+          <label class="field"><span>Port</span><input type="number" id="tfPort" class="mono" placeholder="2100" min="1" max="65535" required></label>
+        </div>
+        <div class="sw-env">
+          <div class="segs" role="group" aria-label="Kind of switch">
+            <button type="button" data-env="test" aria-pressed="true">For testing</button>
+            <button type="button" data-env="production" aria-pressed="false">Production</button>
+          </div>
+          <span class="live-t" id="swLive" hidden>Every run asks you to type the switch's name first.</span>
+        </div>
+        <h2 class="h2">How does it speak?</h2>
+        <div class="field">
+          <label for="tfProfile"><span>Message format</span></label>
+          <select id="tfProfile"></select>
+        </div>
+        <div class="sw-links">
+          <button type="button" class="t-link" id="fmtNew" hidden>New format</button>
+          <button type="button" class="t-link" id="fmtEdit" hidden>Change this format</button>
+          <a class="t-link" id="fmtHelp" href="formats.html" target="_blank" rel="noopener" title="Each format setting, with examples (opens in a new tab)">How formats work</a>
+          <span class="warn-t" id="fmtBroken" hidden></span>
+        </div>
+        <div class="sw-save">
+          <button type="submit" class="b main" id="tfSave" hidden>Save</button>
+          <button type="button" class="b" id="tfCancel" hidden>Cancel</button>
+          <span class="tf-msg" id="tfMsg" role="status"></span>
+        </div>
+      </form>
+
+      <div id="swRest">
+        <section class="sw-part">
+          <div class="ticks">
+            <label class="tick"><input type="checkbox" id="tlsOn"><span>Secure connection (TLS)</span></label>
+            <label class="tick"><input type="checkbox" id="keepOn"><span>Keep the connection open</span></label>
+            <label class="tick sec-tick"><input type="checkbox" id="secPinOn"><span>Send a PIN</span></label>
+            <label class="tick sec-tick"><input type="checkbox" id="secMacOn"><span>Sign messages (MAC)</span></label>
+            <label class="tick sec-tick"><input type="checkbox" id="secChipOn"><span>Send chip data</span></label>
+            <a class="help-q" href="help.html#connection" target="_blank" rel="noopener" title="Help: connection, TLS and keys (opens in a new tab)" aria-label="Help: connection, TLS and keys">?</a>
+          </div>
+          <p class="hint" id="swOld" hidden></p>
+          <input type="hidden" id="tls" value="off"><input type="hidden" id="connection" value="each">
+          <input type="hidden" id="chip" value="off"><input type="hidden" id="mac" value="off">
+          <div class="fields two" id="tlsBox" hidden>
+            <label class="field wide"><span>Certificate fingerprint, for a switch with its own certificate</span><input type="text" id="tlsPin" class="mono" spellcheck="false" autocomplete="off" placeholder="blank: trusted by this PC"></label>
+          </div>
+          <div class="fields two" id="keepBox" hidden>
+            <label class="field"><span>Connections kept open</span><input type="number" id="links" min="1" max="50" step="1" placeholder="1"></label>
+            <label class="field"><span>Echo test after quiet seconds</span><input type="number" id="echoSeconds" min="0" max="3600" step="1" placeholder="off"></label>
+          </div>
+          <div id="secBox" hidden>
+            <div class="sec-body" id="secPinBody" hidden>
+              <div class="fields three">
+                <label class="field"><span>Test PIN</span><input type="text" id="pin" class="mono" inputmode="numeric" maxlength="12" placeholder="1234" autocomplete="off"></label>
+                <label class="field"><span>Block format</span><select id="pinFormat"><option value="0">ISO 0</option><option value="1">ISO 1</option><option value="3">ISO 3</option></select></label>
+              </div>
+<div class="sec-key" id="secPinKey">
+            <span class="sec-have" id="secPinHave" hidden>PIN key <span class="pill code ok" id="secPinKcv" title="Key check value: compare it with the switch's"></span> <span id="secPinState"></span>
+              <button type="button" class="link-btn" id="secPinChange">Change</button> <button type="button" class="link-btn danger" id="secPinRemove">Remove</button></span>
+            <span class="sec-new" id="secPinNew">
+              <label class="field"><span>PIN key <em>16, 32 or 48 hex digits</em></span><input type="password" id="secPinInput" class="mono" autocomplete="off" spellcheck="false" placeholder="Paste the test key"></label>
+              <button type="button" class="btn sm" id="secPinSave">Save key</button>
+            </span>
+          </div>
+            </div>
+            <div class="sec-body" id="secMacBody" hidden>
+              <div class="fields three">
+                <label class="field"><span>MAC method</span><select id="secMacAlg"><option value="x919">X9.19 retail MAC</option><option value="x99">X9.9 single DES</option><option value="cbc3">Triple-DES CBC</option></select></label>
+              </div>
+<div class="sec-key" id="secMacKey">
+            <span class="sec-have" id="secMacHave" hidden>MAC key <span class="pill code ok" id="secMacKcv" title="Key check value: compare it with the switch's"></span> <span id="secMacState"></span>
+              <button type="button" class="link-btn" id="secMacChange">Change</button> <button type="button" class="link-btn danger" id="secMacRemove">Remove</button></span>
+            <span class="sec-new" id="secMacNew">
+              <label class="field"><span>MAC key <em>16, 32 or 48 hex digits</em></span><input type="password" id="secMacInput" class="mono" autocomplete="off" spellcheck="false" placeholder="Paste the test key"></label>
+              <button type="button" class="btn sm" id="secMacSave">Save key</button>
+            </span>
+          </div>
+            </div>
+            <p class="fb-msg" id="secMsg" role="status"></p>
+          </div>
+        </section>
+
+        <section class="sw-part">
+          <div class="v-title"><h2 class="h2">Which card and account?</h2><a class="help-q" href="help.html#settings" target="_blank" rel="noopener" title="Help: card, account and terminal (opens in a new tab)" aria-label="Help: card, account and terminal">?</a></div>
+          <div class="fields three">
+            <label class="field"><span>Test card</span><input type="text" id="pan" class="mono" inputmode="numeric" autocomplete="off" spellcheck="false" value="4000000000000002"></label>
+            <label class="field"><span>Account</span><input type="text" id="account" class="mono" autocomplete="off" spellcheck="false" placeholder="account number"></label>
+            <label class="field"><span>Terminal</span><input type="text" id="terminalId" class="mono" autocomplete="off" spellcheck="false" value="ATM1"></label>
+          </div>
+          <div class="note-warn" id="sampleWarn" hidden></div>
+          <input type="hidden" id="env" value="">
+
+          <details class="more" id="defaultsCard">
+            <summary>More fields <span class="quiet" id="defaultsSummary"></span></summary>
+            <div class="fields three">
+              <label class="field"><span>Currency</span><input type="text" id="currencyCode" value="840" maxlength="3" autocomplete="off"></label>
+              <label class="field"><span>Acquirer</span><input type="text" id="acquiringInstitution" class="mono" value="100001" autocomplete="off"></label>
+              <label class="field"><span>Forwarder</span><input type="text" id="forwardingInstitution" class="mono" value="" placeholder="left out" autocomplete="off"></label>
+              <label class="field"><span>Other bank's acquirer</span><input type="text" id="remoteAcquirer" class="mono" value="" placeholder="not set" title="For test steps sent as if from another bank's terminal" autocomplete="off"></label>
+            </div>
+            <label class="field"><span>More test cards, one per line, used in turn</span><textarea id="pansText" rows="2" class="mono" spellcheck="false" placeholder="4000000000000002"></textarea></label>
+          </details>
+
+          <details class="more" id="rolesBox">
+            <summary>Accounts by role <span class="quiet" id="rolesHint"></span></summary>
+            <div class="v-title"><p class="quiet">A test case can say <span class="mono">@SAVINGS</span>. Each switch has its own account for it.</p><a class="help-q" href="help.html#roles" target="_blank" rel="noopener" title="Help: accounts by role (opens in a new tab)" aria-label="Help: accounts by role">?</a></div>
+            <div class="roles-grid" id="rolesGrid"></div>
+            <div class="saved-note" id="rolesSaved" aria-live="polite"></div>
+          </details>
+
+          <details class="more" id="srcBox">
+            <summary>Sources <span class="quiet" id="srcSummary">none yet</span></summary>
+            <div class="v-title"><p class="quiet">Whose card, and who acquired it: on-us, off-us, international.</p><a class="help-q" href="help.html#sources" target="_blank" rel="noopener" title="Help: sources (opens in a new tab)" aria-label="Help: sources">?</a></div>
+            <button type="button" class="b sm" id="srcEdit">Edit sources</button>
+          </details>
+
+          <details class="more" id="moneyBox">
+            <summary>Money checks <span class="quiet" id="swMoney"></span></summary>
+            <div class="v-title"><p class="quiet">After each step, look at what happened to the account.</p><a class="help-q" href="help.html#money" target="_blank" rel="noopener" title="Help: money checks (opens in a new tab)" aria-label="Help: money checks">?</a></div>
+            <button type="button" class="b sm" id="swDb">Bank database</button>
+            <label class="field"><span>Without a database: ask the balance before and after</span>
+              <select id="balanceCheck">
+                <option value="off">Don't check</option>
+                <option value="report">Report differences</option>
+                <option value="enforce">Fail the step on a difference</option>
+              </select></label>
+          </details>
+          <div class="sw-foot">
+            <span class="saved-note" id="defaultsSaved" aria-live="polite"></span>
+            <button type="button" class="t-link bad" id="swRemove">Remove this switch</button>
+          </div>
+          <span id="defaultsTarget" hidden></span>
+        </section>
+      </div>
+    </div>
+
+    <aside class="paper sw-check" id="swCheck" aria-label="Connection check">
+      <div class="v-title"><h2 class="h2" id="swCheckHead" aria-live="polite">Not checked yet</h2><a class="help-q" href="help.html#check" target="_blank" rel="noopener" title="Help: the connection check (opens in a new tab)" aria-label="Help: the connection check">?</a></div>
+      <ol class="tl small" id="swChecks"></ol>
+      <button type="button" class="b main big" id="swCheckBtn">Check</button>
+      <p class="quiet" id="swCheckNote"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= STAND-IN, SWITCH SETUP, SIMULATOR ================= -->
 <div id="viewStandin" data-nosnippet hidden>
-<main class="si-layout">
+<div class="v-head top"><div class="v-title"><h1>Stand-in</h1><a class="help-q" href="help.html#standin" target="_blank" rel="noopener" title="Help: stand-in rehearsals (opens in a new tab)" aria-label="Help: stand-in rehearsals">?</a></div></div>
+<div class="si-layout">
   <section class="card si-setup">
-    <div class="card-head"><h2>Cutover rehearsal</h2><a class="help-q" href="help.html#standin" target="_blank" rel="noopener" title="Help: stand-in rehearsals (opens in a new tab)" aria-label="Help: stand-in rehearsals">?</a><span class="summary-hint" id="siTargetLine">—</span>
+    <div class="card-head"><h2>Cutover rehearsal</h2><span class="summary-hint" id="siTargetLine">—</span>
       <div class="head-actions"><button type="button" class="btn sm ghost-plain" id="siNew" hidden>New rehearsal</button></div></div>
     <p class="si-lead">The card switch runs in stand-in while no core is connected, then its queue goes to the New Flexcube Core.
       SwitchProof plays the switch through each step and reconciles every transaction, account and GL.</p>
@@ -766,104 +871,19 @@
   <section class="card si-history">
     <div class="card-head"><h2>Rehearsals</h2></div>
     <div class="table-wrap"><table class="tbl">
-      <thead><tr><th>Rehearsal</th><th>Target</th><th>Started</th><th>Reached</th><th class="num">Advices</th><th class="num">Release took</th><th>Result</th><th></th></tr></thead>
+      <thead><tr><th>Rehearsal</th><th>Switch</th><th>Started</th><th>Reached</th><th class="num">Advices</th><th class="num">Release took</th><th>Result</th><th></th></tr></thead>
       <tbody id="siHistory"><tr><td colspan="8" class="muted">No rehearsals yet.</td></tr></tbody>
     </table></div>
   </section>
-</main>
 </div>
-
-<div id="viewSim" data-nosnippet hidden>
-<main class="sim-layout">
-  <section class="card">
-    <div class="card-head"><h2>Simulator</h2><a class="help-q" href="help.html#sim" target="_blank" rel="noopener" title="Help: the simulator (opens in a new tab)" aria-label="Help: the simulator">?</a><span class="summary-hint">SwitchProof answers as the switch or issuer</span></div>
-    <form id="simForm" autocomplete="off" novalidate>
-      <fieldset class="fmt-step">
-        <legend><span class="fmt-no" aria-hidden="true">1</span>Listen</legend>
-        <div class="sim-row">
-          <label class="field"><span>Port</span><input type="number" id="simPort" min="1" max="65535" step="1" value="8583"></label>
-          <fieldset class="seg-set"><legend>For</legend>
-            <div class="seg">
-              <label><input type="radio" name="simListen" value="local" checked><span>This PC</span></label>
-              <label><input type="radio" name="simListen" value="network"><span>The network</span></label>
-            </div>
-          </fieldset>
-          <label class="field"><span>Format</span><select id="simProfile"></select></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="fmt-step">
-        <legend><span class="fmt-no" aria-hidden="true">2</span>Answers <span class="sim-sub">first match wins · otherwise approve</span></legend>
-        <ul class="sim-rules" id="simRules"></ul>
-        <div class="sim-rule-form" id="simRuleForm" hidden>
-          <div class="sim-row">
-            <label class="field sim-wide"><span>Name</span><input type="text" id="srName" maxlength="60" placeholder="Big amounts"></label>
-            <label class="field"><span>Answer <em>code</em></span><input type="text" id="srCode" class="mono" maxlength="4" placeholder="05"></label>
-          </div>
-          <div class="sim-row">
-            <label class="field"><span>Message <em>100, 200 …</em></span><input type="text" id="srCls" class="mono" placeholder="any"></label>
-            <label class="field"><span>Processing code <em>starts</em></span><input type="text" id="srProc" class="mono" inputmode="numeric" placeholder="any"></label>
-            <label class="field"><span>Card <em>starts</em></span><input type="text" id="srBin" class="mono" inputmode="numeric" placeholder="any"></label>
-          </div>
-          <div class="sim-row">
-            <label class="field"><span>Account</span><input type="text" id="srAccount" class="mono" inputmode="numeric" placeholder="any"></label>
-            <label class="field"><span>Amount from</span><input type="text" id="srMin" inputmode="decimal" placeholder="any"></label>
-            <label class="field"><span>Amount to</span><input type="text" id="srMax" inputmode="decimal" placeholder="any"></label>
-          </div>
-          <div class="sim-row">
-            <label class="field"><span>Delay <em>ms</em></span><input type="number" id="srDelay" min="0" max="120000" step="100" placeholder="0"></label>
-            <label class="fmt-check"><input type="checkbox" id="srNoReply"><span>Don't reply at all</span></label>
-          </div>
-          <div class="fb-actions">
-            <button type="button" class="link-btn danger" id="srDelete" hidden>Remove rule</button>
-            <span class="fb-msg" id="srMsg"></span>
-            <button type="button" class="btn ghost" id="srCancel">Cancel</button>
-            <button type="button" class="btn primary" id="srSave">Keep rule</button>
-          </div>
-        </div>
-        <button type="button" class="btn sm ghost-plain" id="simAddRule">Add a rule</button>
-      </fieldset>
-
-      <fieldset class="fmt-step">
-        <legend><span class="fmt-no" aria-hidden="true">3</span>Balances</legend>
-        <div class="sim-row sim-bal">
-          <label class="fmt-check"><input type="checkbox" id="simKeep"><span>Keep balances, from</span></label>
-          <input type="text" id="simOpening" inputmode="decimal" value="10000.00" aria-label="Opening balance">
-          <label class="field"><span>Currency</span><input type="text" id="simCcy" class="mono" maxlength="3" value="840"></label>
-        </div>
-      </fieldset>
-
-      <span class="plan-hint" id="simLock" hidden>The simulator is part of the Team plan.</span>
-      <p class="fb-msg" id="simMsg" role="status"></p>
-      <button type="submit" class="btn primary sim-go" id="simGo">Start simulator</button>
-    </form>
-  </section>
-
-  <section class="card">
-    <div class="sim-stats">
-      <div><span class="kpi-label">Status</span><b id="simState">Stopped</b></div>
-      <div><span class="kpi-label">Messages</span><b id="simCount">0</b></div>
-      <div><span class="kpi-label">Connected</span><b id="simConn">0</b></div>
-    </div>
-    <p class="sim-where" id="simWhere"></p>
-    <div class="table-wrap tall"><table class="tbl">
-      <thead><tr><th>Time</th><th>Message</th><th>Card</th><th>Account</th><th class="num">Amount</th><th>Answer</th></tr></thead>
-      <tbody id="simLog"><tr><td colspan="6" class="muted">Nothing yet. Start the simulator and point your ATM, POS or switch at it.</td></tr></tbody>
-    </table></div>
-    <div id="simBalBox" hidden>
-      <h3 class="sim-h3">Balances <span class="sim-sub">available / ledger</span></h3>
-      <div class="table-wrap short"><table class="tbl"><tbody id="simBal"></tbody></table></div>
-    </div>
-  </section>
-</main>
 </div>
 
 <div id="viewSetup" data-nosnippet hidden>
-<main class="st-layout">
+<div class="v-head top"><div class="v-title"><h1>Switch setup</h1><a class="help-q" href="help.html#setup" target="_blank" rel="noopener" title="Help: switch setup (opens in a new tab)" aria-label="Help: switch setup">?</a></div></div>
+<div class="st-layout">
   <section class="card st-flow">
     <div class="card-head">
       <h2>Customize a transaction</h2>
-      <a class="help-q" href="help.html#setup" target="_blank" rel="noopener" title="Help: switch setup (opens in a new tab)" aria-label="Help: switch setup">?</a>
       <span class="summary-hint" id="stTargetLine">—</span>
       <div class="head-actions">
         <span class="summary-hint" id="stReadAt"></span>
@@ -872,7 +892,7 @@
       </div>
     </div>
     <p class="plan-hint" id="stLock" hidden>Switch customization is part of the Enterprise plan.</p>
-    <div class="empty-note st-nodb" id="stNoDb" hidden><span>No bank database is set up for this target.</span>
+    <div class="empty-note st-nodb" id="stNoDb" hidden><span>No bank database is set up for this switch.</span>
       <button type="button" class="btn sm ghost-plain" id="stDbOpen">Set up the bank database</button>
       <button type="button" class="btn sm ghost-plain" id="stUpOpen">Upload the setup instead</button></div>
     <p class="empty-note" id="stNoReading" hidden>Press Read setup: SwitchProof reads this switch's setup (read-only).</p>
@@ -980,8 +1000,96 @@
       </li>
     </ol>
   </section>
-</main>
 </div>
+</div>
+
+<div id="viewSim" data-nosnippet hidden>
+<div class="v-head top"><div class="v-title"><h1>Simulator</h1><a class="help-q" href="help.html#sim" target="_blank" rel="noopener" title="Help: the simulator (opens in a new tab)" aria-label="Help: the simulator">?</a></div></div>
+<div class="sim-layout">
+  <section class="card">
+    <div class="card-head"><h2>Answer as the switch or issuer</h2></div>
+    <form id="simForm" autocomplete="off" novalidate>
+      <fieldset class="fmt-step">
+        <legend><span class="fmt-no" aria-hidden="true">1</span>Listen</legend>
+        <div class="sim-row">
+          <label class="field"><span>Port</span><input type="number" id="simPort" min="1" max="65535" step="1" value="8583"></label>
+          <fieldset class="seg-set"><legend>For</legend>
+            <div class="seg">
+              <label><input type="radio" name="simListen" value="local" checked><span>This PC</span></label>
+              <label><input type="radio" name="simListen" value="network"><span>The network</span></label>
+            </div>
+          </fieldset>
+          <label class="field"><span>Format</span><select id="simProfile"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fmt-step">
+        <legend><span class="fmt-no" aria-hidden="true">2</span>Answers <span class="sim-sub">first match wins · otherwise approve</span></legend>
+        <ul class="sim-rules" id="simRules"></ul>
+        <div class="sim-rule-form" id="simRuleForm" hidden>
+          <div class="sim-row">
+            <label class="field sim-wide"><span>Name</span><input type="text" id="srName" maxlength="60" placeholder="Big amounts"></label>
+            <label class="field"><span>Answer <em>code</em></span><input type="text" id="srCode" class="mono" maxlength="4" placeholder="05"></label>
+          </div>
+          <div class="sim-row">
+            <label class="field"><span>Message <em>100, 200 …</em></span><input type="text" id="srCls" class="mono" placeholder="any"></label>
+            <label class="field"><span>Processing code <em>starts</em></span><input type="text" id="srProc" class="mono" inputmode="numeric" placeholder="any"></label>
+            <label class="field"><span>Card <em>starts</em></span><input type="text" id="srBin" class="mono" inputmode="numeric" placeholder="any"></label>
+          </div>
+          <div class="sim-row">
+            <label class="field"><span>Account</span><input type="text" id="srAccount" class="mono" inputmode="numeric" placeholder="any"></label>
+            <label class="field"><span>Amount from</span><input type="text" id="srMin" inputmode="decimal" placeholder="any"></label>
+            <label class="field"><span>Amount to</span><input type="text" id="srMax" inputmode="decimal" placeholder="any"></label>
+          </div>
+          <div class="sim-row">
+            <label class="field"><span>Delay <em>ms</em></span><input type="number" id="srDelay" min="0" max="120000" step="100" placeholder="0"></label>
+            <label class="fmt-check"><input type="checkbox" id="srNoReply"><span>Don't reply at all</span></label>
+          </div>
+          <div class="fb-actions">
+            <button type="button" class="link-btn danger" id="srDelete" hidden>Remove rule</button>
+            <span class="fb-msg" id="srMsg"></span>
+            <button type="button" class="btn ghost" id="srCancel">Cancel</button>
+            <button type="button" class="btn primary" id="srSave">Keep rule</button>
+          </div>
+        </div>
+        <button type="button" class="btn sm ghost-plain" id="simAddRule">Add a rule</button>
+      </fieldset>
+
+      <fieldset class="fmt-step">
+        <legend><span class="fmt-no" aria-hidden="true">3</span>Balances</legend>
+        <div class="sim-row sim-bal">
+          <label class="fmt-check"><input type="checkbox" id="simKeep"><span>Keep balances, from</span></label>
+          <input type="text" id="simOpening" inputmode="decimal" value="10000.00" aria-label="Opening balance">
+          <label class="field"><span>Currency</span><input type="text" id="simCcy" class="mono" maxlength="3" value="840"></label>
+        </div>
+      </fieldset>
+
+      <span class="plan-hint" id="simLock" hidden>The simulator is part of the Team plan.</span>
+      <p class="fb-msg" id="simMsg" role="status"></p>
+      <button type="submit" class="btn primary sim-go" id="simGo">Start simulator</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="sim-stats">
+      <div><span class="kpi-label">Status</span><b id="simState">Stopped</b></div>
+      <div><span class="kpi-label">Messages</span><b id="simCount">0</b></div>
+      <div><span class="kpi-label">Connected</span><b id="simConn">0</b></div>
+    </div>
+    <p class="sim-where" id="simWhere"></p>
+    <div class="table-wrap tall"><table class="tbl">
+      <thead><tr><th>Time</th><th>Message</th><th>Card</th><th>Account</th><th class="num">Amount</th><th>Answer</th></tr></thead>
+      <tbody id="simLog"><tr><td colspan="6" class="muted">Nothing yet. Start the simulator and point your ATM, POS or switch at it.</td></tr></tbody>
+    </table></div>
+    <div id="simBalBox" hidden>
+      <h3 class="sim-h3">Balances <span class="sim-sub">available / ledger</span></h3>
+      <div class="table-wrap short"><table class="tbl"><tbody id="simBal"></tbody></table></div>
+    </div>
+  </section>
+</div>
+</div>
+</main>
+</div><!-- /stage -->
 
 <dialog class="fb-dlg st-src-dlg" id="stUpDlg" aria-labelledby="stUpTitle">
   <div class="dlg-head">
@@ -1018,89 +1126,6 @@
     <select id="stDays"><option value="1">1 day</option><option value="7" selected>7 days</option><option value="30">30 days</option></select></label>
 </dialog>
 
-<div id="viewUat" data-nosnippet hidden>
-<main class="uat-layout">
-
-  <section class="card uat-lib">
-    <div class="card-head">
-      <h2>Test cases</h2>
-      <a class="help-q" href="help.html#uat" target="_blank" rel="noopener" title="Help: UAT test cases (opens in a new tab)" aria-label="Help: UAT test cases">?</a>
-      <span class="pill neutral" id="caseCount">0</span>
-      <div class="head-actions">
-        <button class="btn sm ghost-plain" id="caseTemplateBtn" type="button" title="Download the spreadsheet layout">Template</button>
-        <label class="btn sm ghost-plain" title="Import cases from CSV (same case_id replaces)">Import<input type="file" id="caseImport" accept=".csv,.txt,.tsv" hidden></label>
-        <button class="btn sm ghost-plain" id="caseExportBtn" type="button">Export</button>
-        <button class="btn sm primary-sm" id="caseNewBtn" type="button">+ New case</button>
-      </div>
-    </div>
-    <div class="uat-toolbar">
-      <label class="chk"><input type="checkbox" id="caseAll"> <span>All</span></label>
-      <input type="search" id="caseSearch" placeholder="Filter by id, name or action">
-      <button class="link-btn danger" id="caseDeleteBtn" type="button" disabled>Delete selected</button>
-    </div>
-    <ul class="case-list" id="caseList"><li class="muted small">Loading…</li></ul>
-  </section>
-
-  <section class="uat-side">
-    <div class="card">
-      <div class="card-head"><h2>Execute</h2><a class="help-q" href="help.html#uat-run" target="_blank" rel="noopener" title="Help: running UAT (opens in a new tab)" aria-label="Help: running UAT">?</a><span class="summary-hint" id="uatTargetLine">—</span></div>
-      <div class="sample-banner" id="uatSampleWarn" role="alert" hidden></div>
-      <div class="field-row two">
-        <label class="field"><span>Tester</span><input type="text" id="uatTester" placeholder="Name on the report" maxlength="60"></label>
-        <label class="field"><span>Defaults for this target</span><div class="defaults-line mono" id="uatDefaults">—</div></label>
-      </div>
-      <details class="roles" id="rolesBox">
-        <summary>
-          <span>Account roles for this target</span> <a class="help-q" href="help.html#roles" target="_blank" rel="noopener" title="Help: account roles (opens in a new tab)" aria-label="Help: account roles">?</a>
-          <span class="summary-hint" id="rolesHint"></span>
-          <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </summary>
-        <p class="hint">Cases can use <span class="mono">@ROLE</span> instead of an account number. Each target maps a role to its own account, so the same cases run on UAT and on production. Negative cases need an account that has been prepared in Flexcube, e.g. with a debit freeze.</p>
-        <div class="roles-grid" id="rolesGrid"></div>
-        <div class="saved-note" id="rolesSaved" aria-live="polite"></div>
-      </details>
-      <div class="fire-bar flat">
-        <div class="fire-summary" id="uatSummary">Select cases on the left.</div>
-        <span class="plan-hint" id="uatLimit" hidden></span>
-        <button class="btn primary" id="uatRunBtn" type="button" disabled>
-          <svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg>
-          Run selected
-        </button>
-      </div>
-      <div class="banner" id="uatError" hidden></div>
-    </div>
-
-    <div class="card">
-      <div class="run-head">
-        <div>
-          <div class="run-title" id="uatRunTitle">No run open</div>
-          <div class="run-sub mono" id="uatRunSub">Results and evidence for a run appear here.</div>
-        </div>
-        <span id="uatRunStatus" class="status idle">Idle</span>
-      </div>
-      <div class="progress"><div id="uatProgress" class="progress-fill"></div></div>
-      <div class="run-actions" id="uatRunActions" hidden>
-        <a class="btn sm ghost-plain" id="uatReportBtn" target="_blank" rel="noopener">Open report (print to PDF)</a>
-        <a class="btn sm ghost-plain" id="uatCsvBtn">Evidence CSV</a>
-        <a class="btn sm ghost-plain" id="uatBankBtn" title="One row per case in the bank's test-sheet columns">Bank sheet CSV</a>
-        <button type="button" class="btn sm ghost-plain" id="uatMoneyRecheck" hidden title="FLEXCUBE can post minutes after the switch approves: look again now">Check money again</button>
-      </div>
-      <div id="uatResults" class="uat-results"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><h2>Run history</h2><a class="help-q" href="help.html#uat-run" target="_blank" rel="noopener" title="Help: UAT evidence and run history (opens in a new tab)" aria-label="Help: UAT evidence and run history">?</a><span class="summary-hint">saved in uat-runs/</span></div>
-      <div class="table-wrap">
-        <table class="tbl">
-          <thead><tr><th>Run</th><th>Target</th><th>Tester</th><th>Passed</th><th></th></tr></thead>
-          <tbody id="runHistory"><tr><td colspan="5" class="muted small">No runs yet</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-</main>
-</div>
-
 <dialog class="case-dlg" id="caseDlg" aria-labelledby="cdTitle">
   <form method="dialog" id="caseForm" autocomplete="off">
     <div class="dlg-head">
@@ -1123,7 +1148,7 @@
     </div>
     <div class="table-wrap">
       <table class="tbl cd-steps">
-        <thead><tr><th>#</th><th>Action</th><th>From</th><th>To</th><th>Amount</th><th>Ccy</th><th>Settle amt</th><th title="Settle / Reverse: the RRN of the transaction to act on. Blank = the latest approved step above">Of RRN</th><th title="Where it comes from: the target's sources (Message defaults)">Source</th><th>Card (opt.)</th><th title="Processing code override">Proc</th><th title="Remote on-us: sent with the target's remote acquirer">Remote</th><th>Expect</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>Action</th><th>Expect</th><th>From</th><th>To</th><th>Amount</th><th>Ccy</th><th>Settle amt</th><th title="Settle / Reverse: the RRN of the transaction to act on. Blank = the latest approved step above">Of RRN</th><th title="Whose card it is and who took it: one of the sources of this switch">Source</th><th>Card (opt.)</th><th title="Processing code override">Proc</th><th title="Remote on-us: sent with the other bank's acquirer">Remote</th><th><span class="sr-only">Move or remove</span></th></tr></thead>
         <tbody id="cdSteps"></tbody>
       </table>
     </div>
@@ -1143,6 +1168,7 @@
     </div>
   </form>
 </dialog>
+
 
 <div class="gate" id="gate" hidden>
   <aside class="gx-side" id="gateIntro" aria-label="About SwitchProof">
@@ -1242,7 +1268,7 @@
           <button class="gx-btn" id="gcAllowBtn" type="button">Connect</button>
         </div>
         <p class="gx-note">The console runs in this browser. Messages to your switch are sent by SwitchProof for Windows on a PC inside your network.</p>
-        <p class="gx-note gx-note-upgrade"><b>Already installed SwitchProof?</b> Versions before 1.4 can't connect to switchproof.online. Download and run the installer below: it closes the old version, updates it and keeps your targets, test cases and results.</p>
+        <p class="gx-note gx-note-upgrade"><b>Already installed SwitchProof?</b> Versions before 1.4 can't connect to switchproof.online. Download and run the installer below: it closes the old version, updates it and keeps your switches, test cases and results.</p>
         <ol class="gx-steps">
           <li>
             <b>Download SwitchProof for Windows</b>
@@ -1260,7 +1286,7 @@
           </li>
           <li>
             <b>Add your switch</b>
-            <span>Under <b>Target</b>, top right: the switch IP address and port.</span>
+            <span>Under <b>Switches</b>, in the menu: its address and port. Then press <b>Check</b>.</span>
           </li>
         </ol>
         <details class="gate-manual">
@@ -1288,7 +1314,7 @@
           </li>
           <li>
             <b>Run the installer</b>
-            <span>It closes the running SwitchProof, replaces the old version and starts the new one. Your targets, test cases and evidence are kept.</span>
+            <span>It closes the running SwitchProof, replaces the old version and starts the new one. Your switches, test cases and evidence are kept.</span>
           </li>
           <li>
             <b>Come back to this page</b>
@@ -1545,13 +1571,13 @@
 <dialog class="fb-dlg src-dlg" id="srcDlg" aria-labelledby="srcTitle">
   <div class="dlg-head">
     <div>
-      <p class="fb-eyebrow">Message defaults</p>
+      <p class="fb-eyebrow">Switches</p>
       <h2 id="srcTitle">Sources for <span id="srcTarget">—</span></h2>
     </div>
     <span class="dlg-head-end"><a class="help-q" href="help.html#sources" target="_blank" rel="noopener" title="Help: sources (opens in a new tab)" aria-label="Help: sources">?</a><button type="button" class="t-btn" id="srcClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
   </div>
   <div class="src-box">
-        <div class="src-head"><b>Sources</b><span class="hint">Where transactions come from: whose card (F2, by its BIN) and who acquired it (F32). Blank fields use the defaults above. Pick a source per run, bundle item or UAT step.</span></div>
+        <div class="src-head"><b>Sources</b><span class="hint">Where transactions come from: whose card (F2, by its BIN) and who acquired it (F32). Blank fields use the switch's own. Pick a source for a load test, a type in a mix or a step of a test case.</span></div>
         <div class="table-wrap"><table class="tbl src-table">
           <thead><tr><th>Name</th><th>Kind</th><th>Card <em>F2</em></th><th>Acquirer <em>F32</em></th><th>Forwarding <em>F33</em></th><th>Terminal <em>F41</em></th><th>MCC <em>F18</em></th><th>Entry <em>F22</em></th><th>Should post</th><th></th></tr></thead>
           <tbody id="srcRows"></tbody>
@@ -1602,7 +1628,7 @@
       </div>
       <p class="si-note">Placeholders, filled in for each message: <span class="mono">{random:8} {date:MMdd} {account} {to} {amount} {currency} {terminal} {stan} {rrn} {pan}</span></p>
       <p class="ty-error" id="tyError" hidden></p>
-      <details class="si-details" id="tyTestBox"><summary>Test send to the active target</summary>
+      <details class="si-details" id="tyTestBox"><summary>Test send to the switch</summary>
         <div class="field-row three">
           <label class="field"><span>Account <em>or @ROLE</em></span><input type="text" id="tyTestFrom" class="mono"></label>
           <label class="field"><span>To account <em>if it needs one</em></span><input type="text" id="tyTestTo" class="mono"></label>
@@ -1798,7 +1824,7 @@
         <label class="field"><span>Type</span>
           <select id="fbKind"><option value="feature">New feature</option><option value="change">Change to an existing feature</option><option value="problem">Something isn't working</option></select></label>
         <label class="field"><span>Area</span>
-          <select id="fbArea"><option>Load test</option><option>UAT test cases</option><option>UAT reports &amp; evidence</option><option>Open transactions</option><option>Switch targets &amp; message formats</option><option>Transaction types</option><option>Installer &amp; agent</option><option>Sign-in &amp; website</option><option>Other</option></select></label>
+          <select id="fbArea"><option>Load test</option><option>UAT test cases</option><option>UAT reports &amp; evidence</option><option>Open transactions</option><option value="Switch targets &amp; message formats">Switches &amp; message formats</option><option>Transaction types</option><option>Installer &amp; agent</option><option>Sign-in &amp; website</option><option>Other</option></select></label>
         <label class="field"><span>How important?</span>
           <select id="fbImpact"><option value="nice">Nice to have</option><option value="important">Important</option><option value="blocking">Blocking our testing</option></select></label>
       </div>
@@ -1909,8 +1935,70 @@
     <button type="button" class="t-btn" id="relClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <p class="rel-lead">What changed in each version of SwitchProof. The website always runs the latest release; SwitchProof on your PC asks to update when it's older than the website needs.</p>
-  <nav class="rel-index" id="relIndex" aria-label="Versions"><button type="button" data-rel="1.5.0">1.5.0</button><button type="button" data-rel="1.4.9">1.4.9</button><button type="button" data-rel="1.4.8">1.4.8</button><button type="button" data-rel="1.4.7">1.4.7</button><button type="button" data-rel="1.4.6">1.4.6</button><button type="button" data-rel="1.4.5">1.4.5</button><button type="button" data-rel="1.4.4">1.4.4</button><button type="button" data-rel="1.4.3">1.4.3</button><button type="button" data-rel="1.4.2">1.4.2</button><button type="button" data-rel="1.4.1">1.4.1</button><button type="button" data-rel="1.4.0">1.4.0</button><button type="button" data-rel="1.3.0">1.3.0</button><button type="button" data-rel="early">Before 1.3.0</button></nav>
+  <nav class="rel-index" id="relIndex" aria-label="Versions"><button type="button" data-rel="1.6.0">1.6.0</button><button type="button" data-rel="1.5.0">1.5.0</button><button type="button" data-rel="1.4.9">1.4.9</button><button type="button" data-rel="1.4.8">1.4.8</button><button type="button" data-rel="1.4.7">1.4.7</button><button type="button" data-rel="1.4.6">1.4.6</button><button type="button" data-rel="1.4.5">1.4.5</button><button type="button" data-rel="1.4.4">1.4.4</button><button type="button" data-rel="1.4.3">1.4.3</button><button type="button" data-rel="1.4.2">1.4.2</button><button type="button" data-rel="1.4.1">1.4.1</button><button type="button" data-rel="1.4.0">1.4.0</button><button type="button" data-rel="1.3.0">1.3.0</button><button type="button" data-rel="early">Before 1.3.0</button></nav>
   <div class="rel-body" id="relBody">
+    <section class="rel" id="rel-1.6.0">
+        <div class="rel-head"><h3>1.6.0</h3><span class="rel-date">24 December 2026</span><span class="rel-tag">A new console, an ATM and a POS on screen, right amounts</span></div>
+        <p class="rel-soon" id="relSoon" hidden>This website has the new console already. The rest needs SwitchProof 1.6.0 on your PC, which isn't out yet.</p>
+        <h4>The new console</h4>
+        <ul>
+          <li><b>Overview</b> shows what is left before sign-off, with a button for each.</li>
+          <li><b>Send one</b>: fill in a sentence, send it, then reverse it, settle it or save it as a test case.</li>
+          <li><b>ATM and POS on screen</b>: withdraw, pay, tap, insert or swipe. Let the cash jam or the answer get lost, and see what the switch saw.</li>
+          <li><b>Test cases</b>: what you expect and what you got side by side, changed in place.</li>
+          <li><b>Load test</b>: pick a goal, such as a normal day or payday, and get the verdict first.</li>
+          <li><b>Results</b>: every run in one list, compared with the one before, and a sheet to print for sign-off.</li>
+          <li><b>Switches</b>: address, format, keys and accounts in one place, with a check that shows how far a message gets.</li>
+          <li>The bar at the top says whether your switch really answered. For a switch marked as production it turns red, and you type its name before anything is sent.</li>
+          <li><b>Plain</b> or <b>Technical</b> hides or shows message types, fields and codes.</li>
+          <li>Where things went: Target is now Switches, UAT is Test cases, Open transactions are under Results, and message defaults and accounts are with their switch. Nothing you saved is lost.</li>
+        </ul>
+        <h4>Runs and evidence</h4>
+        <ul>
+          <li>A run of test cases can be stopped. The message on its way is answered first, and the report says what wasn't run.</li>
+          <li>A reviewer signs a finished run, and a seal shows whether its evidence was edited since.</li>
+          <li>Printed reports say Switch and Mix where they said Target and Bundle.</li>
+        </ul>
+        <h4>ATM and POS messages</h4>
+        <ul>
+          <li>The PIN you type is the one that is sent, so a wrong one can be tried.</li>
+          <li>How the card was read goes out in field 22 of 1987 messages, when your switch's format has that field.</li>
+          <li>A reversal can give back a part, for when only some of the cash came out or one item goes back.</li>
+        </ul>
+        <h4>Command line</h4>
+        <ul>
+          <li>A switch marked as production needs <code>--production</code>, so a script can't send there by mistake.</li>
+        </ul>
+        <h4>Amounts</h4>
+        <ul>
+          <li>Every currency goes out in its own decimals. Before, 1.250 KWD was sent as 0.125 and 1,000 JPY as 100,000. Currencies with two decimals, such as USD, EUR, SAR and AED, were always right.</li>
+          <li>If you tested in a currency with three decimals (KWD, BHD, OMR, JOD, IQD, LYD, TND) or none (JPY, KRW, XAF, XOF, UGX and others), run those tests again.</li>
+          <li>All ISO 4217 currencies are known, by letters or digits. An amount its currency can't hold is refused before the run starts, never rounded.</li>
+        </ul>
+        <h4>Replies</h4>
+        <ul>
+          <li>A reply now has to answer its request: the right message type, the same trace number and RRN, and for an approval the same amount and currency. Until now a UAT step passed on the response code alone.</li>
+          <li>Approvals for part of the amount (code 10) count as approvals, for the amount in the reply.</li>
+        </ul>
+        <h4>Timeouts and follow-ups</h4>
+        <ul>
+          <li>A transaction that got no usable answer may still have been posted. It's now listed under Open transactions so you can reverse it, and a Reverse step in UAT can take it back. The command line lists the RRNs.</li>
+          <li>Reversals and settlements each get their own trace number. They used the time of day, so all those of one second shared one.</li>
+          <li>A value longer than its field, such as a 10-character terminal ID in an 8-character field, is refused. It used to be sent and pushed the rest of the message out of place.</li>
+        </ul>
+        <h4>Evidence</h4>
+        <ul>
+          <li>UAT evidence and the switch report show the message as it was sent, with the chip data and MAC. A PIN, a PIN block or track data is never kept.</li>
+        </ul>
+        <h4>Simulator <span class="rel-plan">Team</span></h4>
+        <ul>
+          <li>Balances now follow each transaction: a settlement releases the hold instead of taking the money twice, a repeated reversal credits once, and a transfer credits the other account.</li>
+        </ul>
+        <h4>Also</h4>
+        <ul>
+          <li>SwitchProof works on PCs set to Arabic, Persian or Bangla. On some of them no message could be sent.</li>
+        </ul>
+      </section>
     <section class="rel" id="rel-1.5.0">
         <div class="rel-head"><h3>1.5.0</h3><span class="rel-date">11 November 2026</span><span class="rel-tag">Any switch format, honest numbers, a simulator and a command line</span></div>
         <h4>Message formats <span class="rel-plan">Team</span></h4>
@@ -1943,7 +2031,7 @@
         <ul>
           <li>New Simulator tab: SwitchProof answers as the switch or issuer, so you can test an ATM, a POS or your own switch's link without the real host.</li>
           <li>Rules decide the answer by message type, processing code, card range, account or amount: a response code, a delay, or no reply at all. Everything else is approved.</li>
-          <li>It can keep balances, so withdrawals, holds, reversals and insufficient funds behave as they would on a host.</li>
+          <li>It can keep balances per account, and declines when the money runs out. (Settlements, repeats and transfers were booked wrongly until 1.6.0.)</li>
         </ul>
         <h4>Money check without a database <span class="rel-plan">Enterprise</span></h4>
         <ul>
@@ -2111,10 +2199,25 @@
       </section>
   </div>
 </dialog>
+<dialog class="live-dlg" id="liveDlg" aria-labelledby="liveWhat">
+  <div class="top">This is a production switch</div>
+  <form method="dialog" autocomplete="off">
+    <h2 id="liveWhat"></h2>
+    <p>Real accounts and real money. Type the switch's name to go on.</p>
+    <label><span id="liveAsk"></span><input type="text" id="liveName" autocomplete="off" spellcheck="false" aria-labelledby="liveAsk"></label>
+    <div class="acts">
+      <button type="button" class="b" id="liveCancel">Cancel</button>
+      <button type="submit" class="b live" id="liveGo" value="go" disabled>Go on</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="config.js?v=20261112230012"></script>
-<script src="agent.js?v=20261112230012"></script>
-<script src="app.js?v=20261112230012"></script>
+<script src="config.js?v=20261224200330"></script>
+<script src="agent.js?v=20261224200330"></script>
+<script src="app.js?v=20261224200330"></script>
+<script src="send.js?v=20261224200330"></script>
+<script src="console.js?v=20261224200330"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261112230012">
+<link rel="stylesheet" href="style.css?v=20261224200330">
 <script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 </head>
 <body class="doc-page">
@@ -65,7 +65,23 @@
         <li>Honest numbers: when SwitchProof itself can't keep your pace, it says so</li>
       </ul>
     </div>
-    <figure class="fx-fig"><a href="help-results.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-results.webp" width="740" height="705" loading="lazy" alt="Load test results: 300 withdrawals over 30 seconds, 270 approved and 30 declined, 10 a second, half within 38 ms, 95% within 47 ms, 99% within 53 ms, with the throughput chart and response codes."></a><figcaption>300 withdrawals against the simulator. Test data.</figcaption></figure>
+    <figure class="fx-fig"><a href="help-results.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-results.webp" width="1024" height="560" loading="lazy" alt="A load test result headed The switch kept up: 800 transactions at 40 a second, 95% within 54 ms, all answered, with the answer time and the answers a second over the run."></a><figcaption>A normal day of mixed traffic against the simulator. Test data.</figcaption></figure>
+  </section>
+
+  <section class="fx-row" id="atm-pos">
+    <div class="fx-text">
+      <p class="fx-k">ATM and POS</p>
+      <h2>A cash machine and a card terminal on screen</h2>
+      <p>Use them like the real ones. Every button sends a real message to your switch, and beside the machine you see what the switch saw.</p>
+      <ul>
+        <li>Withdrawal, balance, mini statement and transfer at the cash machine</li>
+        <li>Sale, refund and void at the terminal: tap, insert or swipe</li>
+        <li>Things that go wrong: no cash comes out, or the answer gets lost, and the money goes back to the account</li>
+        <li>A check that the cash given and the money off the account match</li>
+        <li>Any visit can be saved as a test case</li>
+      </ul>
+    </div>
+    <figure class="fx-fig"><a href="help-pos.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-pos.webp" width="1280" height="1040" loading="lazy" alt="The drawn card terminal after a sale of 72.50 USD: Approved on its screen, the receipt above it, and beside it the purchase as the switch saw it."></a><figcaption>A sale at the card terminal. Test data.</figcaption></figure>
   </section>
 
   <section class="fx-row" id="uat">
@@ -81,7 +97,7 @@
         <li>Money checks: what each transaction really did to the account <span class="hp-plan">Enterprise</span></li>
       </ul>
     </div>
-    <figure class="fx-fig"><a href="help-uat.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-uat.webp" width="1280" height="900" loading="lazy" alt="The UAT screen: a library of test cases, and a finished run with every case passed and one opened to show each step's expected and actual response code."></a><figcaption>A UAT run, one case opened to its steps. Test data.</figcaption></figure>
+    <figure class="fx-fig"><a href="help-uat.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-uat.webp" width="1280" height="800" loading="lazy" alt="Test cases: nine of ten pass; the list at the left, and at the right the case that needs a look, with the answer each step expected and the one it got."></a><figcaption>Nine of ten pass, and the one that needs a look. Test data.</figcaption></figure>
   </section>
 
   <section class="fx-row" id="simulator">
@@ -96,7 +112,7 @@
         <li>Runs from the console or the command line</li>
       </ul>
     </div>
-    <figure class="fx-fig"><a href="help-sim.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-sim.webp" width="1280" height="829" loading="lazy" alt="The simulator listening on a port with one rule, its log of withdrawals and answers, and the balances it keeps for each account."></a><figcaption>The simulator answering a load test. Test data.</figcaption></figure>
+    <figure class="fx-fig"><a href="help-sim.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-sim.webp" width="1280" height="900" loading="lazy" alt="The simulator listening on a port with one rule, its log of withdrawals and answers, and the balances it keeps for each account."></a><figcaption>The simulator answering a load test. Test data.</figcaption></figure>
   </section>
 
   <section class="fx-more" id="more">

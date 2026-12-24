@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261112230012">
+<link rel="stylesheet" href="style.css?v=20261224200330">
 <script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 </head>
 <body class="doc-page">
@@ -74,10 +74,10 @@
       <tr><td>ISO 2003</td><td>Message types 2xxx on the 1993 field layout.</td></tr>
     </tbody>
   </table>
-  <p>All four write plain text with a binary bitmap. If your switch does too and its fields match, pick one for your target and you're done.</p>
+  <p>All four write plain text with a binary bitmap. If your switch does too and its fields match, pick one for your switch and you're done.</p>
 
   <h2 id="steps">Making your own format</h2>
-  <p>In the console, open <b>Target</b> (top right), then <b>New format</b> under the format list.</p>
+  <p>In the console, open <b>Switches</b>, then <b>New format</b> under the message format.</p>
   <ol>
     <li><b>Start from</b> the built-in format closest to your switch, and give it a name.</li>
     <li><b>How your switch writes messages</b>: the settings below. Leave a setting alone if you're not sure.</li>
@@ -146,9 +146,11 @@
   "fields": { "2": "LLN:19", "35": "LLZ:37", "48": "LLL:999" },
   "messages": { "0200": "2 3 4 7 11 12 13 22 25 35 37 41 42 49 52" },
   "approved": ["00"],
+  "partial": ["10"],
+  "replyMayChange": [37],
   "procCodes": { "REFUND": "200000" }
 }</pre>
-  <p><code>messages</code> limits a message type to the fields listed; without it, every field that is set is sent. <code>approved</code> lists the response codes that mean approved. <code>procCodes</code> sets your switch's processing code for a transaction type.</p>
+  <p><code>messages</code> limits a message type to the fields listed; without it, every field that is set is sent. <code>approved</code> lists the response codes that mean approved, and <code>partial</code> those that approve part of the amount (10 unless you say otherwise; 002 in 1993 and 2003). SwitchProof checks that a reply repeats its request's trace number (11) and RRN (37), and an approval also the amount (4) and currency (49): <code>replyMayChange</code> lists the ones your switch fills with a value of its own. <code>procCodes</code> sets your switch's processing code for a transaction type.</p>
 
   <h2>Help</h2>
   <p>Stuck on a format? Send the hex of one message, with card numbers replaced, to <a href="mailto:support@switchproof.online">support@switchproof.online</a>.</p>

@@ -8,8 +8,31 @@ const store = {
   set(k, v) { try { localStorage.setItem('ss.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
 };
 
+/** Says that something changed, so each screen can redraw itself: 'targets', 'open', 'plan', 'conn', 'cases', 'uat', 'types', 'theme'. */
+const tell = (what, detail) => document.dispatchEvent(new CustomEvent('sp:' + what, { detail }));
+
+const onSp = (names, fn) => names.split(' ').forEach(n => document.addEventListener('sp:' + n, fn));
+
 function escapeHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// ---------- Small parts of the screens ----------
+const MARKS = { ok: 'M3 8.4l3.3 3.3L13 4.8', bad: 'M4 4l8 8M12 4l-8 8', warn: 'M8 3v6.4M8 12.2v.8', none: 'M4 8h8' };
+const mk = (kind) => `<svg class="mk ${kind}" viewBox="0 0 16 16" aria-hidden="true"><path d="${MARKS[kind]}"/></svg>`;
+const num = (v) => Math.round(Number(v) || 0).toLocaleString('en-US');
+const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : many || one + 's'}`;
+const inWords = (n) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || num(n);
+const isToday = (t) => new Date(t).toDateString() === new Date().toDateString();
+const timeOf = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const dateOf = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+const whenOf = (t) => (isToday(t) ? 'Today ' + timeOf(t) : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + timeOf(t));
+function ago(t) {
+  const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+  if (s < 5) return 'just now';
+  if (s < 60) return s + ' seconds ago';
+  if (s < 3600) return s < 90 ? 'a minute ago' : Math.round(s / 60) + ' minutes ago';
+  return isToday(t) ? 'at ' + timeOf(t) : 'on ' + dateOf(t);
 }
 
 // ---------- Reference data ----------
@@ -33,24 +56,31 @@ const ICONS = {
 const COL_LABELS = { from: 'from_account', to: 'to_account', amount: 'amount', currency: 'currency' };
 
 // cls = message class (MTI without the version digit); proc = default processing code; net = network code per version.
-// tag: status on the FLEXCUBE switch (UAT, 2026-09-25). Untagged types are confirmed there.
 const TYPES = [
   { id: 'WITHDRAWAL', name: 'ATM Withdrawal', cls: '200', proc: '010000', icon: 'atm', cols: ['from', 'amount', 'currency'] },
   { id: 'PURCHASE', name: 'POS Purchase', cls: '100', proc: '000000', icon: 'card', cols: ['from', 'amount', 'currency'] },
   { id: 'TRANSFER', name: 'Account Transfer', cls: '200', proc: '400020', icon: 'transfer', cols: ['from', 'to', 'amount', 'currency'] },
   { id: 'BALANCE_INQUIRY', name: 'Balance Inquiry', cls: '200', proc: '310000', icon: 'eye', cols: ['from'] },
   { id: 'MINI_STATEMENT', name: 'Mini Statement', cls: '200', proc: '380000', icon: 'list', cols: ['from'] },
-  { id: 'PIN_CHANGE', name: 'PIN Change', cls: '200', proc: '920000', icon: 'key', cols: ['from'], tag: 'Not on this switch' },
+  { id: 'PIN_CHANGE', name: 'PIN Change', cls: '200', proc: '920000', icon: 'key', cols: ['from'] },
   { id: 'CASH_ADVANCE', name: 'POS Cash Advance', cls: '100', proc: '010000', icon: 'cash', cols: ['from', 'amount', 'currency'] },
-  { id: 'PURCHASE_CASHBACK', name: 'Purchase + Cashback', cls: '200', proc: '090000', icon: 'cashback', cols: ['from', 'amount', 'currency'], tag: 'Not on this switch' },
-  { id: 'BILL_PAYMENT', name: 'Bill Payment', cls: '200', proc: '500000', icon: 'bill', cols: ['from', 'to', 'amount', 'currency'], tag: 'Needs biller setup' },
+  { id: 'PURCHASE_CASHBACK', name: 'Purchase + Cashback', cls: '200', proc: '090000', icon: 'cashback', cols: ['from', 'amount', 'currency'] },
+  { id: 'BILL_PAYMENT', name: 'Bill Payment', cls: '200', proc: '500000', icon: 'bill', cols: ['from', 'to', 'amount', 'currency'] },
   { id: 'OFFLINE_PURCHASE', name: 'Offline Purchase', cls: '220', proc: '000000', icon: 'offline', cols: ['from', 'amount', 'currency'] },
   { id: 'REFUND', name: 'Refund', cls: '200', proc: '200000', icon: 'refund', cols: ['from', 'amount', 'currency'] },
   { id: 'CASH_DEPOSIT', name: 'Cash Deposit', cls: '200', proc: '210000', icon: 'deposit', cols: ['from', 'amount', 'currency'] },
   { id: 'SIGNON', name: 'Sign On', cls: '800', net: { '0': '301', '1': '801', '2': '801' }, icon: 'power', cols: [] },
-  { id: 'SIGNOFF', name: 'Sign Off', cls: '800', net: { '0': '002', '1': '802', '2': '802' }, icon: 'poweroff', cols: [], tag: 'Untested' },
+  { id: 'SIGNOFF', name: 'Sign Off', cls: '800', net: { '0': '002', '1': '802', '2': '802' }, icon: 'poweroff', cols: [] },
 ];
 const typeById = (id) => TYPES.find(t => t.id === id) || TYPES[0];
+const typeIcon = (t) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon] || ICONS.card}</svg>`;
+/** The word on a button or in a row; your own types go by the name you gave them. */
+const SHORT = {
+  WITHDRAWAL: 'Withdraw', PURCHASE: 'Purchase', TRANSFER: 'Transfer', BALANCE_INQUIRY: 'Balance', MINI_STATEMENT: 'Mini statement', PIN_CHANGE: 'PIN change',
+  CASH_ADVANCE: 'Cash advance', PURCHASE_CASHBACK: 'Cash back', BILL_PAYMENT: 'Bill payment', OFFLINE_PURCHASE: 'Offline purchase', REFUND: 'Refund', CASH_DEPOSIT: 'Deposit',
+  SIGNON: 'Sign on', SIGNOFF: 'Sign off', COMPLETION: 'Settle', REVERSAL: 'Reverse',
+};
+const typeShort = (id) => SHORT[id] || (TYPES.find(t => t.id === id) || { name: id }).name;
 
 // ---------- Bundles: several transaction types in one run ----------
 const MONEY = (t) => t.cols.includes('amount');   // posts or holds money, so it can be reversed
@@ -95,9 +125,16 @@ const TEMPLATES = {
   OFFLINE_PURCHASE: 'from_account,amount,currency\n000123456001,12.00,USD\n',
 };
 
-// ISO 4217 alpha -> numeric, for the currencies this bank sees most.
-const CCY = { USD: '840', EUR: '978', GBP: '826', CAD: '124', INR: '356', XCD: '951', TTD: '780', BBD: '052', JMD: '388' };
-const CCY_ALPHA = Object.fromEntries(Object.entries(CCY).map(([a, n]) => [n, a]));
+// ISO 4217: letters + numeric code, and :decimals when they are not 2. The same table as the agent's (src/Currencies.java;
+// tests/web/links.test.mjs compares them).
+const CCY_TABLE = 'AED784 AFN971 ALL008 AMD051 AOA973 ARS032 AUD036 AWG533 AZN944 BAM977 BBD052 BDT050 BGN975 BHD048:3 BIF108:0 BMD060 BND096 BOB068 BRL986 BSD044 BTN064 BWP072 BYN933 BZD084 CAD124 CDF976 CHF756 CLP152:0 CNY156 COP170 CRC188 CUP192 CVE132 CZK203 DJF262:0 DKK208 DOP214 DZD012 EGP818 ERN232 ETB230 EUR978 FJD242 FKP238 GBP826 GEL981 GHS936 GIP292 GMD270 GNF324:0 GTQ320 GYD328 HKD344 HNL340 HTG332 HUF348 IDR360 ILS376 INR356 IQD368:3 IRR364 ISK352:0 JMD388 JOD400:3 JPY392:0 KES404 KGS417 KHR116 KMF174:0 KPW408 KRW410:0 KWD414:3 KYD136 KZT398 LAK418 LBP422 LKR144 LRD430 LSL426 LYD434:3 MAD504 MDL498 MGA969 MKD807 MMK104 MNT496 MOP446 MRU929 MUR480 MVR462 MWK454 MXN484 MYR458 MZN943 NAD516 NGN566 NIO558 NOK578 NPR524 NZD554 OMR512:3 PAB590 PEN604 PGK598 PHP608 PKR586 PLN985 PYG600:0 QAR634 RON946 RSD941 RUB643 RWF646:0 SAR682 SBD090 SCR690 SDG938 SEK752 SGD702 SHP654 SLE925 SOS706 SRD968 SSP728 STN930 SVC222 SYP760 SZL748 THB764 TJS972 TMT934 TND788:3 TOP776 TRY949 TTD780 TWD901 TZS834 UAH980 UGX800:0 USD840 UYU858 UZS860 VED926 VES928 VND704:0 VUV548:0 WST882 XAF950:0 XCD951 XCG532 XOF952:0 XPF953:0 YER886 ZAR710 ZMW967 ZWG924 ANG532 HRK191 SLL694 ZWL932';
+const CCY = {}, CCY_ALPHA = {}, CCY_DECIMALS = {};   // letters -> digits, digits -> letters, digits -> decimals when not 2
+for (const e of CCY_TABLE.split(' ')) {
+  const a = e.slice(0, 3), n = e.slice(3, 6);
+  CCY[a] = n;
+  if (!CCY_ALPHA[n]) CCY_ALPHA[n] = a;
+  if (e.length > 6) CCY_DECIMALS[n] = Number(e.slice(7));
+}
 function resolveCcy(v) {
   if (v == null) return null;
   const s = String(v).trim().toUpperCase();
@@ -106,9 +143,32 @@ function resolveCcy(v) {
   return CCY[s] || undefined; // undefined = unrecognised
 }
 const ccyLabel = (n) => (n ? (CCY_ALPHA[n] ? CCY_ALPHA[n] + ' ' + n : n) : '');
+/** How many decimals a currency has (letters or digits); 2 when it isn't known. */
+function ccyDecimals(c) { const d = CCY_DECIMALS[resolveCcy(c)]; return d == null ? 2 : d; }
+/** An amount with its currency's decimals: 1.25 KWD as 1.250, 1000 JPY as 1000. */
+const amountIn = (v, ccy) => Number(v).toFixed(ccyDecimals(ccy));
+/** What is wrong with an amount for a currency ('' when nothing): it has more decimals than the currency. */
+function amountProblem(v, ccy) {
+  const given = (String(v == null ? '' : v).split('.')[1] || '').replace(/0+$/, '').length, d = ccyDecimals(ccy);
+  return given > d ? `${CCY_ALPHA[resolveCcy(ccy)] || ccy} has ${d || 'no'} decimals` : '';
+}
+/** Up to 1.5.0 the agent sent every amount with two decimals. The reason not to send, or '' when it is safe. */
+function oldDecimals(ccys) {
+  const odd = ccys.find(c => c && ccyDecimals(c) !== 2);
+  if (!odd || agentAtLeast('1.5.1')) return '';
+  const out = AGENT.updateFor(ty.agentVersion);
+  return `SwitchProof ${ty.agentVersion} on this PC sends ${CCY_ALPHA[resolveCcy(odd)] || odd} amounts with the wrong decimals. `
+    + (out && versionNo(out) >= versionNo('1.5.1') ? 'Update it first: Update SwitchProof in the account menu.' : 'SwitchProof 1.6 sends them right.');
+}
+/** A version as a number to compare; a build without one is a development build, newer than any. */
+const versionNo = (x) => { const m = String(x || '').match(/^(\d+)\.(\d+)\.(\d+)/); return m ? Number(m[1]) * 1e6 + Number(m[2]) * 1e3 + Number(m[3]) : Infinity; };
+/** Whether SwitchProof on this PC is this version or newer. */
+function agentAtLeast(v) { return versionNo(ty.agentVersion) >= versionNo(v); }
+/** Tells someone with an older SwitchProof what to do: "The simulator needs SwitchProof 1.5.0 or newer. ..." */
+const needsVersion = (what, v) => `${what} SwitchProof ${v} or newer. This PC has ${ty.agentVersion}: choose Update SwitchProof in the account menu.`;
 
 const CODE_DESC = {
-  '00': 'Approved', '04': 'Pick-up', '05': 'Do not honor', '06': 'Error', '12': 'Invalid transaction',
+  '00': 'Approved', '04': 'Pick-up', '05': 'Do not honor', '06': 'Error', '10': 'Approved for part of the amount', '12': 'Invalid transaction',
   '13': 'Invalid amount', '14': 'Invalid card number', '15': 'No such issuer', '30': 'Format error',
   '39': 'No credit account', '51': 'Not sufficient funds', '52': 'No checking account', '53': 'No savings account',
   '54': 'Expired card', '55': 'Incorrect PIN', '56': 'No card record', '57': 'Not permitted to cardholder',
@@ -116,38 +176,49 @@ const CODE_DESC = {
   '92': 'No routing available', '94': 'Duplicate transmission', '96': 'System malfunction',
   'MTI:0810': 'Network response (0810)', 'NO_RESPONSE': 'No response',
   // ISO 8583:1993 / 2003 action codes
-  '000': 'Approved', '001': 'Honour with identification', '002': 'Approved for partial amount', '100': 'Do not honour',
+  '000': 'Approved', '001': 'Honour with identification', '002': 'Approved for part of the amount', '100': 'Do not honour',
   '101': 'Expired card', '106': 'PIN tries exceeded', '110': 'Invalid amount', '111': 'Invalid card number',
   '116': 'Not sufficient funds', '117': 'Incorrect PIN', '119': 'Not permitted to cardholder', '121': 'Exceeds withdrawal limit',
   '400': 'Reversal accepted', '800': 'Network message accepted', '902': 'Invalid transaction', '904': 'Format error',
   '909': 'System malfunction', '911': 'Issuer timed out', '0000': 'Approved',
   'MTI:1814': 'Network response (1814)', 'MTI:2814': 'Network response (2814)',
 };
-const OK_CODES = new Set(['00', '000', '001', '002', '400', '800', '0000', 'MTI:0810', 'MTI:1814', 'MTI:2814']);
+/** An answer code in everyday words, for the screens; CODE_DESC has the standard's own. */
+const CODE_WORDS = {
+  '00': 'Approved', '10': 'Part approved', '05': 'Refused', '12': 'Not allowed', '13': 'Wrong amount', '14': 'Unknown card', '30': 'Message not understood', '39': 'No such account',
+  '51': 'Not enough money', '52': 'No such account', '53': 'No such account', '54': 'Expired card', '55': 'Wrong PIN', '56': 'Unknown card', '57': 'Not allowed on this card',
+  '58': 'Not allowed at this terminal', '61': 'Over the limit', '65': 'Too many withdrawals', '75': 'Too many wrong PINs', '91': 'Switch down', '92': 'No route', '94': 'Sent twice', '96': 'Switch error',
+  '000': 'Approved', '002': 'Part approved', '100': 'Refused', '101': 'Expired card', '106': 'Too many wrong PINs', '110': 'Wrong amount', '111': 'Unknown card', '116': 'Not enough money',
+  '117': 'Wrong PIN', '121': 'Over the limit', '400': 'Accepted', '800': 'Accepted', '911': 'Switch down', NO_RESPONSE: 'No answer',
+};
+const codeWord = (c) => CODE_WORDS[c] || CODE_DESC[c] || 'Code ' + c;
+const OK_CODES = new Set(['00', '10', '000', '001', '002', '400', '800', '0000', 'MTI:0810', 'MTI:1814', 'MTI:2814']);
 const codeClass = (c) => OK_CODES.has(c) ? 'ok' : (c === 'NO_RESPONSE' || String(c).startsWith('MTI:')) ? 'warn' : 'bad';
 
 // ---------- State ----------
-let currentType = typeById(store.get('type', 'TRANSFER'));
-let mode = store.get('mode', 'single') === 'bundle' ? 'bundle' : 'single';
-let bundle = (store.get('bundle', null) || PRESETS.neutral)
-  .filter(b => TYPES.some(t => t.id === b.type) && b.type !== 'SIGNOFF')
-  .map(b => ({ type: b.type, weight: Math.max(1, Number(b.weight) || 1), then: b.then || 'NONE' }));
+/**
+ * What a load test sends: [{ type, weight, then, source }]. One entry without a follow-up is a plain run (every plan);
+ * several, or a reversal after each approval, are a mix (Team). Kept from the console before 1.6 too.
+ */
+let mix = (store.get('mix', null)
+  || (store.get('mode', 'single') === 'bundle' && store.get('bundle', null))
+  || [{ type: store.get('type', 'WITHDRAWAL'), weight: 100, then: 'NONE' }])
+  .filter(b => b && b.type !== 'SIGNOFF')
+  .map(b => ({ type: b.type, weight: Math.max(1, Number(b.weight) || 1), then: b.then || 'NONE', source: b.source || undefined }));
 let runName = '';             // name of the running test, for the finish toast
+const isMix = () => mix.length > 1 || mix.some(b => b.then !== 'NONE');
 
-/** What Run sends: the selected type, or the bundle as a pseudo-type whose data columns are the union of its types'. */
+/** The type a run sends, or a pseudo-type for a mix whose data columns are the union of its types'. */
 function activeType() {
-  if (mode !== 'bundle') return currentType;
-  const types = bundle.map(b => typeById(b.type));
+  if (mix.length === 1) return typeById(mix[0].type);
+  const types = mix.map(b => typeById(b.type));
   const cols = ['from', 'to', 'amount', 'currency'].filter(c => types.some(t => t.cols.includes(c)));
-  return { id: 'BUNDLE', name: `Bundle · ${bundle.length} type${bundle.length === 1 ? '' : 's'}`, cls: types.length && types.every(t => t.cls === '800') ? '800' : 'mix', cols, toOptional: true };
+  return { id: 'BUNDLE', name: `Mix of ${mix.length} types`, cls: types.length && types.every(t => t.cls === '800') ? '800' : 'mix', cols, toOptional: true };
 }
 const dataText = {};          // raw rows text per type, so switching types doesn't garble data
 let parsed = [];              // rows parsed for the current type
 let currentJobId = null;
 let pollTimer = null;
-let series = [];              // chart points {t, tps, lat} worked out here from the status polls (short runs, older agents)
-let agentSeries = [];         // the same from the agent's own timeline: used once it has three points
-let lastPoll = null;
 
 // ---------- Toasts ----------
 function toast(msg, kind) {
@@ -157,14 +228,14 @@ function toast(msg, kind) {
   $('toasts').appendChild(el);
   setTimeout(() => el.remove(), 4200);
 }
-function showError(msg) { const b = $('errorBox'); b.textContent = msg; b.hidden = false; }
+function showError(msg) { const b = $('errorBox'); b.textContent = msg; b.hidden = false; b.scrollIntoView({ block: 'nearest' }); }
 function clearError() { $('errorBox').hidden = true; }
 
 // ---------- Theme ----------
 function applyTheme(t) {
   if (t) document.documentElement.setAttribute('data-theme', t);
   else document.documentElement.removeAttribute('data-theme');
-  drawChart();
+  tell('theme');
 }
 applyTheme(store.get('theme', null));
 $('themeBtn').addEventListener('click', () => {
@@ -179,6 +250,8 @@ $('themeBtn').addEventListener('click', () => {
 let targetsState = { active: null, targets: [] };
 const targetTests = {};   // id -> {ok, text}
 const activeTarget = () => targetsState.targets.find(t => t.id === targetsState.active) || targetsState.targets[0] || null;
+/** What a load test pays in: its own choice on this switch, else the switch's currency. */
+const runCcy = () => { const t = activeTarget(); return (t && store.get('ldCcy.' + t.id, null)) || resolveCcy($('currencyCode').value) || $('currencyCode').value; };
 const targetLabel = (t) => (t ? `${t.name} (${t.host}:${t.port})` : '—');
 
 async function targetsApi(path, body) {
@@ -204,108 +277,21 @@ async function loadTargets() {
 
 function renderTargets() {
   const t = activeTarget();
-  $('targetName').textContent = t ? t.name : '—';
-  $('targetAddr').textContent = t ? `${t.host}:${t.port}` : '';
-  const prof = profileOf(t);
-  // A target whose custom format is no longer on this PC sends nothing until it gets a format again (the agent refuses).
-  const lost = !!(t && t.profileMissing);
-  $('targetFmt').textContent = lost ? 'format missing' : 'ISO ' + prof.version + (prof.verified ? '' : ' · untested');
-  $('targetFmt').className = 'target-fmt' + (lost || !prof.verified ? ' warn' : '');
-  targetTitle();
-  $('targetList').innerHTML = targetsState.targets.map(x => {
-    const st = targetTests[x.id];
-    return `<li class="t-item ${x.id === targetsState.active ? 'active' : ''}" data-id="${escapeHtml(x.id)}" title="Use this target">
-      <span class="t-radio"></span>
-      <span class="t-main"><div class="t-name">${escapeHtml(x.name)}</div><div class="t-addr">${escapeHtml(x.host)}:${x.port} · ${x.profileMissing ? '<span class="warn-t">message format missing: choose one again</span>' : escapeHtml(profileOf(x).name)}${bankDb[x.id] && bankDb[x.id].configured ? ' · money check' : ''}</div></span>
-      ${st ? `<span class="t-status ${st.ok ? 'ok' : 'bad'}">${escapeHtml(st.text)}</span>` : ''}
-      <span class="t-actions">
-        <button type="button" class="t-btn" data-act="test" title="Test TCP connection"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="16" r="1.5"/></svg></button>
-        <button type="button" class="t-btn" data-act="db" title="Bank database (money checks)"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></button>
-        <button type="button" class="t-btn" data-act="edit" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button>
-        <button type="button" class="t-btn del" data-act="del" title="Remove"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button>
-      </span>
-    </li>`;
-  }).join('');
+  $('targetName').textContent = t ? t.name : 'No switch yet';
   fillTargetDefaults(false);
   renderTypes();
   refreshSummaries();
-  if (typeof renderUatTarget === 'function') renderUatTarget();
+  renderUatTarget();
   if (t && !(t.id in bankDb)) loadBankDb(t.id); else renderMoneyButtons();
+  tell('targets');
 }
-
-function openTargets(open) {
-  $('targetPop').hidden = !open;
-  $('targetBtn').setAttribute('aria-expanded', String(open));
-}
-$('targetBtn').addEventListener('click', () => openTargets($('targetPop').hidden));
-document.addEventListener('click', (e) => {
-  if (!$('targetPop').hidden && !e.target.closest('.target-wrap')) openTargets(false);
-});
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openTargets(false); });
 
 async function testTarget(body, onDone) {
   try {
     const d = await targetsApi('/api/targets/test', body);
-    // TLS: the protocol, and the certificate's fingerprint (to pin a test switch's own certificate).
-    onDone(d.ok ? { ok: true, text: `reachable · ${d.ms}ms${d.tls ? ` · ${d.tls} · certificate ${d.fingerprint}` : ''}` } : { ok: false, text: d.error || 'unreachable' });
-  } catch (e) { onDone({ ok: false, text: e.message }); }
+    onDone(Object.assign(d, d.ok ? {} : { error: d.error || 'No connection' }));
+  } catch (e) { onDone({ ok: false, error: e.message }); }
 }
-
-$('targetList').addEventListener('click', async (e) => {
-  const li = e.target.closest('.t-item');
-  if (!li) return;
-  const id = li.dataset.id;
-  const act = e.target.closest('.t-btn') ? e.target.closest('.t-btn').dataset.act : 'select';
-  const t = targetsState.targets.find(x => x.id === id);
-  try {
-    if (act === 'select') {
-      if (id === targetsState.active) return;
-      targetsState = await targetsApi('/api/targets/active', { id });
-      renderTargets();
-      toast(`Now sending to ${targetLabel(t)}`, 'ok');
-    } else if (act === 'test') {
-      targetTests[id] = { ok: true, text: 'testing…' };
-      renderTargets();
-      await testTarget({ id }, (r) => { targetTests[id] = r; renderTargets(); });
-    } else if (act === 'edit') {
-      $('tfId').value = t.id; $('tfName').value = t.name; $('tfHost').value = t.host; $('tfPort').value = t.port;
-      $('tfProfile').value = t.profile || 'flexcube-87';
-      $('tfTitle').textContent = `Edit ${t.name}`; $('tfSave').textContent = 'Save changes'; $('tfCancel').hidden = false;
-      $('tfMsg').textContent = ''; $('tfHost').focus();
-    } else if (act === 'db') {
-      openDbDialog(t);
-    } else if (act === 'del') {
-      if (!confirm(`Remove target ${targetLabel(t)}?`)) return;
-      targetsState = await targetsApi('/api/targets/delete', { id });
-      delete targetTests[id];
-      renderTargets();
-    }
-  } catch (err) { toast(err.message, 'bad'); }
-});
-
-function resetTargetForm() {
-  $('targetForm').reset(); $('tfId').value = '';
-  $('tfTitle').textContent = 'Add a target'; $('tfSave').textContent = 'Add target'; $('tfCancel').hidden = true;
-}
-$('tfCancel').addEventListener('click', () => { resetTargetForm(); $('tfMsg').textContent = ''; });
-$('tfTest').addEventListener('click', () => {
-  const msg = $('tfMsg');
-  msg.className = 'tf-msg'; msg.textContent = 'testing…';
-  testTarget({ host: $('tfHost').value.trim(), port: $('tfPort').value }, (r) => { msg.className = 'tf-msg ' + (r.ok ? 'ok' : 'bad'); msg.textContent = r.text; });
-});
-$('targetForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const editing = !!$('tfId').value;
-  const body = { id: $('tfId').value || null, name: $('tfName').value.trim() || null, host: $('tfHost').value.trim(), port: $('tfPort').value, profile: $('tfProfile').value || null };
-  try {
-    targetsState = await targetsApi('/api/targets', body);
-    renderTargets();
-    resetTargetForm();
-    $('tfMsg').className = 'tf-msg ok'; $('tfMsg').textContent = editing ? 'saved' : 'added — click it above to use it';
-  } catch (err) {
-    $('tfMsg').className = 'tf-msg bad'; $('tfMsg').textContent = err.message;
-  }
-});
 
 // ---------- Message formats: write one for your switch, and check it against a real message ----------
 // A format is a custom message profile on the agent (IsoProfile): a built-in one to start from, how the switch
@@ -426,7 +412,6 @@ async function fmtOpen(id) {
     }
   } catch (e) { toast(e.message, 'bad'); return; }
   fmtFill();
-  openTargets(false);
   $('fmtDlg').showModal();
   if (fmt.hex) fmtCheck();
 }
@@ -589,10 +574,10 @@ $('fmtForm').addEventListener('submit', async (e) => {
     fmtDraft = null;
     $('fmtDlg').close();
     await loadTargets();
-    $('tfProfile').value = def.id;      // ready to be given to a target
+    if (!$('tfId').value) $('tfProfile').value = def.id;      // a switch being added takes it at once
     fmtLinks(null);
-    openTargets(true);
-    toast(`Format ${def.name} saved. Pick it for a target.`, 'ok');
+    showView('switch');
+    toast(`Format ${def.name} saved. Choose it under Message format.`, 'ok');
   } catch (err) {
     $('fmtMsg').className = 'fb-msg bad'; $('fmtMsg').textContent = err.message;
   }
@@ -611,44 +596,13 @@ $('fmtDelete').addEventListener('click', async () => {
   }
 });
 
-// ---------- Type tiles ----------
-function renderTypes() {
-  const inBundle = new Set(bundle.map(b => b.type));
-  const multi = mode === 'bundle';
-  $('typeGrid').setAttribute('role', multi ? 'group' : 'radiogroup');
-  $('typeGrid').innerHTML = TYPES.map(t => {
-    const on = multi ? inBundle.has(t.id) : t.id === currentType.id;
-    const blocked = multi && t.id === 'SIGNOFF';
-    return `
-    <button type="button" class="type-tile" role="${multi ? 'checkbox' : 'radio'}" data-type="${t.id}" aria-checked="${on}"${blocked ? ' disabled title="Sign off would sign the switch interface off in the middle of the run"' : ''}>
-      <span class="type-ico"><svg viewBox="0 0 24 24">${ICONS[t.icon]}</svg></span>
-      <span><span class="type-name">${t.name}</span><span class="type-code">${typeCode(t, activeTarget())}</span>${t.tag && profileOf(activeTarget()).verified ? `<span class="type-tag">${t.tag}</span>` : ''}</span>
-    </button>`;
-  }).join('');
-}
-$('typeGrid').addEventListener('click', (e) => {
-  const tile = e.target.closest('.type-tile');
-  if (!tile || tile.disabled) return;
-  if (mode === 'bundle') {
-    const i = bundle.findIndex(b => b.type === tile.dataset.type);
-    if (i >= 0) bundle.splice(i, 1);
-    else bundle.push({ type: tile.dataset.type, weight: 10, then: 'NONE' });
-    bundleChanged();
-    return;
-  }
-  dataText[currentType.id] = $('rowsText').value;
-  currentType = typeById(tile.dataset.type);
-  store.set('type', currentType.id);
-  renderTypes();
-  onTypeChanged();
-});
+// ---------- What to send ----------
+/** The transaction types changed (your own types, or how this switch codes them): every list of types is drawn again. */
+function renderTypes() { renderMix(); tell('types'); }
 
 function onTypeChanged() {
   const t = activeType();
-  const hasData = t.cols.length > 0;
-  $('dataArea').hidden = !hasData;
-  $('noDataNote').hidden = hasData;
-  $('templateBtn').hidden = !hasData;
+  $('templateBtn').hidden = !t.cols.length;
   $('formatCols').innerHTML = t.cols.map((c, i) =>
     (i ? '<span class="col-sep">,</span>' : '') +
     `<span class="col-chip ${c === 'from' || (c === 'to' && !t.toOptional) ? 'req' : ''}">${COL_LABELS[c]}</span>`).join('');
@@ -658,103 +612,16 @@ function onTypeChanged() {
   reparse();
 }
 
-function setMode(m) {
-  const prev = $('rowsText').value;
-  dataText[activeType().id] = prev;
-  mode = m;
-  store.set('mode', m);
-  // Rows with a header row mean the same thing for any type, so they carry over into an empty bundle.
-  if (m === 'bundle' && !dataText.BUNDLE && hasHeader(prev)) dataText.BUNDLE = prev;
-  document.querySelectorAll('.mode-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
-  document.querySelectorAll('.bundle-only').forEach(el => { el.hidden = m !== 'bundle'; });
-  $('bundleBox').hidden = m !== 'bundle';
-  if ($('srcPickRow')) $('srcPickRow').hidden = m === 'bundle' || !srcList(activeTarget()).length;
-  renderPlan();
-  renderTypes();
-  renderBundle();
+/** The mix changed: kept in this browser, and the rows are read again for the columns it needs. */
+function mixChanged() {
+  const was = $('rowsText').value;
+  store.set('mix', mix);
+  // Rows with a header row mean the same thing for any type, so they carry over.
+  if (!dataText[activeType().id] && hasHeader(was)) dataText[activeType().id] = was;
+  renderMix();
   onTypeChanged();
 }
-document.querySelector('.mode-seg').addEventListener('click', (e) => {
-  const b = e.target.closest('.mode-tab');
-  if (b && b.dataset.mode !== mode) setMode(b.dataset.mode);
-});
-
-function bundleChanged() {
-  store.set('bundle', bundle);
-  renderTypes();
-  renderBundle();
-  onTypeChanged();
-}
-const bundleTotal = () => bundle.reduce((n, b) => n + (Number(b.weight) || 0), 0) || 1;
-const bundleShare = (b) => Math.round((Number(b.weight) || 0) / bundleTotal() * 100) + '%';
-
-function renderBundle() {
-  if (mode !== 'bundle') return;
-  renderBundleBar();
-  $('bundleList').innerHTML = bundle.length ? bundle.map((b, i) => {
-    const t = typeById(b.type);
-    const opts = ['NONE'].concat(MONEY(t) ? ['REVERSE'] : [], SETTLES(t) ? ['SETTLE'] : []);
-    return `<li class="bundle-item" data-i="${i}">
-      <span class="bi-swatch bb-${i % 6}"></span>
-      <span class="bi-name">${escapeHtml(t.name)}${t.tag && profileOf(activeTarget()).verified ? ` <span class="type-tag">${t.tag}</span>` : ''}<span class="type-code">${typeCode(t, activeTarget())}</span></span>
-      <label class="bi-weight"><input type="number" min="1" max="1000" step="1" value="${b.weight}" data-bi-weight aria-label="Weight of ${escapeHtml(t.name)}"><span class="bi-share">${bundleShare(b)}</span></label>
-      <button type="button" class="bi-remove" data-bi-remove aria-label="Remove ${escapeHtml(t.name)}">×</button>
-      ${srcList(activeTarget()).length || opts.length > 1 ? `<span class="bi-opts">${srcList(activeTarget()).length ? `<select data-bi-source aria-label="Source for ${escapeHtml(t.name)}" title="Source: whose card, which acquirer">${srcOptions(b.source)}</select>` : ''}${opts.length > 1 ? `<select data-bi-then aria-label="Follow-up for ${escapeHtml(t.name)}">${opts.map(o => `<option value="${o}"${o === b.then ? ' selected' : ''}>${FOLLOW_LABEL[o]}</option>`).join('')}</select>` : ''}${srcList(activeTarget()).length ? `<button type="button" class="link-btn" data-bi-dup title="Add ${escapeHtml(t.name)} again with another source">+ another source</button>` : ''}</span>` : ''}
-    </li>`;
-  }).join('') : '<li class="bundle-empty">Empty bundle: click transaction types above, or pick a preset.</li>';
-  $('bundleEffect').innerHTML = bundleEffect();
-}
-function renderBundleBar() {
-  $('bundleBar').innerHTML = bundle.map((b, i) => `<span class="bb-${i % 6}" style="flex:${Number(b.weight) || 0}" title="${escapeHtml(typeById(b.type).name)} ${bundleShare(b)}"></span>`).join('');
-}
-
-/** What the bundle does to account balances, in one sentence. */
-function bundleEffect() {
-  if (!bundle.length) return '';
-  const money = bundle.filter(b => MONEY(typeById(b.type)));
-  if (!money.length) return 'No money moves: inquiries and network messages only.';
-  const stays = money.filter(b => b.then !== 'REVERSE');
-  if (!stays.length) return '<b>Balance-neutral.</b> Every money-moving message is reversed straight after approval, so balances end where they started. A reversal that is declined leaves its transaction in Open transactions.';
-  return '<b>Moves money:</b> ' + stays.map(b => `${escapeHtml(typeById(b.type).name)}${b.then === 'SETTLE' ? ' (settled)' : ''} ${bundleShare(b)}`).join(', ')
-    + '. Approved ones stay in Open transactions, where you can reverse them in bulk.';
-}
-
-$('bundleList').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-bi-dup]');
-  if (!b) return;
-  const i = +b.closest('.bundle-item').dataset.i, it = bundle[i];
-  const used = new Set(bundle.filter(x => x.type === it.type).map(x => x.source || ''));
-  const next = srcList(activeTarget()).find(s => !used.has(s.id));
-  bundle.splice(i + 1, 0, { type: it.type, weight: it.weight, then: it.then, source: next ? next.id : undefined });
-  bundleChanged();
-});
-$('bundleList').addEventListener('input', (e) => {
-  const li = e.target.closest('.bundle-item');
-  if (!li || !e.target.matches('[data-bi-weight]')) return;
-  bundle[+li.dataset.i].weight = Math.min(1000, Math.max(1, Math.round(Number(e.target.value) || 1)));
-  store.set('bundle', bundle);
-  renderBundleBar();   // not the list: keep focus in the field being typed in
-  document.querySelectorAll('#bundleList .bundle-item').forEach(el => { el.querySelector('.bi-share').textContent = bundleShare(bundle[+el.dataset.i]); });
-  $('bundleEffect').innerHTML = bundleEffect();
-  refreshSummaries();
-});
-$('bundleList').addEventListener('change', (e) => {
-  const li = e.target.closest('.bundle-item');
-  if (!li) return;
-  if (e.target.matches('[data-bi-then]')) { bundle[+li.dataset.i].then = e.target.value; bundleChanged(); }
-  if (e.target.matches('[data-bi-source]')) { bundle[+li.dataset.i].source = e.target.value || undefined; store.set('bundle', bundle); refreshSummaries(); }
-  if (e.target.matches('[data-bi-weight]')) renderBundle();   // normalise what was typed
-});
-$('bundleList').addEventListener('click', (e) => {
-  const li = e.target.closest('.bundle-item');
-  if (li && e.target.closest('[data-bi-remove]')) { bundle.splice(+li.dataset.i, 1); bundleChanged(); }
-});
-$('bundleBox').querySelector('.bundle-presets').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-preset]');
-  if (!b) return;
-  bundle = PRESETS[b.dataset.preset].map(x => Object.assign({}, x));
-  bundleChanged();
-});
+const mixTotal = () => mix.reduce((n, b) => n + (Number(b.weight) || 0), 0) || 1;
 
 // ---------- CSV parsing ----------
 const ALIASES = {
@@ -812,6 +679,10 @@ function parseRows(text, type) {
       r.currency = resolveCcy(r.currencyRaw);
       if (r.currency === undefined) r.errors.push('unknown currency ' + r.currencyRaw);
     }
+    if (type.cols.includes('amount') && r.amount && r.currency !== undefined && !r.errors.length) {
+      const wrong = amountProblem(r.amount, r.currency || runCcy());
+      if (wrong) r.errors.push('bad amount: ' + wrong);
+    }
     return r;
   });
 }
@@ -825,6 +696,9 @@ function reparse() {
   renderPreview();
   refreshSummaries();
 }
+
+/** The same rows against another currency: what was typed stays as it is. */
+function recheckRows() { parsed = parseRows($('rowsText').value, activeType()); renderPreview(); }
 
 function validRows() { return parsed.filter(r => !r.errors.length); }
 
@@ -843,20 +717,20 @@ function renderPreview() {
   const at = activeType();
   if (at.id !== 'BUNDLE' && at.cols.includes('amount')) {   // a bundle's rows aren't all money-moving
     const defAmt = Number($('amount').value) || 0;
-    const defCcy = resolveCcy($('currencyCode').value) || $('currencyCode').value;
+    const defCcy = runCcy();
     for (const r of valid) {
       const c = r.currency || defCcy;
       totals[c] = (totals[c] || 0) + (r.amount ? Number(r.amount) : defAmt);
     }
   }
-  $('totalsLine').textContent = Object.entries(totals).map(([c, v]) => `${v.toFixed(2)} ${CCY_ALPHA[c] || c}`).join(' · ');
+  $('totalsLine').textContent = Object.entries(totals).map(([c, v]) => `${amountIn(v, c)} ${CCY_ALPHA[c] || c}`).join(' · ');
 
   const cols = at.cols;
   $('previewHead').innerHTML = '<tr><th>#</th>' + cols.map(c => `<th class="${c === 'amount' ? 'num' : ''}">${COL_LABELS[c]}</th>`).join('') + '<th>Status</th></tr>';
   const shown = parsed.slice(0, 200);
   $('previewBody').innerHTML = shown.map(r => {
     const cells = cols.map(c => {
-      if (c === 'amount') return `<td class="num">${r.amount ? escapeHtml(Number(r.amount).toFixed(2)) : '<span class="muted">default</span>'}</td>`;
+      if (c === 'amount') return `<td class="num">${r.amount ? escapeHtml(r.errors.length ? r.amount : amountIn(r.amount, r.currency || runCcy())) : '<span class="muted">default</span>'}</td>`;
       if (c === 'currency') return `<td>${r.currencyRaw ? escapeHtml(r.currency ? ccyLabel(r.currency) : r.currencyRaw) : '<span class="muted">default</span>'}</td>`;
       return `<td>${escapeHtml(r[c])}</td>`;
     }).join('');
@@ -903,8 +777,15 @@ $('templateBtn').addEventListener('click', () => {
 // ---------- Load profile & summaries ----------
 // Browser-local: amount and rotating PANs. Per target (targets.json): terminal, institutions, currency, card.
 const LOCAL_FIELDS = ['amount', 'pansText'];
-const TARGET_FIELDS = ['terminalId', 'acquiringInstitution', 'forwardingInstitution', 'currencyCode', 'pan', 'remoteAcquirer', 'balanceCheck', 'connection', 'links', 'echoSeconds', 'tls', 'tlsPin', 'pin', 'pinFormat', 'chip', 'mac'];
-const BUILTIN_DEFAULTS = { terminalId: 'ATM1', acquiringInstitution: '100001', forwardingInstitution: '', currencyCode: '840', pan: '4000000000000002', remoteAcquirer: '', balanceCheck: 'off', connection: 'each', links: '', echoSeconds: '', tls: 'off', tlsPin: '', pin: '', pinFormat: '0', chip: 'off', mac: 'off' };
+const TARGET_FIELDS = ['terminalId', 'acquiringInstitution', 'forwardingInstitution', 'currencyCode', 'pan', 'remoteAcquirer', 'balanceCheck', 'connection', 'links', 'echoSeconds', 'tls', 'tlsPin', 'pin', 'pinFormat', 'chip', 'mac', 'account', 'env'];
+const BUILTIN_DEFAULTS = { terminalId: 'ATM1', acquiringInstitution: '100001', forwardingInstitution: '', currencyCode: '840', pan: '4000000000000002', remoteAcquirer: '', balanceCheck: 'off', connection: 'each', links: '', echoSeconds: '', tls: 'off', tlsPin: '', pin: '', pinFormat: '0', chip: 'off', mac: 'off', account: '', env: '' };
+/** The account and the production mark are kept in this browser too: an agent before 1.6 doesn't store them. */
+const BROWSER_FIELDS = ['account', 'env'];
+function targetSetting(t, k) {
+  const d = (t && t.defaults) || {};
+  if (d[k] != null && (d[k] !== '' || !BROWSER_FIELDS.includes(k))) return d[k];
+  return (BROWSER_FIELDS.includes(k) && t && store.get(k + '.' + t.id, null)) || BUILTIN_DEFAULTS[k];
+}
 const savedDefaults = store.get('defaults', null);
 if (savedDefaults) LOCAL_FIELDS.forEach(f => { if (savedDefaults[f] != null) $(f).value = savedDefaults[f]; });
 LOCAL_FIELDS.forEach(f => $(f).addEventListener('input', () => {
@@ -919,34 +800,39 @@ function fillTargetDefaults(force) {
   const t = activeTarget();
   if (!t || (!force && filledFor === t.id)) return;
   filledFor = t.id;
-  const d = t.defaults || {};
-  TARGET_FIELDS.forEach(f => { $(f).value = d[f] != null ? d[f] : BUILTIN_DEFAULTS[f]; });
+  TARGET_FIELDS.forEach(f => { $(f).value = targetSetting(t, f); });
   $('defaultsTarget').textContent = t.name;
   $('defaultsSaved').textContent = '';
-  renderPreview();
+  recheckRows();
   srcFill(t);
   secFill(t);
 }
+let dirtyFor = null;        // target whose fields were changed and are not saved yet
+/** Saves what was typed now instead of a moment later: before another switch is picked, or a message is sent. */
+async function saveTargetFields() {
+  clearTimeout(saveDefaultsTimer);
+  const id = dirtyFor;
+  if (!id) return;
+  dirtyFor = null;
+  const defaults = Object.fromEntries(TARGET_FIELDS.map(k => [k, $(k).value.trim()]));
+  const ccy = resolveCcy(defaults.currencyCode);
+  if (ccy) defaults.currencyCode = ccy;
+  try {
+    targetsState = await targetsApi('/api/targets/defaults', { id, defaults });
+    $('defaultsSaved').className = 'saved-note ok';
+    $('defaultsSaved').textContent = `Saved for ${(targetsState.targets.find(x => x.id === id) || {}).name || id}`;
+    renderTargets();
+  } catch (e) { $('defaultsSaved').className = 'saved-note bad'; $('defaultsSaved').textContent = e.message; }
+}
 TARGET_FIELDS.forEach(f => $(f).addEventListener('input', () => {
+  dirtyFor = filledFor;
+  if (BROWSER_FIELDS.includes(f)) store.set(f + '.' + filledFor, $(f).value.trim());
   refreshSummaries();
-  if (f === 'currencyCode') renderPreview();
-  const id = filledFor;
+  if (f === 'currencyCode') recheckRows();   // the rows' amounts are checked against it
   clearTimeout(saveDefaultsTimer);
   $('defaultsSaved').className = 'saved-note'; $('defaultsSaved').textContent = 'saving…';
-  saveDefaultsTimer = setTimeout(async () => {
-    const defaults = Object.fromEntries(TARGET_FIELDS.map(k => [k, $(k).value.trim()]));
-    const ccy = resolveCcy(defaults.currencyCode);
-    if (ccy) defaults.currencyCode = ccy;
-    try {
-      targetsState = await targetsApi('/api/targets/defaults', { id, defaults });
-      $('defaultsSaved').className = 'saved-note ok';
-      $('defaultsSaved').textContent = `saved for ${(targetsState.targets.find(x => x.id === id) || {}).name || id}`;
-      renderTargets();
-    } catch (e) { $('defaultsSaved').className = 'saved-note bad'; $('defaultsSaved').textContent = e.message; }
-  }, 600);
+  saveDefaultsTimer = setTimeout(saveTargetFields, 600);
 }));
-['count', 'duration', 'rampSeconds', 'concurrency'].forEach(f => $(f).addEventListener('input', refreshSummaries));
-$('matchRows').addEventListener('change', refreshSummaries);
 
 // ---------- Sources: where transactions come from (saved per target) ----------
 // A source is whose card (F2, by its BIN) and who acquired it (F32), plus how it arrived. The switch and the core
@@ -1029,21 +915,14 @@ function srcRender() {
   }).join('') : '<tr><td colspan="10" class="muted">No sources yet: add the ready-made ones, then fill in the cards and rates.</td></tr>';
 }
 
-/** The source picker of a single-type run, and the bundle rows' pickers. */
-function srcPickRender() {
-  const t = activeTarget(), list = srcList(t);
-  const want = store.get('src.' + (t ? t.id : ''), '');
-  $('srcPick').innerHTML = '<option value="">Target defaults</option>' + list.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
-  $('srcPick').value = list.some(s => s.id === want) ? want : '';
-  $('srcPickRow').hidden = mode === 'bundle' || !list.length;
-  if (mode === 'bundle') renderBundle();
-}
+/** The sources changed: the types of the mix can use them. */
+function srcPickRender() { renderMix(); }
 
-/** Options for a bundle row or UAT step; a source this target doesn't have stays visible, marked. */
+/** Options for a type of the mix or a UAT step; a source this target doesn't have stays visible, marked. */
 function srcOptions(selected) {
   const list = srcList(activeTarget());
   let o = '<option value="">Defaults</option>' + list.map(s => `<option value="${escapeHtml(s.id)}"${s.id === selected ? ' selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
-  if (selected && !list.some(s => s.id === selected)) o += `<option value="${escapeHtml(selected)}" selected>${escapeHtml(selected)} (not on this target)</option>`;
+  if (selected && !list.some(s => s.id === selected)) o += `<option value="${escapeHtml(selected)}" selected>${escapeHtml(selected)} (not on this switch)</option>`;
   return o;
 }
 
@@ -1098,7 +977,6 @@ $('srcSave').addEventListener('click', async () => {
 });
 $('srcEdit').addEventListener('click', () => { srcFill(activeTarget()); $('srcDlg').showModal(); });
 $('srcClose').addEventListener('click', () => $('srcDlg').close());
-$('srcPick').addEventListener('change', () => { const t = activeTarget(); if (t) store.set('src.' + t.id, $('srcPick').value); refreshSummaries(); });
 
 // ---------- Placeholder card / acquirer ----------
 // The downloadable app ships placeholder values instead of any bank's real test card and acquirer.
@@ -1126,252 +1004,41 @@ function uatViewIssues() {
 }
 function sampleMessage(issues, target) {
   const what = issues.map(i => i.text).join(' and ');
-  return `<div><b>${escapeHtml(target ? target.name : 'This switch')} is set to ${escapeHtml(what)}.</b> `
-    + `These are samples that ship with SwitchProof, so your switch will decline the transactions (usually 05, off-us). `
-    + `Enter your own test card and acquiring institution under Message defaults — they're saved for this switch.</div>`
-    + `<button type="button" class="btn sm primary-sm" data-set-card>Set card</button>`;
+  return `<div><b>${escapeHtml(target ? target.name : 'This switch')} still has ${escapeHtml(what)}.</b> `
+    + `They came with SwitchProof, so your switch will decline.</div>`
+    + `<button type="button" class="b sm" data-set-card>Use your own</button>`;
 }
 function renderSampleWarnings() {
   const t = activeTarget();
-  const li = loadViewIssues(), ui = uatViewIssues();
-  $('sampleBanner').hidden = !li.length;
-  $('sampleBanner').innerHTML = li.length ? sampleMessage(li, t) : '';
+  const li = t ? loadViewIssues() : [], ui = t ? uatViewIssues() : [];
+  for (const [id, list] of [['sampleBanner', li], ['uatSampleWarn', ui], ['sdSample', ui]]) {
+    $(id).hidden = !list.length;
+    $(id).innerHTML = list.length ? sampleMessage(list, t) : '';
+  }
   $('sampleWarn').hidden = !li.length;
-  $('sampleWarn').textContent = li.length ? `Sample value — replace ${li.map(i => i.what === 'card' ? 'the card number' : 'the acquiring institution').join(' and ')} with your own.` : '';
+  $('sampleWarn').textContent = li.length ? `Sample: replace ${li.map(i => i.what === 'card' ? 'the test card' : 'the acquirer (More fields)').join(' and ')} with your own.` : '';
   ['pan', 'acquiringInstitution'].forEach(id => $(id).classList.toggle('is-sample', li.some(i => (i.what === 'card') === (id === 'pan'))));
-  $('uatSampleWarn').hidden = !ui.length;
-  $('uatSampleWarn').innerHTML = ui.length ? sampleMessage(ui, t) : '';
 }
 /** Asks before sending with placeholder values; true = go ahead. */
 function confirmSample(issues) {
   if (!issues.length) return true;
-  return confirm(`This switch is set to ${issues.map(i => i.text).join(' and ')}.\n\nThat's a sample value, so the switch will decline (usually 05). Set your own under Message defaults.\n\nSend anyway?`);
+  return confirm(`This switch is set to ${issues.map(i => i.text).join(' and ')}.\n\nThat's a sample value, so the switch will decline (usually 05). Set your own under Switches.\n\nSend anyway?`);
 }
 document.addEventListener('click', (e) => {
   if (!e.target.closest('[data-set-card]')) return;
-  showView('load');
-  $('defaultsCard').open = true;
-  $('defaultsCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  setTimeout(() => { const el = SAMPLE_ACQUIRERS.has($('acquiringInstitution').value.trim()) && !SAMPLE_PANS.has($('pan').value.trim()) ? $('acquiringInstitution') : $('pan'); el.focus(); el.select(); }, 350);
+  showView('switch');
+  const acquirer = SAMPLE_ACQUIRERS.has($('acquiringInstitution').value.trim());
+  $('defaultsCard').open = acquirer;
+  setTimeout(() => { const el = SAMPLE_ACQUIRERS.has($('acquiringInstitution').value.trim()) && !SAMPLE_PANS.has($('pan').value.trim()) ? $('acquiringInstitution') : $('pan'); el.scrollIntoView({ block: 'center' }); el.focus(); el.select(); }, 60);
 });
-
-function refreshSummaries() {
-  renderSampleWarnings();
-  const n = validRows().length;
-  const at = activeType();
-  const usesData = at.cols.length > 0;
-  const match = $('matchRows').checked && usesData && n > 0;
-  if (match) $('count').value = n;
-  $('count').disabled = match;
-  $('matchHint').textContent = usesData ? (n ? `(${n} rows)` : '(no rows yet)') : '';
-  $('matchRows').closest('.switch').style.display = usesData ? '' : 'none';
-
-  const count = Number($('count').value) || 0;
-  const dur = Math.floor(Number($('duration').value) || 0);
-  // With a ramp-up the rate climbs to full and holds: the same executions in the same time, so the full rate is a little higher.
-  // An agent from before ramp-up existed would ignore it: the field is off there (its format list has no "wire").
-  const canRamp = !profiles.length || profiles[0].wire !== undefined;
-  if (!canRamp) $('rampSeconds').value = 0;
-  const ramp = Math.min(Math.max(0, Math.floor(Number($('rampSeconds').value) || 0)), dur);
-  const rate = dur > 0 ? count / (dur - ramp / 2) : 0;
-  $('tpsHint').textContent = dur > 0 ? `≈ ${rate.toFixed(rate < 10 ? 1 : 0)} tx/s${ramp ? ` after ${ramp}s` : ''}` : 'burst';
-  $('rampSeconds').disabled = dur === 0 || !canRamp;
-  $('rampSeconds').closest('.field').title = canRamp
-    ? 'The rate climbs from zero to full over this many seconds, then holds. 0 = full rate from the first message.'
-    : 'Update SwitchProof on this PC to use a ramp-up.';
-
-  const acq = $('acquiringInstitution').value || '—';
-  $('defaultsSummary').textContent = `${acq} · ${$('terminalId').value || '—'} · ${ccyLabel(resolveCcy($('currencyCode').value)) || $('currencyCode').value}`;
-
-  const rowsPart = usesData ? (n ? ` · cycling ${n} row${n > 1 ? 's' : ''}` : ' · <span style="color:var(--bad)">no data rows</span>') : '';
-  const t = activeTarget();
-  // Follow-ups are extra messages on the same connections: up to one per approved money-moving execution.
-  const followShare = mode === 'bundle' ? bundle.filter(b => b.then !== 'NONE').reduce((x, b) => x + b.weight, 0) / bundleTotal() : 0;
-  const followPart = followShare ? ` · up to ${Math.round(count * followShare)} follow-ups` : '';
-  $('fireSummary').innerHTML = `<b>${escapeHtml(at.name)}</b> → ${escapeHtml(t ? t.name : '—')}<br>${count} tx over ${dur || 0}s${ramp ? ` · ${ramp}s ramp-up` : ''} · ${$('concurrency').value || 1} at once${followPart}${rowsPart}`;
-}
-
-// ---------- Run ----------
-$('startBtn').addEventListener('click', async () => {
-  clearError();
-  const at = activeType();
-  if (mode === 'bundle' && !bundle.length) { showError('The bundle is empty: click transaction types to add them, or pick a preset.'); return; }
-  if (at.cls !== '800' && !confirmSample(loadViewIssues())) return;
-  const usesData = at.cols.length > 0;
-  const rows = validRows();
-  if (usesData && !rows.length) {
-    showError(`Add at least one valid row (${at.cols.map(c => COL_LABELS[c]).join(', ')}).`);
-    return;
-  }
-  const defCcy = resolveCcy($('currencyCode').value);
-  if (!defCcy) { showError('Default currency is not recognised. Use a 3-digit code (840) or USD / EUR.'); return; }
-  const skipped = parsed.length - rows.length;
-
-  const payload = {
-    type: mode === 'bundle' ? bundle[0].type : currentType.id,
-    mix: mode === 'bundle' ? bundle.map(b => ({ type: b.type, weight: Number(b.weight) || 1, then: b.then, source: b.source || undefined })) : undefined,
-    source: mode === 'bundle' ? undefined : ($('srcPick').value || undefined),
-    count: Number($('count').value) || 1,
-    durationSeconds: Math.floor(Number($('duration').value) || 0),
-    rampSeconds: Math.min(Math.max(0, Math.floor(Number($('rampSeconds').value) || 0)), Math.floor(Number($('duration').value) || 0)),
-    concurrency: Number($('concurrency').value) || 1,
-    amount: $('amount').value,
-    currencyCode: defCcy,
-    terminalId: $('terminalId').value,
-    acquiringInstitution: $('acquiringInstitution').value,
-    forwardingInstitution: $('forwardingInstitution').value,
-    pan: $('pan').value,
-    pans: $('pansText').value.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean),
-    rows: rows.map(r => ({ from: r.from, to: r.to || null, amount: r.amount || null, currency: r.currency || null })),
-    targetId: targetsState.active,
-  };
-
-  try {
-    const res = await apiFetch('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    const data = await res.json();
-    if (res.status === 402) showUpgrade(data);
-    if (!res.ok) { showError(data.error || 'Failed to start test'); return; }
-    currentJobId = data.jobId;
-    $('startBtn').disabled = true;
-    $('cancelBtn').disabled = false;
-    runName = at.name;
-    $('runTitle').textContent = `${at.name} · ${payload.count} tx → ${data.target || ''}`;
-    renderMoneyButtons();
-    setStatus('running', 'Running');
-    resetMonitor();
-    if (skipped) toast(`${skipped} invalid row${skipped > 1 ? 's' : ''} skipped`, 'bad');
-    pollTimer = setInterval(poll, 400);
-  } catch (e) {
-    showError('Could not reach the local server: ' + e);
-  }
-});
-
-$('cancelBtn').addEventListener('click', async () => {
-  if (!currentJobId) return;
-  await apiFetch('/api/cancel?id=' + encodeURIComponent(currentJobId), { method: 'POST' });
-});
-
-function setStatus(cls, text) { const p = $('statusPill'); p.className = 'status ' + cls; p.textContent = text; }
-
-function resetMonitor() {
-  ['stSent', 'stCompleted', 'stApproved', 'stDeclined', 'stErrors', 'stThroughput', 'stP50', 'stP95', 'stP99', 'stMax'].forEach(id => $(id).textContent = '0');
-  $('paceNote').hidden = true;
-  paceFixed = null;
-  agentSeries = [];
-  $('progressFill').style.width = '0%';
-  $('progressText').textContent = 'starting…';
-  $('codeBars').innerHTML = '<div class="muted small">No responses yet</div>';
-  $('resultsTableBody').innerHTML = '<tr><td colspan="10" class="muted small">Waiting for responses…</td></tr>';
-  moneyByKey = {};
-  $('moneySum').hidden = true;
-  $('resultsTable').classList.remove('with-money');
-  $('kindCard').hidden = true;
-  $('kindBody').innerHTML = '';
-  $('errorList').innerHTML = '<li class="muted small">None</li>';
-  series = [];
-  lastPoll = null;
-  drawChart();
-}
-
-async function poll() {
-  if (!currentJobId) return;
-  let d;
-  try {
-    const res = await apiFetch('/api/status?id=' + encodeURIComponent(currentJobId) + '&series=1');
-    d = await res.json();
-  } catch (e) { return; }
-
-  $('stSent').textContent = d.sent;
-  $('stCompleted').textContent = d.completed;
-  $('stApproved').textContent = d.approved;
-  $('stDeclined').textContent = d.declined;
-  $('stErrors').textContent = d.errors;
-  $('stThroughput').textContent = d.throughputPerSec;
-  // Answer times as percentiles (request to reply). An older agent only has the slowest.
-  const lat = d.latency || {};
-  const answered = lat.count > 0;   // nothing answered yet (or at all): no times to show
-  $('stP50').textContent = answered ? lat.p50 : '—';
-  $('stP95').textContent = answered ? lat.p95 : '—';
-  $('stP99').textContent = answered ? lat.p99 : '—';
-  $('stMax').textContent = answered ? lat.max : d.latency ? '—' : d.maxLatencyMs;
-  renderPace(d);
-
-  const pct = d.count > 0 ? Math.min(100, Math.round(d.completed / d.count * 100)) : 0;
-  $('progressFill').style.width = pct + '%';
-  $('progressText').textContent = `${d.completed} / ${d.count} completed · ${pct}% · ${(d.elapsedMs / 1000).toFixed(1)}s`;
-
-  // Chart: instantaneous throughput from completed deltas, cumulative average latency.
-  const now = d.elapsedMs;
-  if (lastPoll && now > lastPoll.t) {
-    const tps = (d.completed - lastPoll.completed) / ((now - lastPoll.t) / 1000);
-    series.push({ t: now, tps: Math.max(0, tps), lat: d.avgLatencyMs });
-  } else if (!lastPoll) {
-    series.push({ t: now, tps: 0, lat: d.avgLatencyMs });
-  }
-  lastPoll = { t: now, completed: d.completed };
-  // The agent's own timeline: what was sent and how long answers took in each stretch (a second, or wider for a
-  // long run). The stretch still filling up is left out while the run goes on. Older agents don't send it.
-  if (d.series && d.series.points) {
-    const step = d.series.stepSeconds || 1;
-    const pts = d.status === 'RUNNING' ? d.series.points.slice(0, -1) : d.series.points;
-    agentSeries = pts.map(p => ({ t: (p[0] + step / 2) * 1000, tps: p[1] / step, lat: p[6], from: p[0], sent: p[1] }));
-    if (d.status !== 'RUNNING') {
-      // Once the run is over: the last stretches hold only late answers, nothing sent. Left in, the line would dive to zero.
-      while (agentSeries.length > 1 && agentSeries[agentSeries.length - 1].tps === 0) agentSeries.pop();
-      // And the stretch the run ended in is shorter than the others: its rate is what was sent over the time it lasted.
-      const last = agentSeries[agentSeries.length - 1];
-      const lasted = d.elapsedMs / 1000 - last.from;
-      if (last && lasted > 0.2 && lasted < step) { last.tps = last.sent / lasted; last.t = (last.from + lasted / 2) * 1000; }
-    }
-  }
-  drawChart();
-
-  renderCodes(d.responseCodeCounts || {}, d.completed);
-  renderResults(d.recentResults || []);
-
-  renderErrors(d);
-  renderKinds(d.byKind);
-
-  if (d.status === 'DONE' || d.status === 'CANCELLED') {
-    clearInterval(pollTimer);
-    pollTimer = null;
-    $('startBtn').disabled = false;
-    $('cancelBtn').disabled = true;
-    setStatus(d.status === 'DONE' ? 'done' : 'cancelled', d.status === 'DONE' ? 'Done' : 'Cancelled');
-    renderMoneyButtons();
-    toast(`${runName}: ${d.approved} approved, ${d.declined} declined, ${d.errors} errors`, d.declined || d.errors ? 'bad' : 'ok');
-    loadAuthorizations();
-  }
-}
-
-function renderCodes(counts, total) {
-  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  if (!entries.length) { $('codeBars').innerHTML = '<div class="muted small">No responses yet</div>'; return; }
-  const max = Math.max(...entries.map(e => e[1]));
-  $('codeBars').innerHTML = entries.map(([code, n]) => {
-    const cls = codeClass(code);
-    const label = code.startsWith('MTI:') ? code.slice(4) : code === 'NO_RESPONSE' ? '—' : code;
-    const pct = total ? Math.round(n / total * 100) : 0;
-    return `<div class="code-row">
-      <span class="code-badge ${cls}">${escapeHtml(label)}</span>
-      <div class="code-main">
-        <div class="code-desc">${escapeHtml(CODE_DESC[code] || 'Response ' + code)}</div>
-        <div class="code-track"><div class="code-fill ${cls}" style="width:${Math.max(2, n / max * 100)}%"></div></div>
-      </div>
-      <span class="code-count">${n} · ${pct}%</span>
-    </div>`;
-  }).join('');
-}
 
 // Identical errors are grouped with a count; dropped connections under concurrency get an explanation.
 function renderErrors(d) {
   const counts = d.errorCounts || {};
   const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  $('ldErrors').hidden = !entries.length && !(d.recentErrors || []).length;
   if (!entries.length) {
-    const recent = d.recentErrors || [];
-    $('errorList').innerHTML = recent.length
-      ? recent.slice().reverse().map(e => `<li>${escapeHtml(e)}</li>`).join('')
-      : '<li class="muted small">None</li>';
+    $('errorList').innerHTML = (d.recentErrors || []).slice().reverse().map(e => `<li>${escapeHtml(e)}</li>`).join('');
     return;
   }
   const dropped = entries.filter(([m]) => /^Switch .* (closed|reset|dropped|cut) the connection/.test(m)).reduce((n, e) => n + e[1], 0);
@@ -1382,18 +1049,18 @@ function renderErrors(d) {
     // Not one reply: the switch isn't overloaded, it doesn't understand the messages or isn't the ISO 8583 listener.
     hint = `<li class="err-hint">Not one message got a reply, so this isn't about concurrency.
        ${['80', '443', '8080', '8443'].includes(port) ? `Port ${port} is usually a web port. If a load balancer (such as HAProxy) listens there and passes traffic to the switch, it must pass plain TCP (HAProxy: mode tcp), not HTTP; try the switch's own address and port directly to compare. ` : ''}
-       Check the target's address and port, the message framing the switch expects (a 2-byte or 4-digit length header, any message header;
-       set in the target's message format, or in agent.properties in your SwitchProof folder), and that the switch accepts connections from this PC's IP address.
+       Check the switch's address and port, the framing it expects (a 2-byte or 4-digit length header, any message header;
+       set in its message format, or in agent.properties in your SwitchProof folder), and that the switch accepts connections from this PC's IP address.
        Send a single message (1 at once) after each change.</li>`;
   } else if (dropped && d.concurrency > 1) {
     hint = `<li class="err-hint">The switch accepted ${dropped === 1 ? 'a connection' : dropped + ' connections'} and dropped ${dropped === 1 ? 'it' : 'them'} without a reply.
        This usually means it takes fewer simultaneous connections than the ${d.concurrency} you run at once: try fewer at once.
-       Dropped messages are listed in Recent transactions with their RRN, so you can check on the switch whether any were processed.</li>`;
+       Dropped messages are listed under Every transaction with their RRN, so you can check on the switch whether any were processed.</li>`;
   }
   $('errorList').innerHTML = hint + entries.map(([m, n]) => `<li><b class="err-n">${n}×</b> ${escapeHtml(m)}</li>`).join('');
 }
 
-/** Bundle breakdown: one row per type, each followed by its reversals / settlements. */
+/** A mix, type by type: one row per type, each followed by its reversals / settlements. */
 function renderKinds(kinds) {
   $('kindCard').hidden = !kinds;
   if (!kinds) return;
@@ -1429,7 +1096,7 @@ function renderPace(d) {
     : `Not sent at the pace asked: messages waited up to ${fmtDur(waited.max)} for a free connection.`)
     + (due.count > 0 ? ` From due to reply, 95% took ${fmtDur(due.p95)}.` : '');
   $('paceFix').hidden = !p.suggestedConcurrency;
-  $('paceFix').textContent = `Use ${p.suggestedConcurrency} at once`;
+  $('paceFix').textContent = `Let ${p.suggestedConcurrency} wait at once`;
   $('paceFix').dataset.n = p.suggestedConcurrency || '';
   $('paceNote').className = 'pace-note';
   $('paceNote').hidden = false;
@@ -1438,18 +1105,20 @@ $('paceFix').addEventListener('click', () => {
   const n = Number($('paceFix').dataset.n);
   if (!n) return;
   $('concurrency').value = n;
-  refreshSummaries();
+  $('concurrency').dispatchEvent(new Event('input', { bubbles: true }));
   paceFixed = n;
-  $('paceText').textContent = `Set to ${n} at once. Run again to keep the pace.`;
+  $('paceText').textContent = `Set to ${n} waiting at once. Run again to keep the pace.`;
   $('paceFix').hidden = true;
   $('paceNote').className = 'pace-note ok';
 });
 
 // F54 balances from a reply: "ledger 9,899,514.85 · available 6,818,704.22"
-const fmtAmt = (v) => Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// With no currency at hand: two decimals, or three when the amount has a third.
+const decimalsOf = (v) => ((String(v).split('.')[1] || '').replace(/0+$/, '').length === 3 ? 3 : 2);
+const fmtAmt = (v, ccy) => { const d = ccy ? ccyDecimals(ccy) : decimalsOf(v); return Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
 function balanceLine(bal) {
   if (!bal || !bal.length) return '';
-  return `<div class="sub bal-line" title="F54 additional amounts">${bal.map(a => `${escapeHtml(a.label.replace(/ balance$/, ''))} <b>${escapeHtml(fmtAmt(a.amount))}</b>`).join(' · ')} <span class="muted">${escapeHtml(CCY_ALPHA[bal[0].currency] || bal[0].currency)}</span></div>`;
+  return `<div class="sub bal-line" title="F54 additional amounts">${bal.map(a => `${escapeHtml(a.label.replace(/ balance$/, ''))} <b>${escapeHtml(fmtAmt(a.amount, a.currency))}</b>`).join(' · ')} <span class="muted">${escapeHtml(CCY_ALPHA[bal[0].currency] || bal[0].currency)}</span></div>`;
 }
 
 function renderResults(rows) {
@@ -1462,8 +1131,8 @@ function renderResults(rows) {
     const cls = r.ok ? 'ok' : r.error ? 'warn' : codeClass(code);
     const label = r.responseCode || r.mti || '—';
     const result = r.error
-      ? `<span class="pill warn code" title="No reply: see Errors">— ${escapeHtml(r.error.toLowerCase())}</span>`
-      : `<span class="pill ${cls} code" title="${escapeHtml(CODE_DESC[code] || '')}">${escapeHtml(label)} ${escapeHtml(r.ok ? 'approved' : (CODE_DESC[code] || 'declined').toLowerCase())}</span>`;
+      ? `<span class="pill warn code" title="${escapeHtml(r.errorText || 'See Errors')}">— ${escapeHtml(r.error.toLowerCase())}</span>`
+      : `<span class="pill ${cls} code" title="${escapeHtml(CODE_DESC[code] || '')}">${escapeHtml(label)} ${escapeHtml(r.approvedAmount ? 'approved for ' + amountIn(r.approvedAmount, r.currencyCode) : r.ok ? 'approved' : (CODE_DESC[code] || 'declined').toLowerCase())}</span>`;
     const typeCell = r.followUp
       ? `<span class="muted">↳ ${r.followUp === 'SETTLE' ? 'settlement' : 'reversal'}</span>`
       : escapeHtml(r.type ? typeById(r.type).name : '') + (r.sourceName ? `<div class="sub">${escapeHtml(r.sourceName)}</div>` : '');
@@ -1473,7 +1142,7 @@ function renderResults(rows) {
       <td>${escapeHtml(r.rrn || '')}</td>
       <td>${escapeHtml(r.fromAccount || '')}</td>
       <td>${escapeHtml(r.toAccount || '')}</td>
-      <td class="num">${r.amount ? escapeHtml(Number(r.amount).toFixed(2)) : ''}</td>
+      <td class="num">${r.amount ? escapeHtml(amountIn(r.amount, r.currencyCode)) : ''}</td>
       <td class="ccy">${escapeHtml(CCY_ALPHA[r.currencyCode] || r.currencyCode || '')}</td>
       <td>${result}</td>
       <td class="num">${r.latencyMs}</td>
@@ -1481,71 +1150,6 @@ function renderResults(rows) {
     </tr>`;
   }).join('');
 }
-
-// ---------- Chart ----------
-function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-
-// The agent's timeline once it has a few points; before that (and for runs of a second or two) the points from the polls.
-// A function declaration on purpose: the chart is first drawn while this file is still loading (applyTheme).
-function chartPoints() { return agentSeries.length >= 3 ? agentSeries : series; }
-
-function drawChart() {
-  const canvas = $('chart');
-  if (!canvas) return;
-  const wrap = canvas.parentElement;
-  const dpr = window.devicePixelRatio || 1;
-  const W = wrap.clientWidth, H = wrap.clientHeight;
-  canvas.width = W * dpr; canvas.height = H * dpr;
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  const series = chartPoints();
-  $('chartEmpty').hidden = series.length > 1;
-  if (series.length < 2) return;
-
-  const pad = { l: 38, r: 44, t: 10, b: 22 };
-  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
-  const tMax = series[series.length - 1].t || 1;
-  const tpsMax = Math.max(1, ...series.map(p => p.tps)) * 1.15;
-  const latMax = Math.max(1, ...series.map(p => p.lat)) * 1.15;
-  const x = (t) => pad.l + (t / tMax) * iw;
-  const yT = (v) => pad.t + ih - (v / tpsMax) * ih;
-  const yL = (v) => pad.t + ih - (v / latMax) * ih;
-
-  const border = cssVar('--border'), muted = cssVar('--muted'), accent = cssVar('--accent'), warn = cssVar('--warn');
-  ctx.font = '11px ' + cssVar('--mono');
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 3; i++) {
-    const y = pad.t + (ih / 3) * i;
-    ctx.strokeStyle = border; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-    ctx.fillStyle = muted;
-    ctx.textAlign = 'right'; ctx.fillText((tpsMax * (1 - i / 3)).toFixed(tpsMax < 10 ? 1 : 0), pad.l - 6, y + 4);
-    ctx.textAlign = 'left'; ctx.fillText(Math.round(latMax * (1 - i / 3)), W - pad.r + 6, y + 4);
-  }
-  ctx.textAlign = 'center';
-  ctx.fillText('0s', pad.l, H - 5);
-  ctx.fillText((tMax / 1000).toFixed(1) + 's', W - pad.r, H - 5);
-
-  // Throughput area
-  const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ih);
-  grad.addColorStop(0, accent + '2e');
-  grad.addColorStop(1, accent + '00');
-  ctx.beginPath();
-  ctx.moveTo(x(series[0].t), pad.t + ih);
-  series.forEach(p => ctx.lineTo(x(p.t), yT(p.tps)));
-  ctx.lineTo(x(tMax), pad.t + ih);
-  ctx.closePath();
-  ctx.fillStyle = grad; ctx.fill();
-  ctx.beginPath();
-  series.forEach((p, i) => i ? ctx.lineTo(x(p.t), yT(p.tps)) : ctx.moveTo(x(p.t), yT(p.tps)));
-  ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.stroke();
-
-  // Latency line
-  ctx.beginPath();
-  series.forEach((p, i) => i ? ctx.lineTo(x(p.t), yL(p.lat)) : ctx.moveTo(x(p.t), yL(p.lat)));
-  ctx.strokeStyle = warn; ctx.lineWidth = 1.75; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
-}
-window.addEventListener('resize', drawChart);
 
 // ---------- Open transactions ----------
 const settleEdits = {};        // rrn -> amount typed by the user; survives the periodic refresh
@@ -1571,7 +1175,7 @@ function otFiltered() {
 function otTotals(rows) {
   const t = {};
   for (const r of rows) { const c = CCY_ALPHA[r.currencyCode] || r.currencyCode; t[c] = (t[c] || 0) + Number(r.amount || 0); }
-  return Object.entries(t).map(([c, v]) => `${v.toFixed(2)} ${c}`).join(' · ');
+  return Object.entries(t).map(([c, v]) => `${amountIn(v, c)} ${c}`).join(' · ');
 }
 
 async function loadAuthorizations() {
@@ -1584,7 +1188,9 @@ async function loadAuthorizations() {
   if (otRun) return;   // a bulk run updates its rows itself
   authRows = data.authorizations || [];
   for (const rrn of [...otSelected]) if (!authRows.some(r => r.rrn === rrn)) otSelected.delete(rrn);
-  $('authCount').textContent = authRows.length + ' open';
+  const doubt = authRows.filter(r => r.inDoubt).length;
+  $('authCount').textContent = authRows.length ? authRows.length + ' open' + (doubt ? `, ${doubt} without an answer` : '') : '';
+  tell('open');
   // type filter options follow what is in the list
   const types = [...new Set(authRows.map(r => r.txnLabel))];
   const cur = $('otType').value;
@@ -1598,14 +1204,14 @@ async function loadAuthorizations() {
 function renderAuthTable() {
   const rows = otFiltered();
   if (!authRows.length) {
-    $('authTableBody').innerHTML = '<tr><td colspan="11" class="muted small">No open transactions — approved purchases, withdrawals, transfers and other financial transactions appear here.</td></tr>';
+    $('authTableBody').innerHTML = '<tr><td colspan="10" class="muted small">No open transactions. Approved ones appear here, and those that got no answer.</td></tr>';
   } else if (!rows.length) {
-    $('authTableBody').innerHTML = '<tr><td colspan="11" class="muted small">No transaction matches the filter.</td></tr>';
+    $('authTableBody').innerHTML = '<tr><td colspan="10" class="muted small">No transaction matches the filter.</td></tr>';
   } else {
     $('authTableBody').innerHTML = rows.map(r => {
       const st = otStatus[r.rrn];
       const settle = r.canComplete
-        ? `<input type="number" step="0.01" class="settle" value="${escapeHtml(otSettleAmount(r))}" aria-label="Settle amount">`
+        ? `<input type="number" step="any" class="settle" value="${escapeHtml(otSettleAmount(r))}" aria-label="Settle amount">`
         : '<span class="muted small">—</span>';
       return `<tr data-rrn="${escapeHtml(r.rrn)}" class="${otSelected.has(r.rrn) ? 'selected' : ''}">
         <td class="c"><input type="checkbox" class="ot-chk" ${otSelected.has(r.rrn) ? 'checked' : ''} aria-label="Select ${escapeHtml(r.rrn)}"></td>
@@ -1613,9 +1219,8 @@ function renderAuthTable() {
         <td>${escapeHtml(r.rrn)}</td>
         <td>${escapeHtml(r.account)}</td>
         <td>${escapeHtml(r.toAccount || '')}</td>
-        <td class="num">${escapeHtml(Number(r.amount).toFixed(2))}</td>
-        <td class="ccy">${escapeHtml(CCY_ALPHA[r.currencyCode] || r.currencyCode)}</td>
-        <td>${r.authCode ? escapeHtml(r.authCode) : '<span class="muted">—</span>'}</td>
+        <td class="num">${escapeHtml(amountIn(r.amount, r.currencyCode))} ${escapeHtml(CCY_ALPHA[r.currencyCode] || r.currencyCode)}</td>
+        <td>${r.inDoubt ? `<span class="pill warn" title="No usable answer came back, so the switch may have posted it. A terminal would reverse it.">${escapeHtml(r.inDoubt)}</span>` : r.authCode ? escapeHtml(r.authCode) : '<span class="muted">—</span>'}</td>
         <td class="muted">${otAgeLabel(otAge(r))}</td>
         <td>${settle}</td>
         <td><div class="actions">
@@ -1653,6 +1258,7 @@ function otSetRow(rrn, cls, text) {
 async function followOn(btn, url, extra, label) {
   const tr = btn.closest('tr');
   const rrn = tr.dataset.rrn;
+  if (!await confirmLive(`${label === 'Reversal' ? 'Reverse' : 'Settle'} RRN ${rrn}`, liveOf(authRows.filter(a => a.rrn === rrn)))) return;
   const buttons = tr.querySelectorAll('button');
   buttons.forEach(b => b.disabled = true);
   otSetRow(rrn, '', 'sending…');
@@ -1663,7 +1269,8 @@ async function followOn(btn, url, extra, label) {
     setTimeout(() => { delete otStatus[rrn]; loadAuthorizations(); }, 1500);
     return;
   }
-  otSetRow(rrn, 'bad', r.why);
+  const row = authRows.find(a => a.rrn === rrn);
+  otSetRow(rrn, 'bad', r.why + (row && row.inDoubt ? '. If the switch never had it, remove it from the list' : ''));
   toast(`${label} failed for RRN ${rrn}: ${r.why}`, 'bad');
   buttons.forEach(b => b.disabled = false);
 }
@@ -1672,8 +1279,10 @@ async function otSend(url, rrn, extra) {
   try {
     const res = await apiFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rrn, ...extra }) });
     const d = await res.json();
-    if (d.ok) return { ok: true, code: d.responseCode, ms: d.latencyMs };
-    return { ok: false, why: d.error || `${d.responseCode} ${CODE_DESC[d.responseCode] || 'declined'}` };
+    if (d.responseCode) noteAnswer(targetOfRrn(rrn), true, d.latencyMs);
+    const got = { code: d.responseCode, ms: d.latencyMs, mti: d.mti };
+    if (d.ok) return { ok: true, ...got };
+    return { ok: false, ...got, why: d.error || `${d.responseCode} ${CODE_DESC[d.responseCode] || 'declined'}` };
   } catch (e) {
     return { ok: false, why: String(e.message || e) };
   }
@@ -1708,6 +1317,7 @@ $('otSelect').addEventListener('change', () => {
   if (v === 'none') otSelected.clear();
   else if (v === 'all') shown.forEach(r => otSelected.add(r.rrn));
   else if (v === 'auth') { otSelected.clear(); shown.filter(r => r.canComplete).forEach(r => otSelected.add(r.rrn)); }
+  else if (v === 'doubt') { otSelected.clear(); shown.filter(r => r.inDoubt).forEach(r => otSelected.add(r.rrn)); }
   else if (v === 'old') { otSelected.clear(); shown.filter(r => otAge(r) > 15 * 60).forEach(r => otSelected.add(r.rrn)); }
   renderAuthTable();
 });
@@ -1728,11 +1338,12 @@ async function otBulk(kind) {
     `on ${targets.join(', ')}?`,
     kind === 'settle' ? 'Each is settled at the amount in its Settle amount box.' : 'Each is fully reversed with its original RRN.',
     skipped ? `${skipped} selected row${skipped === 1 ? ' is not an authorization and is' : 's are not authorizations and are'} skipped.` : '',
-    targets.some(t => /prod/i.test(t)) ? '\nThis includes a PRODUCTION switch — real accounts will be affected.' : '',
   ].filter(Boolean);
-  if (!confirm(lines.join('\n'))) return;
+  const live = liveOf(items);
+  if (live ? !await confirmLive(lines.join(' '), live) : !confirm(lines.join('\n'))) return;
 
   otRun = { stop: false };
+  tell('open');
   $('otBulk').hidden = true;
   $('otSummary').hidden = true;
   $('otProgress').hidden = false;
@@ -1790,35 +1401,16 @@ $('otForget').addEventListener('click', async () => {
 $('otExport').addEventListener('click', () => {
   const rows = otSelected.size ? authRows.filter(r => otSelected.has(r.rrn)) : otFiltered();
   if (!rows.length) { toast('Nothing to export', 'bad'); return; }
-  const cols = ['type', 'switch', 'rrn', 'from_account', 'to_account', 'amount', 'currency', 'auth_code', 'captured_at', 'can_settle'];
-  const lines = [cols.join(',')].concat(rows.map(r => [typeById(r.txnLabel).name, r.targetName, r.rrn, r.account, r.toAccount, Number(r.amount).toFixed(2),
-    CCY_ALPHA[r.currencyCode] || r.currencyCode, r.authCode, new Date(r.capturedAtMs).toISOString(), r.canComplete ? 'yes' : 'no'].map(csvCell).join(',')));
+  const cols = ['type', 'switch', 'rrn', 'from_account', 'to_account', 'amount', 'currency', 'auth_code', 'captured_at', 'can_settle', 'outcome'];
+  const lines = [cols.join(',')].concat(rows.map(r => [typeById(r.txnLabel).name, r.targetName, r.rrn, r.account, r.toAccount, amountIn(r.amount, r.currencyCode),
+    CCY_ALPHA[r.currencyCode] || r.currencyCode, r.authCode, new Date(r.capturedAtMs).toISOString(), r.canComplete ? 'yes' : 'no', r.inDoubt || 'approved'].map(csvCell).join(',')));
   download(`open-transactions-${new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '')}.csv`, '﻿' + lines.join('\r\n') + '\r\n', 'text/csv');
 });
 
 function setConn(online) {
-  $('conn').className = 'conn ' + (online ? 'online' : 'offline');
-  $('connText').textContent = online ? (AGENT.hosted ? 'Agent connected' : 'Console online') : (AGENT.hosted ? 'Agent offline' : 'Console offline');
-  targetTitle();
+  tell('conn', online);
   if (online && !targetsState.targets.length) loadTargets();
 }
-
-// ---------- Views ----------
-function showView(v) {
-  document.querySelectorAll('.view-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === v)));
-  $('viewLoad').hidden = v !== 'load';
-  $('viewUat').hidden = v !== 'uat';
-  $('viewStandin').hidden = v !== 'standin';
-  $('viewSetup').hidden = v !== 'setup';
-  $('viewSim').hidden = v !== 'sim';
-  store.set('view', v);
-  if (v === 'uat') { loadCases(); loadRunHistory(); }
-  else if (v === 'standin') { siTargetLine(); siPlanLine(); siLoadHistory(); siPoll(); }
-  else if (v === 'setup') stLoad();
-  else if (v === 'sim') setTimeout(() => SIM.load());   // SIM is defined at the end of this file: the view may be restored before
-  else drawChart();
-}
-document.querySelector('.views').addEventListener('click', (e) => { const b = e.target.closest('.view-tab'); if (b) showView(b.dataset.view); });
 
 // ---------- Stand-in simulation (Enterprise): a cutover rehearsal ----------
 // The card switch runs in stand-in while no core is connected; its queue then goes to the New Flexcube Core.
@@ -1938,7 +1530,8 @@ async function siBusy(btn, fn) {
 
 async function siCreate() {
   const t = activeTarget();
-  if (!t) { toast('Add a target first', 'bad'); return; }
+  if (!t) { toast('Add a switch first', 'bad'); return; }
+  if (oldDecimals([(t.defaults || {}).currencyCode])) { toast(oldDecimals([(t.defaults || {}).currencyCode]), 'bad'); return; }
   if (siLast && siLast.status === 'OPEN' && !confirm(`Start a new rehearsal? ${siLast.id} stays in the list below.`)) return;
   await siBusy('siCreate', async () => {
     const d = await uatApi('/api/standin/run', { targetId: t.id, ...siRules(), tester: ($('uatTester') && $('uatTester').value.trim()) || '' });
@@ -2151,7 +1744,7 @@ function siRender(run) {
   }
   $('siTiles').innerHTML = tiles;
   const MONEY = {
-    off: 'Money check off: set up the bank database for this target (Target → Bank database) to reconcile postings, accounts and GLs.',
+    off: 'Money check off: set up the bank database for this switch (Switches, Money checks) to reconcile postings, accounts and GLs.',
     pending: '',
     waiting: 'Giving the New Flexcube Core 30 seconds to post before checking…',
     checking: 'Checking every RRN in the bank database…' + (run.moneyProgress ? ` ${run.moneyProgress}` : ''),
@@ -2245,6 +1838,7 @@ function siRender(run) {
 }
 
 async function siLoadHistory() {
+  if (!can('standin')) return;   // the page says which plan it needs
   try {
     const { runs } = await uatApi('/api/standin/runs');
     $('siHistory').innerHTML = runs.length ? runs.map(r => {
@@ -2258,7 +1852,7 @@ async function siLoadHistory() {
         <td class="mono">${escapeHtml(String(r.startedAt || '').slice(0, 16))}</td><td>${escapeHtml(reached)}</td><td class="num">${siFmt(s.advices || 0)}</td><td class="num">${took}</td><td>${result}</td>
         <td class="acc-actions"><button type="button" class="link-btn" data-si="open">Open</button>${r.status === 'RUNNING' ? '' : '<button type="button" class="link-btn danger" data-si="delete">Delete</button>'}</td></tr>`;
     }).join('') : '<tr><td colspan="8" class="muted">No rehearsals yet.</td></tr>';
-  } catch (e) { /* not Enterprise: step 1 explains */ }
+  } catch (e) { /* keep the list we had */ }
 }
 
 $('siCreate').addEventListener('click', siCreate);
@@ -2333,6 +1927,7 @@ const INQUIRY_ACTIONS = ['BALANCE_INQUIRY', 'MINI_STATEMENT', 'PIN_CHANGE'];
 const TWO_ACCOUNT_ACTIONS = ['TRANSFER', 'BILL_PAYMENT'];
 const FOLLOW_ONS = ['COMPLETION', 'REVERSAL'];
 let uatCases = [];
+let casesLoaded = false;      // whether the agent has given the library yet
 const uatSelected = new Set(store.get('uatSelected', []));
 $('uatTester').value = store.get('tester', '');
 $('uatTester').addEventListener('input', () => store.set('tester', $('uatTester').value));
@@ -2346,63 +1941,11 @@ async function uatApi(path, body) {
 }
 
 async function loadCases() {
-  try { uatCases = (await uatApi('/api/uat/cases')).cases; renderCases(); } catch (e) { toast(e.message, 'bad'); }
+  try { uatCases = (await uatApi('/api/uat/cases')).cases; casesLoaded = true; renderCases(); } catch (e) { toast(e.message, 'bad'); }
 }
 
 const expectLabel = (e) => (e && e.startsWith('!') ? 'not ' + e.slice(1) : e);
-function stepChip(s) {
-  const cls = s.action === 'COMPLETION' ? 'ok' : s.action === 'REVERSAL' ? 'bad' : 'neutral';
-  const amt = s.settleAmount || s.amount || (s.action === 'COMPLETION' && s.ofRrn ? 'original' : '');
-  const role = [s.from, s.to].filter(a => a && a.startsWith('@')).join('→');
-  return `<span class="chain-step"><span class="pill ${cls}">${escapeHtml(ACTION_NAMES[s.action] || s.action)}</span>${s.remote === 'Y' ? '<span class="pill warn">remote</span>' : ''}${role ? `<span class="mono role">${escapeHtml(role)}</span>` : ''}${amt ? `<span class="mono muted">${escapeHtml(amt)}</span>` : ''}${s.ofRrn ? `<span class="mono role" title="Acts on this RRN">of ${escapeHtml(s.ofRrn)}</span>` : ''}<span class="expect mono" title="Expected response code">→ ${escapeHtml(expectLabel(s.expect))}</span></span>`;
-}
-
-function renderCases() {
-  const q = $('caseSearch').value.trim().toLowerCase();
-  for (const id of [...uatSelected]) if (!uatCases.some(c => c.id === id)) uatSelected.delete(id);
-  const shown = uatCases.filter(c => !q || [c.id, c.name, c.description, c.category, ...c.steps.map(s => s.action + ' ' + (ACTION_NAMES[s.action] || ''))].join(' ').toLowerCase().includes(q));
-  $('caseCount').textContent = uatCases.length;
-  $('caseList').innerHTML = shown.length ? shown.map(c => `
-    <li class="case-item ${uatSelected.has(c.id) ? 'sel' : ''}" data-id="${escapeHtml(c.id)}">
-      <input type="checkbox" class="case-chk" ${uatSelected.has(c.id) ? 'checked' : ''} aria-label="Select ${escapeHtml(c.id)}">
-      <div class="case-main">
-        <div class="case-title"><span class="mono case-id">${escapeHtml(c.id)}</span> ${escapeHtml(c.name)}</div>
-        ${c.description ? `<div class="case-desc">${escapeHtml(c.description)}</div>` : ''}
-        <div class="chain">${c.steps.map(stepChip).join('<span class="chain-arrow">›</span>')}</div>
-      </div>
-      <span class="t-actions">
-        <button type="button" class="t-btn" data-act="run" title="Run just this case"><svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg></button>
-        <button type="button" class="t-btn" data-act="copy" title="Duplicate"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
-        <button type="button" class="t-btn" data-act="edit" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button>
-      </span>
-    </li>`).join('') : `<li class="muted small">${uatCases.length ? 'No case matches the filter.' : 'No cases yet — add one or import a spreadsheet.'}</li>`;
-  const allShownSel = shown.length && shown.every(c => uatSelected.has(c.id));
-  $('caseAll').checked = !!allShownSel;
-  $('caseAll').indeterminate = !allShownSel && shown.some(c => uatSelected.has(c.id));
-  $('caseDeleteBtn').disabled = !uatSelected.size;
-  store.set('uatSelected', [...uatSelected]);
-  renderUatTarget();
-}
-$('caseSearch').addEventListener('input', renderCases);
-$('caseAll').addEventListener('change', () => {
-  document.querySelectorAll('.case-item').forEach(li => { $('caseAll').checked ? uatSelected.add(li.dataset.id) : uatSelected.delete(li.dataset.id); });
-  renderCases();
-});
-$('caseList').addEventListener('click', (e) => {
-  const li = e.target.closest('.case-item');
-  if (!li) return;
-  const id = li.dataset.id;
-  const btn = e.target.closest('.t-btn');
-  if (btn) {
-    const c = uatCases.find(x => x.id === id);
-    if (btn.dataset.act === 'edit') openCaseEditor(c, false);
-    else if (btn.dataset.act === 'copy') openCaseEditor(c, true);
-    else if (btn.dataset.act === 'run') startUatRun([id]);
-    return;
-  }
-  uatSelected.has(id) ? uatSelected.delete(id) : uatSelected.add(id);
-  renderCases();
-});
+function renderCases() { tell('cases'); }
 $('caseDeleteBtn').addEventListener('click', async () => {
   const ids = [...uatSelected];
   if (!ids.length || !confirm(`Delete ${ids.length} test case${ids.length > 1 ? 's' : ''} (${ids.join(', ')})? Past run evidence is kept.`)) return;
@@ -2410,18 +1953,8 @@ $('caseDeleteBtn').addEventListener('click', async () => {
 });
 
 function renderUatTarget() {
-  if ($('siTargetLine') && !$('viewStandin').hidden) siTargetLine();
-  if ($('stTargetLine') && !$('viewSetup').hidden) stOnTarget();
-  if (!$('uatTargetLine')) return;
-  const t = activeTarget();
-  $('uatTargetLine').textContent = t ? `→ ${targetLabel(t)}` : '—';
-  const d = Object.assign({}, BUILTIN_DEFAULTS, (t && t.defaults) || {});
-  const pan = d.pan && d.pan.length > 10 ? d.pan.slice(0, 6) + '…' + d.pan.slice(-4) : d.pan;
-  $('uatDefaults').textContent = `TID ${d.terminalId || '—'} · ACQ ${d.acquiringInstitution || '—'} · ${ccyLabel(d.currencyCode)} · ${pan}`;
-  const n = uatSelected.size;
-  const steps = uatCases.filter(c => uatSelected.has(c.id)).reduce((a, c) => a + c.steps.length, 0);
-  $('uatSummary').innerHTML = n ? `<b>${n} case${n > 1 ? 's' : ''}</b> · ${steps} message${steps > 1 ? 's' : ''} → ${escapeHtml(t ? t.name : '—')}<br><span class="muted">Runs one step at a time, in list order.</span>` : 'Select cases on the left.';
-  $('uatRunBtn').disabled = !n || uatRunning;
+  if (!$('viewStandin').hidden) siTargetLine();
+  if (!$('viewSetup').hidden) stOnTarget();
   renderSampleWarnings();
   renderRoles();
 }
@@ -2435,21 +1968,21 @@ function renderRoles() {
   const t = activeTarget();
   if (!t) return;
   const saved = t.accounts || {};
-  const selRoles = caseRoles(uatCases.filter(c => uatSelected.has(c.id)));
+  const library = uatCases;
+  const selRoles = caseRoles(uatSelected.size ? library.filter(c => uatSelected.has(c.id)) : library);
   // Roles the selected cases use come first.
-  const roles = [...new Set([...caseRoles(uatCases), ...Object.keys(saved)])]
+  const roles = [...new Set([...caseRoles(library), ...Object.keys(saved)])]
     .sort((x, y) => (selRoles.includes(y) - selRoles.includes(x)) || x.localeCompare(y));
   const missing = selRoles.filter(r => !saved[r]);
   const set = roles.filter(r => saved[r]).length;
-  $('rolesHint').innerHTML = `${set}/${roles.length} set on ${escapeHtml(t.name)}` +
-    (missing.length ? ` · <span style="color:var(--bad)">${missing.length} needed by selection</span>` : '');
+  $('rolesHint').innerHTML = !roles.length ? 'none used' : `${set} of ${roles.length} set` + (missing.length ? ` · <span class="bad-t">${missing.length} missing</span>` : '');
   const key = t.id + '|' + roles.join(',');
   if (key === rolesKey && $('rolesGrid').contains(document.activeElement)) return;
   rolesKey = key;
   $('rolesGrid').innerHTML = roles.length ? roles.map(r => `
     <label class="role-row ${selRoles.includes(r) && !saved[r] ? 'need' : ''}">
       <span class="mono">@${escapeHtml(r)}</span>
-      <input type="text" class="mono" data-role="${escapeHtml(r)}" value="${escapeHtml(saved[r] || '')}" placeholder="account number">
+      <input type="text" class="in mono" data-role="${escapeHtml(r)}" value="${escapeHtml(saved[r] || '')}" placeholder="account number">
     </label>`).join('') : '<div class="muted small">No case uses a role yet.</div>';
 }
 $('rolesGrid').addEventListener('input', () => {
@@ -2475,6 +2008,7 @@ function stepRowHtml(s) {
   return `<tr>
     <td class="muted n"></td>
     <td><select class="s-action">${opts}</select></td>
+    <td><input class="s-expect sm" value="${escapeHtml(s.expect || '00')}" aria-label="Expected answer"></td>
     <td><input class="s-from" value="${v('from')}" placeholder="acct / @ROLE"></td>
     <td><input class="s-to" value="${v('to')}" placeholder="acct / @ROLE"></td>
     <td><input class="s-amount" value="${v('amount')}" placeholder="default" inputmode="decimal"></td>
@@ -2485,7 +2019,6 @@ function stepRowHtml(s) {
     <td><input class="s-pan" value="${v('pan')}" placeholder="target card"></td>
     <td><input class="s-proc sm" value="${v('proc')}" placeholder="def" inputmode="numeric" maxlength="6" title="Processing code override (6 digits)"></td>
     <td class="c"><input type="checkbox" class="s-remote" ${s.remote === 'Y' ? 'checked' : ''}></td>
-    <td><input class="s-expect sm" value="${escapeHtml(s.expect || '00')}"></td>
     <td><span class="t-actions"><button type="button" class="t-btn" data-mv="-1" title="Move up">↑</button><button type="button" class="t-btn" data-mv="1" title="Move down">↓</button><button type="button" class="t-btn del" data-rm title="Remove step"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></td>
   </tr>`;
 }
@@ -2576,6 +2109,7 @@ function readSteps() {
       const ccy = resolveCcy(ccyRaw);
       if (!ccy) throw new Error(`Step ${i + 1}: unknown currency ${ccyRaw}`);
       s.currency = ccy;
+      if (amountProblem(s.amount, ccy)) throw new Error(`Step ${i + 1}: amount ${s.amount}: ${amountProblem(s.amount, ccy)}`);
     }
     return s;
   });
@@ -2584,16 +2118,16 @@ $('caseForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
     const c = { id: $('cdId').value.trim() || null, name: $('cdName').value.trim(), description: $('cdDesc').value.trim(), steps: readSteps() };
+    const isNew = !editingId;
     if (editingId) { const old = uatCases.find(x => x.id === editingId); if (old && old.category) c.category = old.category; }
     if ($('cdPre').value.trim()) c.precondition = $('cdPre').value.trim();
     if ($('cdExp').value.trim()) c.expectedResult = $('cdExp').value.trim();
     if (!editingId && c.id && uatCases.some(x => x.id === c.id) && !confirm(`${c.id} already exists. Replace it?`)) return;
     const d = await uatApi('/api/uat/cases', { case: c });
     uatCases = d.cases;
-    uatSelected.add(d.saved.id);
-    renderCases();
     $('caseDlg').close();
-    toast(`Saved ${d.saved.id}`, 'ok');
+    showCase(d.saved.id);
+    toast(`${isNew ? 'Added' : 'Saved'} ${d.saved.id}`, 'ok');
   } catch (err) { $('cdMsg').textContent = err.message; }
 });
 
@@ -2686,6 +2220,7 @@ function csvToCases(text) {
     if (/^(y|yes|true|1)$/i.test(g('remote'))) s.remote = 'Y';
     if (g('proc')) s.proc = g('proc').replace(/^'/, '').padStart(6, '0');
     if (g('ccy')) { const ccy = resolveCcy(g('ccy')); if (!ccy) throw new Error(`Row ${n + 2}: unknown currency ${g('ccy')}`); s.currency = ccy; }
+    if (s.currency && amountProblem(s.amount, s.currency)) throw new Error(`Row ${n + 2}: amount ${s.amount}: ${amountProblem(s.amount, s.currency)}`);
     if (/^\d$/.test(s.expect)) s.expect = '0' + s.expect; // Excel strips the leading zero of "05"
     c.steps.push(s);
   });
@@ -2714,148 +2249,58 @@ $('caseImport').addEventListener('change', (e) => {
 let uatRunning = false;
 let uatRunId = store.get('uatRunId', null);
 let uatPollTimer = null;
-const openCases = new Set();
 
 async function startUatRun(ids) {
   $('uatError').hidden = true;
-  if (!confirmSample(uatViewIssues())) return;
   const t = activeTarget();
-  if (!ids.length) return;
+  if (!ids.length || uatRunning) return;
+  if (!confirmSample(uatViewIssues())) return;
   if (!$('uatTester').value.trim()) {
-    $('uatError').textContent = 'Enter the tester name — it goes on the evidence report.';
+    $('uatError').textContent = 'Enter your name under Tested by. It goes on the evidence.';
     $('uatError').hidden = false; $('uatTester').focus();
     return;
   }
-  const missing = caseRoles(uatCases.filter(c => ids.includes(c.id))).filter(r => !((t && t.accounts) || {})[r]);
-  if (missing.length && !confirm(`${missing.length} account role${missing.length > 1 ? 's are' : ' is'} not set for ${t ? t.name : 'this target'}: @${missing.join(', @')}.\n\nSteps using them will be marked SKIPPED (BLOCKED on the bank sheet). Run anyway?`)) {
+  const chosen = uatCases.filter(c => ids.includes(c.id));   // library order
+  const old = oldDecimals([((t && t.defaults) || {}).currencyCode, ...chosen.flatMap(c => c.steps.map(s => s.currency))]);
+  if (old) { $('uatError').textContent = old; $('uatError').hidden = false; return; }
+  const missing = caseRoles(chosen).filter(r => !((t && t.accounts) || {})[r]);
+  if (missing.length && !confirm(`${missing.length} account role${missing.length > 1 ? 's are' : ' is'} not set for ${t ? t.name : 'this switch'}: @${missing.join(', @')}.\n\nSteps using them will be skipped. Run anyway?`)) {
+    showView('switch');
     $('rolesBox').open = true;
+    $('rolesBox').scrollIntoView({ block: 'center' });
     return;
   }
-  const order = uatCases.map(c => c.id).filter(id => ids.includes(id)); // library order
+  if (!await confirmLive(`Run ${chosen.length} test case${chosen.length === 1 ? '' : 's'}`, isLive(t) ? t : null)) return;
   try {
-    const d = await uatApi('/api/uat/run', { caseIds: order, targetId: t && t.id, tester: $('uatTester').value.trim() });
+    const d = await uatApi('/api/uat/run', { caseIds: chosen.map(c => c.id), targetId: t && t.id, tester: $('uatTester').value.trim() });
     openRun(d.runId);
-    toast(`Started ${d.runId} against ${t ? t.name : 'target'}`, 'ok');
   } catch (e) { $('uatError').textContent = e.message; $('uatError').hidden = false; }
 }
-$('uatRunBtn').addEventListener('click', () => startUatRun([...uatSelected]));
 
+/** Follows a run until it ends. Each reading is told to the screens as 'uat'. */
 function openRun(id) {
   uatRunId = id;
+  uatRunning = true;
   store.set('uatRunId', id);
-  openCases.clear();
   clearInterval(uatPollTimer);
   pollRun();
   uatPollTimer = setInterval(pollRun, 700);
 }
 
 async function pollRun() {
-  if (!uatRunId) return;
+  const id = uatRunId;
+  if (!id) return;
   let run;
-  try { run = await uatApi('/api/uat/run?id=' + encodeURIComponent(uatRunId)); }
-  catch (e) { clearInterval(uatPollTimer); uatRunId = null; store.set('uatRunId', null); return; }
+  try { run = await uatApi('/api/uat/run?id=' + encodeURIComponent(id)); }
+  catch (e) { clearInterval(uatPollTimer); uatRunning = false; uatRunId = null; store.set('uatRunId', null); tell('uat', null); return; }
+  if (id !== uatRunId) return;   // another run was started meanwhile
   uatRunning = run.status === 'RUNNING';
-  renderRun(run);
-  renderUatTarget();
-  if (!uatRunning) {
-    clearInterval(uatPollTimer);
-    loadRunHistory();
-  }
+  if (!uatRunning) { clearInterval(uatPollTimer); store.set('uatRunId', null); }
+  tell('uat', run);
 }
 
 const statusCls = (s) => (s === 'PASS' ? 'ok' : s === 'FAIL' || s === 'ERROR' ? 'bad' : s === 'SKIPPED' ? 'warn' : 'neutral');
-function renderRun(run) {
-  const sm = run.summary || {};
-  const done = (sm.pass || 0) + (sm.fail || 0);
-  $('uatRunTitle').textContent = `${run.id} · ${run.target}`;
-  $('uatRunSub').textContent = `${run.tester || '—'} · started ${run.startedAt}${run.finishedAt ? ' · finished ' + run.finishedAt.slice(11) : ''} · ${sm.pass || 0} passed · ${sm.fail || 0} failed · ${sm.total || 0} cases`;
-  $('uatProgress').style.width = (sm.total ? Math.round(done / sm.total * 100) : 0) + '%';
-  $('uatProgress').classList.toggle('bad', !!sm.fail);
-  const st = $('uatRunStatus');
-  st.className = 'status ' + (run.status === 'RUNNING' ? 'running' : sm.fail || run.status !== 'DONE' ? 'cancelled' : 'done');
-  st.textContent = run.status === 'RUNNING' ? 'Running' : run.status === 'DONE' ? (sm.fail ? `${sm.fail} failed` : 'All passed') : run.status;
-  $('uatRunActions').hidden = false;
-  $('uatReportBtn').href = AGENT.link('/api/uat/report?id=' + encodeURIComponent(run.id));
-  $('uatCsvBtn').href = AGENT.link('/api/uat/export?id=' + encodeURIComponent(run.id));
-  $('uatBankBtn').href = AGENT.link('/api/uat/export?format=bank&id=' + encodeURIComponent(run.id));
-  $('uatMoneyRecheck').hidden = run.status === 'RUNNING' || !moneyOn(run.targetId);
-
-  $('uatResults').innerHTML = run.cases.map(c => {
-    const open = openCases.has(c.caseId) || (c.status === 'FAIL' && !openCases.has('!' + c.caseId));
-    const steps = c.steps.map(s => `
-      <tr class="${s.status === 'PASS' ? '' : 'row-' + statusCls(s.status)}">
-        <td class="muted">${s.no}</td>
-        <td>${escapeHtml(ACTION_NAMES[s.action] || s.action)}${s.sourceName ? ` <span class="pill neutral">${escapeHtml(s.sourceName)}</span>` : ''}<div class="sub mono">${escapeHtml([s.mti, s.procCode].filter(Boolean).join(' · '))}</div></td>
-        <td>${escapeHtml(s.rrn || '')}${s.parentRrn ? `<div class="sub" title="${escapeHtml(s.parentSource || 'the latest approved step above')}">parent ${escapeHtml(s.parentRrn)}${s.parentSource ? ' · ' + escapeHtml(s.parentSource.startsWith('found in') ? 'switch log' : 'earlier run') : ''}</div>` : ''}</td>
-        <td>${escapeHtml(s.from || '')}${s.fromRole ? `<div class="sub">${escapeHtml(s.fromRole)}</div>` : ''}${s.to ? ' → ' + escapeHtml(s.to) : ''}</td>
-        <td class="num">${escapeHtml(s.amount || '')} <span class="muted">${escapeHtml(CCY_ALPHA[s.currency] || s.currency || '')}</span></td>
-        <td class="mono">${escapeHtml(expectLabel(s.expect))}</td>
-        <td><span class="pill ${statusCls(s.status)} code" title="${escapeHtml(CODE_DESC[s.actual] || '')}">${escapeHtml(s.actual)}</span></td>
-        <td class="num">${s.latencyMs != null ? s.latencyMs : ''}</td>
-        <td><span class="pill ${statusCls(s.status)}">${escapeHtml(s.status)}</span>${s.error ? `<div class="sub err">${escapeHtml(s.error)}</div>` : ''}${uatMoney(s, run.targetId)}</td>
-      </tr>`).join('');
-    const pending = (c.definition || []).length - c.steps.length;
-    return `<div class="res-case ${open ? 'open' : ''}" data-id="${escapeHtml(c.caseId)}">
-      <button type="button" class="res-head">
-        <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-        <span class="mono case-id">${escapeHtml(c.caseId)}</span>
-        <span class="res-name">${escapeHtml(c.name)}</span>
-        <span class="res-steps mono muted">${c.steps.length}/${(c.definition || []).length}</span>
-        <span class="pill ${statusCls(c.status)}">${escapeHtml(c.status)}</span>
-      </button>
-      <div class="res-body">
-        <div class="table-wrap"><table class="tbl">
-          <thead><tr><th>#</th><th>Step</th><th>RRN</th><th>Accounts</th><th class="num">Amount</th><th>Expect</th><th>Actual</th><th class="num">ms</th><th>Result</th></tr></thead>
-          <tbody>${steps || ''}${pending > 0 ? `<tr><td colspan="9" class="muted small">${pending} step${pending > 1 ? 's' : ''} pending…</td></tr>` : ''}</tbody>
-        </table></div>
-      </div>
-    </div>`;
-  }).join('');
-}
-$('uatResults').addEventListener('click', (e) => {
-  const h = e.target.closest('.res-head');
-  if (!h) return;
-  const box = h.parentElement;
-  const id = box.dataset.id;
-  box.classList.toggle('open');
-  if (box.classList.contains('open')) { openCases.add(id); openCases.delete('!' + id); } else { openCases.delete(id); openCases.add('!' + id); }
-});
-
-async function loadRunHistory() {
-  let runs;
-  try { runs = (await uatApi('/api/uat/runs')).runs; } catch (e) { return; }
-  $('runHistory').innerHTML = runs.length ? runs.map(r => {
-    const s = r.summary || {};
-    const cls = r.status === 'RUNNING' ? 'neutral' : s.fail ? 'bad' : r.status === 'DONE' ? 'ok' : 'warn';
-    return `<tr data-id="${escapeHtml(r.id)}" class="${r.id === uatRunId ? 'current' : ''}">
-      <td><button type="button" class="link-plain" data-act="open">${escapeHtml(r.id)}</button><div class="sub">${escapeHtml(r.startedAt || '')}</div></td>
-      <td class="muted">${escapeHtml(r.target || '')}</td>
-      <td class="muted">${escapeHtml(r.tester || '')}</td>
-      <td><span class="pill ${cls}">${r.status === 'RUNNING' ? 'running' : `${s.pass || 0}/${s.total || 0}`}</span></td>
-      <td><div class="actions">
-        <a class="btn sm ghost-plain" href="${escapeHtml(AGENT.link('/api/uat/report?id=' + encodeURIComponent(r.id)))}" target="_blank" rel="noopener">Report</a>
-        <a class="btn sm ghost-plain" href="${escapeHtml(AGENT.link('/api/uat/export?id=' + encodeURIComponent(r.id)))}">CSV</a>
-        <a class="btn sm ghost-plain" href="${escapeHtml(AGENT.link('/api/uat/export?format=bank&id=' + encodeURIComponent(r.id)))}" title="Bank test-sheet layout">Bank</a>
-        <button type="button" class="t-btn del" data-act="del" title="Delete run and its evidence"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button>
-      </div></td>
-    </tr>`;
-  }).join('') : '<tr><td colspan="5" class="muted small">No runs yet</td></tr>';
-}
-$('runHistory').addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-act]');
-  if (!b) return;
-  const id = b.closest('tr').dataset.id;
-  if (b.dataset.act === 'open') { openRun(id); loadRunHistory(); }
-  else if (b.dataset.act === 'del') {
-    if (!confirm(`Permanently delete ${id} and its evidence file? This cannot be undone.`)) return;
-    try {
-      await uatApi('/api/uat/runs/delete', { id });
-      if (uatRunId === id) { uatRunId = null; store.set('uatRunId', null); $('uatResults').innerHTML = ''; $('uatRunActions').hidden = true; $('uatRunTitle').textContent = 'No run open'; }
-      loadRunHistory();
-    } catch (err) { toast(err.message, 'bad'); }
-  }
-});
-
+/** Every step of a run, as sent and answered. */
 // ---------- Feedback: feature requests, changes, problems (hosted site, stored in Supabase) ----------
 // Tables and access rules: tools/supabase-feedback.sql. The board is read through the feedback_board view,
 // which never carries who asked (no email, no user id) -- only whether a row is yours; admins also get the email.
@@ -2911,12 +2356,6 @@ new MutationObserver(() => {
   $('acctAvatar').textContent = email ? email[0].toUpperCase() : '';
 }).observe($('userEmail'), { childList: true, characterData: true, subtree: true });
 
-/** The target button's tooltip carries what no longer fits in the bar: format and connection. */
-function targetTitle() {
-  const parts = [$('targetName').textContent, $('targetAddr').textContent, $('targetFmt').textContent, $('connText').textContent]
-    .map(s => s.trim()).filter(s => s && s !== '—');
-  $('targetBtn').title = parts.join(' · ') + '. Click to change the target.';
-}
 function fbTableMissing(err) {
   return err && (/does not exist|schema cache|relation/i.test(err.message || '') || ['42P01', 'PGRST205', 'PGRST202'].includes(err.code));
 }
@@ -3160,11 +2599,11 @@ $('moneyCheckBtn').addEventListener('click', async () => {
       + (d.wait ? ` · <span class="warn-t">${d.wait} not posted yet</span>` : '')
       + (!d.fail && !d.wait && !notes.length ? '. Nothing wrong.' : '')
       + (probs.length || waits.length || notes.length ? `<ul>${probs.map(([k, n]) => `<li class="bad-t"><b>${n}×</b> ${escapeHtml(k)}</li>`).join('')}${waits.map(([k, n]) => `<li class="warn-t"><b>${n}×</b> ${escapeHtml(k)}</li>`).join('')}${notes.map(([k, n]) => `<li class="warn-t"><b>${n}×</b> ⚠ ${escapeHtml(k)}</li>`).join('')}</ul>` : '')
-      + (d.wait ? '<p class="muted small">FLEXCUBE can post minutes after the switch approves, especially under load. Press Check money side again later.</p>' : '');
+      + (d.wait ? '<p class="muted small">FLEXCUBE can post minutes after the switch approves, especially under load. Press Check the money side again later.</p>' : '');
     $('moneySum').className = 'money-sum ' + (d.fail ? 'has-bad' : d.wait ? 'has-wait' : 'all-ok');
     $('moneySum').hidden = false;
   } catch (e) { toast(e.message, 'bad'); }
-  finally { btn.disabled = false; btn.textContent = 'Check money side'; }
+  finally { btn.disabled = false; btn.textContent = 'Check the money side'; }
 });
 
 // Bank database settings per target.
@@ -3174,7 +2613,6 @@ async function openDbDialog(t) {
   $('dbTitle').textContent = 'Bank database · ' + t.name;
   $('dbMsg').textContent = '';
   $('dbTest').hidden = true;
-  openTargets(false);
   $('dbDlg').showModal();
   const v = (await loadBankDb(t.id)) || {};
   $('dbHost').value = v.host || '';
@@ -3265,7 +2703,7 @@ $('dbForm').addEventListener('submit', async (e) => {
   } catch (err) { $('dbMsg').className = 'fb-msg bad'; $('dbMsg').textContent = err.message; }
 });
 $('dbRemove').addEventListener('click', async () => {
-  if (!confirm(`Remove the bank database settings for ${dbFor.name}? Money checks stop for this target.`)) return;
+  if (!confirm(`Remove the bank database settings for ${dbFor.name}? Money checks stop for this switch.`)) return;
   try {
     bankDb[dbFor.id] = await targetsApi('/api/bankdb', { target: dbFor.id, remove: true });
     $('dbDlg').close();
@@ -3276,14 +2714,10 @@ $('dbRemove').addEventListener('click', async () => {
 $('dbClose').addEventListener('click', () => $('dbDlg').close());
 
 // A finished UAT run's money side, looked up again (e.g. once FLEXCUBE has caught up).
-$('uatMoneyRecheck').addEventListener('click', async () => {
-  if (!uatRunId) return;
-  const btn = $('uatMoneyRecheck');
-  btn.disabled = true; btn.textContent = 'Checking…';
-  try { renderRun(await uatApi('/api/uat/money-recheck?id=' + encodeURIComponent(uatRunId), {})); toast('Money side checked again', 'ok'); }
-  catch (e) { toast(e.message, 'bad'); }
-  finally { btn.disabled = false; btn.textContent = 'Check money again'; }
-});
+async function recheckMoney(runId) {
+  try { const run = await uatApi('/api/uat/money-recheck?id=' + encodeURIComponent(runId), {}); toast('Money side checked again', 'ok'); return run; }
+  catch (e) { toast(e.message, 'bad'); return null; }
+}
 
 // Money trail: every message, block, entry and balance for one RRN.
 let trailTarget = null;
@@ -3304,7 +2738,7 @@ async function lookupTrail() {
     renderTrail(d);
   } catch (e) { $('mtMsg').className = 'fb-msg bad'; $('mtMsg').textContent = e.message; $('mtBody').innerHTML = ''; }
 }
-const money2 = (v) => (v == null || v === '' ? '' : Number(v).toFixed(2));
+const money2 = (v) => (v == null || v === '' ? '' : Number(v).toFixed(decimalsOf(v)));
 // FLEXCUBE accounting events
 const EVENTS = { INIT: 'Initiation', REVR: 'Reversal' };
 const eventText = (e) => `<span title="Event ${escapeHtml(e)}">${escapeHtml(EVENTS[e] || e)}</span>`;
@@ -3445,7 +2879,7 @@ function stRender() {
   const d = stData, t = activeTarget(), locked = !can('setup');
   const noDb = !!(t && !locked && bankDb[t.id] && !bankDb[t.id].configured);
   $('stNoDb').hidden = !noDb;
-  $('stNoDb').querySelector('span').textContent = d && d.mode === 'upload' ? 'Read from uploaded files (no database connection).' : 'No bank database is set up for this target.';
+  $('stNoDb').querySelector('span').textContent = d && d.mode === 'upload' ? 'Read from uploaded files (no database connection).' : 'No bank database is set up for this switch.';
   $('stUpOpen').textContent = d && d.mode === 'upload' ? 'Update the uploads' : 'Upload the setup instead';
   $('stNoReading').hidden = locked || noDb || !!d;
   $('stSteps').hidden = locked || !d;
@@ -4060,19 +3494,18 @@ function renderPlan() {
   b.textContent = name;
   b.className = 'plan-badge p-' + license.plan;
   b.title = license.expires ? `${name} plan until ${license.expires}` : `${name} plan`;
-  document.querySelector('.mode-tab[data-mode="bundle"]').classList.toggle('locked', !can('bundles'));
   document.querySelector('.view-tab[data-view="standin"]').classList.toggle('locked', !can('standin'));
   $('siLock').hidden = can('standin');
   document.querySelector('.view-tab[data-view="setup"]').classList.toggle('locked', !can('setup'));
   $('stLock').hidden = can('setup');
   $('stRead').disabled = !can('setup');
-  $('bundleLock').hidden = can('bundles') || mode !== 'bundle';
   setTimeout(() => SIM.lock());
   const lim = license.limits || {};
   $('freeLimits').hidden = can('unlimited');
-  $('freeLimits').textContent = `Free: up to ${lim.count} per run, ${lim.concurrency} at once`;
+  $('freeLimits').textContent = `Free plan: up to ${lim.count} per run, ${lim.concurrency} waiting at once`;
   $('uatLimit').hidden = can('uat');
-  $('uatLimit').textContent = `Free: up to ${lim.uatCases} cases per run`;
+  $('uatLimit').textContent = `Free plan: up to ${lim.uatCases} cases per run`;
+  tell('plan');
   if ($('planDlg').open) renderPlanDialog();
   renderDealBar();
 }
@@ -4088,11 +3521,12 @@ function renderPlanDialog() {
   $('planSub').innerHTML = sub.map(escapeHtml).join(' ')
     + (license.rejected ? `<br><span class="warn-t">${escapeHtml(license.rejected)}</span>` : '')
     + (licenseProblem && fb.admin ? `<br><span class="warn-t">Licence service: ${escapeHtml(licenseProblem)} (deploy the "license" Edge Function)</span>` : '');
-  const names = license.featureNames || {};
+  const names = Object.assign({}, license.featureNames);
+  if (names.bundles) names.bundles = 'Mixed load tests';   // "Bundles" in an agent before 1.6
   const lim = license.limits || {};
   $('planFeatures').innerHTML = Object.entries(names).map(([k, n]) => {
     const on = can(k);
-    const need = k === 'money' || k === 'standin' ? 'Enterprise' : 'Team';   // types, bundles, uat... are Team
+    const need = ['money', 'standin', 'setup'].includes(k) ? 'Enterprise' : 'Team';   // as License.planFor
     return `<li class="${on ? 'on' : 'off'}">${escapeHtml(n)}${on ? '' : ` <span class="muted">· ${need}</span>`}</li>`;
   }).join('') + (can('unlimited') ? '' : `<li class="note">Free load tests: up to ${lim.count} per run, ${lim.concurrency} at once. UAT: up to ${lim.uatCases} cases per run.</li>`);
   $('planCodeForm').hidden = !AGENT.hosted;
@@ -4124,7 +3558,7 @@ function showUpgrade(d) {
 const paddleCfg = () => (window.SWITCHPROOF_CONFIG || {}).paddle || null;
 const PLAN_RANK = { free: 0, team: 1, enterprise: 2, developer: 3 };
 const OFFERS = {
-  team: 'Unlimited load tests, bundles, full UAT runs, printable reports and every ISO 8583 format.',
+  team: 'Unlimited load tests, mixes, full UAT runs, printable reports and every ISO 8583 format.',
   enterprise: 'Everything in Team, plus money checks (blocks, postings and balances read from the bank database) and stand-in rehearsals of a core cutover.',
 };
 const prices = {};          // plan -> "US$100.00 / month · 7-day free trial", from Paddle
@@ -4648,16 +4082,15 @@ function applyCustomTypes(list) {
   for (let i = TYPES.length - 1; i >= 0; i--) if (TYPES[i].custom) { delete ACTION_NAMES[TYPES[i].id]; TYPES.splice(i, 1); }
   for (const d of ty.types) {
     const base = TYPES.find(t => t.id === d.base) || TYPES[0];
-    TYPES.push({ id: d.id, name: d.name, cls: d.cls, proc: d.proc, icon: base.icon, cols: base.cols, custom: true, global: !!d.global, base: d.base, tag: d.global ? null : 'Yours' });
+    TYPES.push({ id: d.id, name: d.name, cls: d.cls, proc: d.proc, icon: base.icon, cols: base.cols, custom: true, global: !!d.global, base: d.base });
     ACTION_NAMES[d.id] = d.name;
     if (INQUIRY_ACTIONS.includes(d.base) && !INQUIRY_ACTIONS.includes(d.id)) INQUIRY_ACTIONS.push(d.id);
     if (TWO_ACCOUNT_ACTIONS.includes(d.base) && !TWO_ACCOUNT_ACTIONS.includes(d.id)) TWO_ACCOUNT_ACTIONS.push(d.id);
   }
-  const want = store.get('type', currentType.id);
-  if (!TYPES.some(t => t.id === currentType.id) || (want !== currentType.id && TYPES.some(t => t.id === want))) currentType = typeById(want);
-  bundle = bundle.filter(b => TYPES.some(t => t.id === b.type));
+  const known = mix.filter(b => TYPES.some(t => t.id === b.type));
+  if (known.length !== mix.length && list) mix = known;
   renderTypes();
-  if (mode === 'bundle') bundleChanged();
+  onTypeChanged();
 }
 
 async function loadCustomTypes() {
@@ -4742,7 +4175,7 @@ function tyPreviewSoon() { clearTimeout(ty.timer); ty.timer = setTimeout(tyPrevi
 
 async function tyPreview() {
   const d = tyRead(), t = activeTarget();
-  if (!t) { $('tyFields').innerHTML = '<tr><td colspan="5" class="muted">Add a target to see the message.</td></tr>'; return; }
+  if (!t) { $('tyFields').innerHTML = '<tr><td colspan="5" class="muted">Add a switch to see the message.</td></tr>'; return; }
   const from = (t.accounts && Object.values(t.accounts).find(Boolean)) || '000123456001';
   try {
     const p = await uatApi('/api/types/preview', { type: { ...d, name: d.name || 'Preview' }, targetId: t.id, from, to: from, amount: $('tyTestAmount').value });
@@ -4855,8 +4288,9 @@ $('tyDelete').addEventListener('click', async () => {
 });
 $('tyTest').addEventListener('click', async () => {
   const t = activeTarget();
-  if (!t) { toast('Add a target first', 'bad'); return; }
+  if (!t) { toast('Add a switch first', 'bad'); return; }
   const d = tyRead();
+  if (oldDecimals([(t.defaults || {}).currencyCode])) { toast(oldDecimals([(t.defaults || {}).currencyCode]), 'bad'); return; }
   if (!confirm(`Send one ${d.name || 'message'} (${d.cls === '100' || d.cls === '200' ? 'request' : 'advice'}) to ${targetLabel(t)}? It is a real message: the core may post it.`)) return;
   $('tyTest').disabled = true;
   try {
@@ -5016,22 +4450,9 @@ async function showAgentVersion(info) {
   $('updateBadge').textContent = newer || '';
   acctDot();
   $('planVer').textContent = 'SwitchProof for Windows ' + v + ' on this PC';
-  document.querySelector('.topbar .brand').title = 'ISO 8583 load, function & UAT console · SwitchProof ' + v;
+  tell('version');
+  document.querySelector('.rail-brand').title = 'ISO 8583 load, function & UAT console · SwitchProof ' + v;
 }
-
-// ---------- Init ----------
-setMode(mode);
-// Hosted: wait until signed in and connected to the user's agent.
-AGENT.ready.then((info) => {
-  showAgentVersion(info);
-  refreshLicense();
-  setInterval(refreshLicense, 6 * 60 * 60 * 1000);   // a plan that ends or is revoked shows up within hours
-  showView(store.get('view', 'load'));
-  if (uatRunId) openRun(uatRunId);
-  loadTargets();
-  loadAuthorizations();
-  setInterval(loadAuthorizations, 5000);
-});
 
 // ---------- Videos (account menu): learning videos for signed-in users ----------
 // Who sees what is enforced by Supabase (tools/supabase-videos.sql): the list and the files are only given to signed-in
@@ -5471,6 +4892,7 @@ const VIDEOS = (() => {
 $('relOpen').addEventListener('click', () => {
   const latest = (window.SWITCHPROOF_CONFIG || {}).agentVersion;
   document.querySelectorAll('#relBody .rel').forEach(s => s.classList.toggle('rel-latest', !!latest && s.id === 'rel-' + latest));
+  $('relSoon').hidden = !(AGENT.hosted && latest && versionNo(latest) < versionNo('1.6.0'));   // the website is ahead of the download
   $('relDlg').showModal();
   $('relBody').scrollTop = 0;
 });
@@ -5950,25 +5372,29 @@ const SIM = (() => {
     $('simLog').innerHTML = log.length ? log.map(e => `<tr>
         <td>${new Date(e.at).toLocaleTimeString('en-GB')}</td>
         <td>${escapeHtml((e.mti || '') + ' ' + (e.proc || ''))}</td>
-        <td>${escapeHtml(e.pan || '')}</td>
+        <td>${escapeHtml((e.pan || '').replace(/\*+/, '••'))}</td>
         <td>${escapeHtml(e.account || '')}</td>
         <td class="num">${escapeHtml(e.amount || '')}</td>
-        <td class="muted">${e.problem ? `<span class="warn-t">${escapeHtml(e.problem)}</span>` : `<span class="pill code ${codeClass(e.code)}">${escapeHtml(e.code || '')}</span>`}${e.rule ? ' ' + escapeHtml(e.rule) : ''}</td>
+        <td class="muted sim-ans">${e.problem ? `<span class="warn-t">${escapeHtml(e.problem)}</span>` : `<span class="pill code ${codeClass(e.code)}">${escapeHtml(e.code || '')}</span>`}${e.rule ? ' ' + escapeHtml(e.rule) : ''}</td>
       </tr>`).join('')
       : '<tr><td colspan="6" class="muted">Nothing yet. Start the simulator and point your ATM, POS or switch at it.</td></tr>';
     const bal = Object.entries(s.balances || {});
     $('simBalBox').hidden = !bal.length;
-    $('simBal').innerHTML = bal.map(([a, v]) => `<tr><td>${escapeHtml(a)}</td><td class="num">${escapeHtml(v.split(' / ').map(n => fmtAmt(n)).join(' / '))}</td></tr>`).join('');
+    $('simBal').innerHTML = bal.map(([a, v]) => `<tr><td>${escapeHtml(a)}</td><td class="num">${escapeHtml(v.split(' / ').map(n => { const d = (n.split('.')[1] || '').length; return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }).join(' / '))}</td></tr>`).join('');
   }
 
+  /** The simulator came with SwitchProof 1.5.0. */
+  const tooOld = () => !!ty.agentVersion && !agentAtLeast('1.5.0');
+
   async function load() {
+    if (tooOld()) return;   // the page says so
     try {
       const s = await targetsApi('/api/sim');
       if (!running || !s.running) fill(s.config);
       render(s);
       clearTimeout(timer);
       if (s.running && !$('viewSim').hidden) timer = setTimeout(load, 1500);
-    } catch (e) { msg(/Unknown|404|not found|Unexpected token/i.test(e.message) ? 'Update SwitchProof on this PC to use the simulator.' : e.message, 'bad'); }
+    } catch (e) { msg(e.message, 'bad'); }
   }
 
   $('simForm').addEventListener('submit', async (e) => {
@@ -5988,8 +5414,10 @@ const SIM = (() => {
   });
 
   function lock() {
-    const ok = can('simulator');
-    $('simLock').hidden = ok;
+    const ok = can('simulator'), old = tooOld();
+    $('simLock').hidden = ok && !old;
+    $('simLock').textContent = old ? needsVersion('The simulator needs', '1.5.0') : 'The simulator is part of the Team plan.';
+    $('simGo').disabled = old;
     document.querySelector('.view-tab[data-view="sim"]').classList.toggle('locked', !ok);
   }
 
@@ -6023,6 +5451,11 @@ function secKeys(view) {
   });
 }
 
+function secBox(on) {
+  $('secBox').hidden = !on;
+  document.querySelectorAll('.sec-tick').forEach(el => { el.hidden = !on; });
+}
+
 async function secFill(t) {
   const d = t.defaults || {};
   $('secPinOn').checked = !!d.pin;
@@ -6033,8 +5466,8 @@ async function secFill(t) {
   secShow();
   try {
     secKeys(await targetsApi('/api/targets/keys?id=' + encodeURIComponent(t.id)));
-    $('secBox').hidden = false;
-  } catch (e) { $('secBox').hidden = true; }   // an agent from before this: no box
+    secBox(true);
+  } catch (e) { secBox(false); }   // an agent from before this: no box
 }
 
 $('secPinOn').addEventListener('change', () => { if (!$('secPinOn').checked) secSet('pin', ''); secShow(); if ($('secPinOn').checked) $('pin').focus(); });
@@ -6046,7 +5479,7 @@ $('secMacAlg').addEventListener('change', () => { if ($('secMacOn').checked) sec
   const send = async (value) => {
     const msg = $('secMsg');
     msg.className = 'fb-msg'; msg.textContent = '';
-    try { secKeys(await targetsApi('/api/targets/keys', { id: filledFor, [field]: value })); }
+    try { secKeys(await targetsApi('/api/targets/keys', { id: filledFor, [field]: value })); tell('keys', filledFor); }
     catch (e) { msg.className = 'fb-msg bad'; msg.textContent = e.message; }
   };
   $(`sec${K}Save`).addEventListener('click', () => {
