@@ -153,7 +153,7 @@ const AGENT = (() => {
     $g('guLatest').textContent = cfg.agentVersion || '';
     if (!updateTimer) updateTimer = setInterval(async () => {
       const r = await probe();
-      if (r.ok && !outdated(r.info)) connect();
+      if (r.ok && !outdated(r.info)) connect(true);   // it has just answered: nothing left to ask the browser
     }, 5000);
   }
 
@@ -191,9 +191,9 @@ const AGENT = (() => {
     if (!byUser && firstTime) { showConnect(known ? 'ask' : '', ''); return false; }
     msg('gcMsg', 'Checking ' + base() + ' …');
     const r = await probe();
+    if (r.ok) ls.set('reached', '1');
     if (r.ok && outdated(r.info)) { showUpdate(r.info); return false; }
     if (r.ok) {
-      ls.set('reached', '1');
       if (updateTimer) { clearInterval(updateTimer); updateTimer = null; }
       $g('gate').hidden = true;
       document.body.classList.add('agent-ok');
@@ -328,7 +328,7 @@ const AGENT = (() => {
       if (!r.ok) { msg('guMsg', 'SwitchProof is not running. Open it from the Start menu.', 'bad'); return; }
       if (outdated(r.info)) { msg('guMsg', 'Still version ' + (r.info.version || 'unknown') + '. Run the new installer: it closes SwitchProof, updates it and starts it again.', 'bad'); return; }
       msg('guMsg', '');
-      connect();
+      connect(true);
     });
     $g('gcForm').addEventListener('submit', async (e) => {
       e.preventDefault();
