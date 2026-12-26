@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- head: written by tools/site/frame.mjs -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 8583 fields, message types and a bitmap calculator</title>
+<meta name="description" content="All 128 ISO 8583 fields with format and use, message types from 0100 to 0810, how a bitmap works, and a calculator that turns a bitmap into field numbers.">
+<link rel="canonical" href="https://switchproof.online/iso-8583-fields.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SwitchProof">
+<meta property="og:title" content="ISO 8583 fields, message types and a bitmap calculator">
+<meta property="og:description" content="All 128 ISO 8583 fields with format and use, message types from 0100 to 0810, how a bitmap works, and a calculator that turns a bitmap into field numbers.">
+<meta property="og:url" content="https://switchproof.online/iso-8583-fields.html">
+<meta property="og:image" content="https://switchproof.online/card-fields.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ISO 8583 message types, bitmaps and fields">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Message types, bitmaps and fields",
+     "item": "https://switchproof.online/iso-8583-fields.html"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "ISO 8583 message types, bitmaps and fields",
+   "description": "All 128 ISO 8583 fields with format and use, message types from 0100 to 0810, how a bitmap works, and a calculator that turns a bitmap into field numbers.",
+   "url": "https://switchproof.online/iso-8583-fields.html",
+   "image": "https://switchproof.online/card-fields.png",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://switchproof.online/#org",
+    "@type": "Organization",
+    "name": "TrustRoute Technologies"
+   },
+   "publisher": {
+    "@id": "https://switchproof.online/#org",
+    "@type": "Organization",
+    "name": "TrustRoute Technologies"
+   },
+   "isPartOf": {
+    "@id": "https://switchproof.online/#site"
+   }
+  }
+ ]
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
+</head>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp here"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html" aria-current="page">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
+  </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
+</div></header>
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><span aria-current="page">Message types, bitmaps and fields</span></li></ol></nav>
+<!-- /top -->
+<main id="main">
+<section class="hero plain"><div class="wrap">
+  <h1>ISO 8583 message types, bitmaps and fields</h1>
+  <p class="cta"><a class="keyb" href="#types">Message types</a><a class="keyb" href="#bitmap-explained">Bitmap calculator</a><a class="keyb" href="#all">All 128 fields</a></p>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2 id="types">Message types</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref stack2"><thead><tr><th scope="col">Asks</th><th scope="col">Answers</th><th scope="col">What for</th></tr></thead><tbody>
+<tr><td class="mono"><b>0100</b></td><td class="mono">0110</td><td class="q">Authorization: hold the money</td></tr>
+<tr><td class="mono"><b>0120</b></td><td class="mono">0130</td><td class="q">Authorization advice: approved elsewhere</td></tr>
+<tr><td class="mono"><b>0200</b></td><td class="mono">0210</td><td class="q">Financial request: move the money</td></tr>
+<tr><td class="mono"><b>0220</b></td><td class="mono">0230</td><td class="q">Financial advice: a settlement, or an offline sale</td></tr>
+<tr><td class="mono"><b>0400</b></td><td class="mono">0410</td><td class="q">Reversal</td></tr>
+<tr><td class="mono"><b>0420</b></td><td class="mono">0430</td><td class="q">Reversal advice</td></tr>
+<tr><td class="mono"><b>0800</b></td><td class="mono">0810</td><td class="q">Network: sign-on, echo, key change</td></tr>
+</tbody></table></div>
+<h3 class="big" style="margin-top:56px">Digit by digit</h3>
+<div class="scroller" style="margin-top:18px"><table class="ref stack2"><thead><tr><th scope="col">Digit</th><th scope="col">Says</th><th scope="col">Values</th></tr></thead><tbody>
+<tr><td><b>First</b></td><td class="q">Version</td><td class="q">0 is 1987, 1 is 1993, 2 is 2003</td></tr>
+<tr><td><b>Second</b></td><td class="q">Subject</td><td class="q">1 authorization, 2 financial, 3 file, 4 reversal, 5 reconciliation, 6 administration, 8 network</td></tr>
+<tr><td><b>Third</b></td><td class="q">Direction</td><td class="q">0 request, 1 answer, 2 advice, 3 its answer, 4 notification</td></tr>
+<tr><td><b>Fourth</b></td><td class="q">Sender</td><td class="q">0 acquirer, 2 issuer; 1 and 3 when repeated</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2 id="bitmap-explained">Bitmap calculator</h2>
+<p class="lead">One bit for each field. Click, or paste the hex.</p>
+<form class="tool" id="bitmap" style="margin-top:28px">
+  <label for="bmHex">Bitmap, in hex</label>
+  <div class="tool-row" style="margin-top:8px"><input type="text" id="bmHex" value="7238440008808000" maxlength="48" spellcheck="false" autocapitalize="characters" autocomplete="off" style="flex:1 1 300px;font-family:var(--mono)">
+    <button type="button" class="linkb" id="bmMore">Fields 65 to 128</button><button type="button" class="linkb" id="bmNone">Clear</button></div>
+<!-- bits: written by tools/site/tables.mjs -->
+<fieldset class="bits"><legend class="sr">Fields 1 to 64</legend><label title="A second bitmap follows"><input type="checkbox" value="1" disabled>1</label><label title="Card number (PAN)"><input type="checkbox" value="2" checked>2</label><label title="Processing code"><input type="checkbox" value="3" checked>3</label><label title="Transaction amount"><input type="checkbox" value="4" checked>4</label><label title="Settlement amount"><input type="checkbox" value="5">5</label><label title="Cardholder billing amount"><input type="checkbox" value="6">6</label><label title="Transmission date and time"><input type="checkbox" value="7" checked>7</label><label title="Cardholder billing fee"><input type="checkbox" value="8">8</label><label title="Settlement conversion rate"><input type="checkbox" value="9">9</label><label title="Billing conversion rate"><input type="checkbox" value="10">10</label><label title="Trace number (STAN)"><input type="checkbox" value="11" checked>11</label><label title="Local time"><input type="checkbox" value="12" checked>12</label><label title="Local date"><input type="checkbox" value="13" checked>13</label><label title="Expiry date"><input type="checkbox" value="14">14</label><label title="Settlement date"><input type="checkbox" value="15">15</label><label title="Conversion date"><input type="checkbox" value="16">16</label><label title="Capture date"><input type="checkbox" value="17">17</label><label title="Merchant type"><input type="checkbox" value="18" checked>18</label><label title="Acquirer's country"><input type="checkbox" value="19">19</label><label title="Card number's country"><input type="checkbox" value="20">20</label><label title="Forwarder's country"><input type="checkbox" value="21">21</label><label title="Point of service entry mode"><input type="checkbox" value="22" checked>22</label><label title="Card sequence number"><input type="checkbox" value="23">23</label><label title="Network international identifier"><input type="checkbox" value="24">24</label><label title="Point of service condition"><input type="checkbox" value="25">25</label><label title="PIN capture code"><input type="checkbox" value="26">26</label><label title="Approval code length"><input type="checkbox" value="27">27</label><label title="Transaction fee"><input type="checkbox" value="28">28</label><label title="Settlement fee"><input type="checkbox" value="29">29</label><label title="Processing fee"><input type="checkbox" value="30">30</label><label title="Settlement processing fee"><input type="checkbox" value="31">31</label><label title="Acquirer identification"><input type="checkbox" value="32">32</label><label title="Forwarder identification"><input type="checkbox" value="33">33</label><label title="Extended card number"><input type="checkbox" value="34">34</label><label title="Track 2"><input type="checkbox" value="35">35</label><label title="Track 3"><input type="checkbox" value="36">36</label><label title="Retrieval reference number (RRN)"><input type="checkbox" value="37" checked>37</label><label title="Approval code"><input type="checkbox" value="38">38</label><label title="Response code"><input type="checkbox" value="39">39</label><label title="Service restriction code"><input type="checkbox" value="40">40</label><label title="Terminal"><input type="checkbox" value="41" checked>41</label><label title="Merchant"><input type="checkbox" value="42">42</label><label title="Merchant name and place"><input type="checkbox" value="43">43</label><label title="Additional response data"><input type="checkbox" value="44">44</label><label title="Track 1"><input type="checkbox" value="45">45</label><label title="Additional data, ISO"><input type="checkbox" value="46">46</label><label title="Additional data, national"><input type="checkbox" value="47">47</label><label title="Additional data, private"><input type="checkbox" value="48">48</label><label title="Transaction currency"><input type="checkbox" value="49" checked>49</label><label title="Settlement currency"><input type="checkbox" value="50">50</label><label title="Cardholder billing currency"><input type="checkbox" value="51">51</label><label title="PIN block"><input type="checkbox" value="52">52</label><label title="Security control information"><input type="checkbox" value="53">53</label><label title="Additional amounts"><input type="checkbox" value="54">54</label><label title="Chip data (EMV)"><input type="checkbox" value="55">55</label><label title="Reserved, ISO"><input type="checkbox" value="56">56</label><label title="Reserved, national"><input type="checkbox" value="57">57</label><label title="Reserved, national"><input type="checkbox" value="58">58</label><label title="Reserved, national"><input type="checkbox" value="59">59</label><label title="Reserved, private"><input type="checkbox" value="60">60</label><label title="Reserved, private"><input type="checkbox" value="61">61</label><label title="Reserved, private"><input type="checkbox" value="62">62</label><label title="Reserved, private"><input type="checkbox" value="63">63</label><label title="Message authentication code (MAC)"><input type="checkbox" value="64">64</label></fieldset>
+<fieldset class="bits" id="bmSecond" hidden><legend class="sr">Fields 65 to 128</legend><label title="Third bitmap indicator"><input type="checkbox" value="65">65</label><label title="Settlement code"><input type="checkbox" value="66">66</label><label title="Extended payment code"><input type="checkbox" value="67">67</label><label title="Receiver's country"><input type="checkbox" value="68">68</label><label title="Settlement institution's country"><input type="checkbox" value="69">69</label><label title="Network management code"><input type="checkbox" value="70">70</label><label title="Message number"><input type="checkbox" value="71">71</label><label title="Last message number"><input type="checkbox" value="72">72</label><label title="Action date"><input type="checkbox" value="73">73</label><label title="Credits, number"><input type="checkbox" value="74">74</label><label title="Credits reversed, number"><input type="checkbox" value="75">75</label><label title="Debits, number"><input type="checkbox" value="76">76</label><label title="Debits reversed, number"><input type="checkbox" value="77">77</label><label title="Transfers, number"><input type="checkbox" value="78">78</label><label title="Transfers reversed, number"><input type="checkbox" value="79">79</label><label title="Inquiries, number"><input type="checkbox" value="80">80</label><label title="Authorizations, number"><input type="checkbox" value="81">81</label><label title="Credits, processing fees"><input type="checkbox" value="82">82</label><label title="Credits, transaction fees"><input type="checkbox" value="83">83</label><label title="Debits, processing fees"><input type="checkbox" value="84">84</label><label title="Debits, transaction fees"><input type="checkbox" value="85">85</label><label title="Credits, amount"><input type="checkbox" value="86">86</label><label title="Credits reversed, amount"><input type="checkbox" value="87">87</label><label title="Debits, amount"><input type="checkbox" value="88">88</label><label title="Debits reversed, amount"><input type="checkbox" value="89">89</label><label title="Original data elements"><input type="checkbox" value="90">90</label><label title="File update code"><input type="checkbox" value="91">91</label><label title="File security code"><input type="checkbox" value="92">92</label><label title="Response indicator"><input type="checkbox" value="93">93</label><label title="Service indicator"><input type="checkbox" value="94">94</label><label title="Replacement amounts"><input type="checkbox" value="95">95</label><label title="Message security code"><input type="checkbox" value="96">96</label><label title="Net settlement amount"><input type="checkbox" value="97">97</label><label title="Payee"><input type="checkbox" value="98">98</label><label title="Settlement institution"><input type="checkbox" value="99">99</label><label title="Receiver identification"><input type="checkbox" value="100">100</label><label title="File name"><input type="checkbox" value="101">101</label><label title="From account"><input type="checkbox" value="102">102</label><label title="To account"><input type="checkbox" value="103">103</label><label title="Transaction description"><input type="checkbox" value="104">104</label><label title="Reserved, ISO"><input type="checkbox" value="105">105</label><label title="Reserved, ISO"><input type="checkbox" value="106">106</label><label title="Reserved, ISO"><input type="checkbox" value="107">107</label><label title="Reserved, ISO"><input type="checkbox" value="108">108</label><label title="Reserved, ISO"><input type="checkbox" value="109">109</label><label title="Reserved, ISO"><input type="checkbox" value="110">110</label><label title="Reserved, ISO"><input type="checkbox" value="111">111</label><label title="Reserved, national"><input type="checkbox" value="112">112</label><label title="Reserved, national"><input type="checkbox" value="113">113</label><label title="Reserved, national"><input type="checkbox" value="114">114</label><label title="Reserved, national"><input type="checkbox" value="115">115</label><label title="Reserved, national"><input type="checkbox" value="116">116</label><label title="Reserved, national"><input type="checkbox" value="117">117</label><label title="Reserved, national"><input type="checkbox" value="118">118</label><label title="Reserved, national"><input type="checkbox" value="119">119</label><label title="Reserved, private"><input type="checkbox" value="120">120</label><label title="Reserved, private"><input type="checkbox" value="121">121</label><label title="Reserved, private"><input type="checkbox" value="122">122</label><label title="Reserved, private"><input type="checkbox" value="123">123</label><label title="Reserved, private"><input type="checkbox" value="124">124</label><label title="Reserved, private"><input type="checkbox" value="125">125</label><label title="Reserved, private"><input type="checkbox" value="126">126</label><label title="Reserved, private"><input type="checkbox" value="127">127</label><label title="Message authentication code (MAC)"><input type="checkbox" value="128">128</label></fieldset>
+<!-- /bits -->
+  <p id="bmSays" class="bm-says" aria-live="polite" style="margin-top:18px">2, 3, 4, 7, 11, 12, 13, 18, 22, 37, 41, 49</p>
+</form>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2 id="all">All 128 fields</h2>
+<form class="find" role="search" data-table="fields"><input type="search" placeholder="39, currency, terminal" aria-label="Find a field" autocomplete="off"><output aria-live="polite"></output></form>
+<!-- fields: written by tools/site/tables.mjs -->
+<table class="ref stack fields" id="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Name</th><th scope="col">Format</th><th scope="col">What it holds</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="f1"><a href="#f1">1</a></th><td><b>Second bitmap</b></td><td class="mono">b 64</td><td class="q">There when the first bit of the bitmap is on. Announces fields 65 to 128.</td></tr>
+<tr><th scope="row" id="f2"><a href="#f2">2</a></th><td><b>Card number (PAN)</b></td><td class="mono">n ..19</td><td class="q">Its length first, then the digits. Often left out when track 2 or the chip data carries the card.</td></tr>
+<tr><th scope="row" id="f3"><a href="#f3">3</a></th><td><b>Processing code</b></td><td class="mono">n 6</td><td class="q">Two digits say what to do (01 is a withdrawal), two which account the money leaves, two which it reaches.</td></tr>
+<tr><th scope="row" id="f4"><a href="#f4">4</a></th><td><b>Transaction amount</b></td><td class="mono">n 12</td><td class="q">In the currency's smallest unit, without a point: 50.00 USD is 000000005000.</td></tr>
+<tr><th scope="row" id="f5"><a href="#f5">5</a></th><td><b>Settlement amount</b></td><td class="mono">n 12</td><td class="q">The amount in the settlement currency (field 50).</td></tr>
+<tr><th scope="row" id="f6"><a href="#f6">6</a></th><td><b>Cardholder billing amount</b></td><td class="mono">n 12</td><td class="q">The amount in the cardholder's own currency (field 51).</td></tr>
+<tr><th scope="row" id="f7"><a href="#f7">7</a></th><td><b>Transmission date and time</b></td><td class="mono">n 10</td><td class="q">When this message was sent, as MMDDhhmmss. UTC by the standard; many switches use local time.</td></tr>
+<tr><th scope="row" id="f8"><a href="#f8">8</a></th><td><b>Cardholder billing fee</b></td><td class="mono">n 8</td><td class="q">A fee, in the cardholder's currency.</td></tr>
+<tr><th scope="row" id="f9"><a href="#f9">9</a></th><td><b>Settlement conversion rate</b></td><td class="mono">n 8</td><td class="q">The first digit counts the decimals, the other seven are the rate.</td></tr>
+<tr><th scope="row" id="f10"><a href="#f10">10</a></th><td><b>Billing conversion rate</b></td><td class="mono">n 8</td><td class="q">Laid out like field 9.</td></tr>
+<tr><th scope="row" id="f11"><a href="#f11">11</a></th><td><b>Trace number (STAN)</b></td><td class="mono">n 6</td><td class="q">Set by the sender and returned unchanged: it ties an answer to its request.</td></tr>
+<tr><th scope="row" id="f12"><a href="#f12">12</a></th><td><b>Local time</b></td><td class="mono">n 6</td><td class="q">hhmmss at the terminal. <span class="v93">In 1993: Local date and time, n 12.</span></td></tr>
+<tr><th scope="row" id="f13"><a href="#f13">13</a></th><td><b>Local date</b></td><td class="mono">n 4</td><td class="q">MMDD at the terminal. <span class="v93">In 1993: Effective date, n 4.</span></td></tr>
+<tr><th scope="row" id="f14"><a href="#f14">14</a></th><td><b>Expiry date</b></td><td class="mono">n 4</td><td class="q">YYMM, from the card.</td></tr>
+<tr><th scope="row" id="f15"><a href="#f15">15</a></th><td><b>Settlement date</b></td><td class="mono">n 4</td><td class="q">The business day the transaction counts for, as MMDD. <span class="v93">In 1993: Settlement date, n 6.</span></td></tr>
+<tr><th scope="row" id="f16"><a href="#f16">16</a></th><td><b>Conversion date</b></td><td class="mono">n 4</td><td class="q">The day the conversion rate is from, as MMDD.</td></tr>
+<tr><th scope="row" id="f17"><a href="#f17">17</a></th><td><b>Capture date</b></td><td class="mono">n 4</td><td class="q">The day the acquirer took the transaction in, as MMDD.</td></tr>
+<tr><th scope="row" id="f18"><a href="#f18">18</a></th><td><b>Merchant type</b></td><td class="mono">n 4</td><td class="q">The merchant category code. 6011 is a cash machine.</td></tr>
+<tr><th scope="row" id="f19"><a href="#f19">19</a></th><td><b>Acquirer's country</b></td><td class="mono">n 3</td><td class="q">ISO 3166 number: 840 is the United States.</td></tr>
+<tr><th scope="row" id="f20"><a href="#f20">20</a></th><td><b>Card number's country</b></td><td class="mono">n 3</td><td class="q">Goes with card numbers that are only unique within a country.</td></tr>
+<tr><th scope="row" id="f21"><a href="#f21">21</a></th><td><b>Forwarder's country</b></td><td class="mono">n 3</td><td class="q">The country of the institution in field 33.</td></tr>
+<tr><th scope="row" id="f22"><a href="#f22">22</a></th><td><b>Point of service entry mode</b></td><td class="mono">n 3</td><td class="q">How the card was read, then whether a PIN can be typed: 051 is chip, with PIN. <span class="v93">In 1993: Point of service data code, an 12.</span></td></tr>
+<tr><th scope="row" id="f23"><a href="#f23">23</a></th><td><b>Card sequence number</b></td><td class="mono">n 3</td><td class="q">Tells two cards with the same number apart.</td></tr>
+<tr><th scope="row" id="f24"><a href="#f24">24</a></th><td><b>Network international identifier</b></td><td class="mono">n 3</td><td class="q">The network a terminal's message is meant for. <span class="v93">In 1993: Function code, n 3.</span></td></tr>
+<tr><th scope="row" id="f25"><a href="#f25">25</a></th><td><b>Point of service condition</b></td><td class="mono">n 2</td><td class="q">The situation at the till. 00 is a normal one. <span class="v93">In 1993: Message reason code, n 4.</span></td></tr>
+<tr><th scope="row" id="f26"><a href="#f26">26</a></th><td><b>PIN capture code</b></td><td class="mono">n 2</td><td class="q">The longest PIN the terminal can take. <span class="v93">In 1993: Card acceptor business code, n 4.</span></td></tr>
+<tr><th scope="row" id="f27"><a href="#f27">27</a></th><td><b>Approval code length</b></td><td class="mono">n 1</td><td class="q">How long an approval code the acquirer can handle.</td></tr>
+<tr><th scope="row" id="f28"><a href="#f28">28</a></th><td><b>Transaction fee</b></td><td class="mono">x+n 8</td><td class="q">C or D, then the amount. <span class="v93">In 1993: Reconciliation date, n 6.</span></td></tr>
+<tr><th scope="row" id="f29"><a href="#f29">29</a></th><td><b>Settlement fee</b></td><td class="mono">x+n 8</td><td class="q">C or D, then the amount. <span class="v93">In 1993: Reconciliation indicator, n 3.</span></td></tr>
+<tr><th scope="row" id="f30"><a href="#f30">30</a></th><td><b>Processing fee</b></td><td class="mono">x+n 8</td><td class="q">C or D, then the amount. <span class="v93">In 1993: Original amounts, n 24.</span></td></tr>
+<tr><th scope="row" id="f31"><a href="#f31">31</a></th><td><b>Settlement processing fee</b></td><td class="mono">x+n 8</td><td class="q">C or D, then the amount. <span class="v93">In 1993: Acquirer reference data, ans ..99.</span></td></tr>
+<tr><th scope="row" id="f32"><a href="#f32">32</a></th><td><b>Acquirer identification</b></td><td class="mono">n ..11</td><td class="q">The institution that took the transaction in.</td></tr>
+<tr><th scope="row" id="f33"><a href="#f33">33</a></th><td><b>Forwarder identification</b></td><td class="mono">n ..11</td><td class="q">The institution that passed it on, when that isn't the acquirer.</td></tr>
+<tr><th scope="row" id="f34"><a href="#f34">34</a></th><td><b>Extended card number</b></td><td class="mono">ns ..28</td><td class="q">For card numbers that begin with 59.</td></tr>
+<tr><th scope="row" id="f35"><a href="#f35">35</a></th><td><b>Track 2</b></td><td class="mono">z ..37</td><td class="q">Card number, a separator, expiry date and service code. Never to be kept after the answer.</td></tr>
+<tr><th scope="row" id="f36"><a href="#f36">36</a></th><td><b>Track 3</b></td><td class="mono">z ...104</td><td class="q">Rarely used. Never to be kept after the answer.</td></tr>
+<tr><th scope="row" id="f37"><a href="#f37">37</a></th><td><b>Retrieval reference number (RRN)</b></td><td class="mono">an 12</td><td class="q">The reference that follows a transaction through every system and log.</td></tr>
+<tr><th scope="row" id="f38"><a href="#f38">38</a></th><td><b>Approval code</b></td><td class="mono">an 6</td><td class="q">Given by the issuer when it approves.</td></tr>
+<tr><th scope="row" id="f39"><a href="#f39">39</a></th><td><b>Response code</b></td><td class="mono">an 2</td><td class="q">The outcome. 00 is approved. <span class="v93">In 1993: Action code, n 3.</span></td></tr>
+<tr><th scope="row" id="f40"><a href="#f40">40</a></th><td><b>Service restriction code</b></td><td class="mono">an 3</td><td class="q">Where and how the card may be used. <span class="v93">In 1993: Service code, n 3.</span></td></tr>
+<tr><th scope="row" id="f41"><a href="#f41">41</a></th><td><b>Terminal</b></td><td class="mono">ans 8</td><td class="q">The ATM or POS terminal's identification.</td></tr>
+<tr><th scope="row" id="f42"><a href="#f42">42</a></th><td><b>Merchant</b></td><td class="mono">ans 15</td><td class="q">The merchant's identification at the acquirer.</td></tr>
+<tr><th scope="row" id="f43"><a href="#f43">43</a></th><td><b>Merchant name and place</b></td><td class="mono">ans 40</td><td class="q">Name or address, city, state and country, each in fixed columns. <span class="v93">In 1993: Merchant name and place, ans ..99.</span></td></tr>
+<tr><th scope="row" id="f44"><a href="#f44">44</a></th><td><b>Additional response data</b></td><td class="mono">an ..25</td><td class="q">Extra detail in an answer, such as which field was wrong. <span class="v93">In 1993: Additional response data, ans ..99.</span></td></tr>
+<tr><th scope="row" id="f45"><a href="#f45">45</a></th><td><b>Track 1</b></td><td class="mono">an ..76</td><td class="q">Card number, name and expiry date. Never to be kept after the answer.</td></tr>
+<tr><th scope="row" id="f46"><a href="#f46">46</a></th><td><b>Additional data, ISO</b></td><td class="mono">an ...999</td><td class="q">Reserved by the standard. <span class="v93">In 1993: Fees, ans ...204.</span></td></tr>
+<tr><th scope="row" id="f47"><a href="#f47">47</a></th><td><b>Additional data, national</b></td><td class="mono">an ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f48"><a href="#f48">48</a></th><td><b>Additional data, private</b></td><td class="mono">an ...999</td><td class="q">Agreed between the two ends. Every network fills it differently.</td></tr>
+<tr><th scope="row" id="f49"><a href="#f49">49</a></th><td><b>Transaction currency</b></td><td class="mono">an 3</td><td class="q">ISO 4217 number: 840 is USD.</td></tr>
+<tr><th scope="row" id="f50"><a href="#f50">50</a></th><td><b>Settlement currency</b></td><td class="mono">an 3</td><td class="q">ISO 4217 number.</td></tr>
+<tr><th scope="row" id="f51"><a href="#f51">51</a></th><td><b>Cardholder billing currency</b></td><td class="mono">an 3</td><td class="q">ISO 4217 number.</td></tr>
+<tr><th scope="row" id="f52"><a href="#f52">52</a></th><td><b>PIN block</b></td><td class="mono">b 64</td><td class="q">The PIN, encrypted under a key that both ends hold. Never in the clear.</td></tr>
+<tr><th scope="row" id="f53"><a href="#f53">53</a></th><td><b>Security control information</b></td><td class="mono">n 16</td><td class="q">Which PIN block format and which key were used. <span class="v93">In 1993: Security control information, b ..48.</span></td></tr>
+<tr><th scope="row" id="f54"><a href="#f54">54</a></th><td><b>Additional amounts</b></td><td class="mono">an ...120</td><td class="q">Balances in an answer. Twenty characters each: account, kind, currency, C or D, amount.</td></tr>
+<tr><th scope="row" id="f55"><a href="#f55">55</a></th><td><b>Chip data (EMV)</b></td><td class="mono">ans ...999</td><td class="q">Tags from the chip, such as the cryptogram in 9F26. <span class="v93">In 1993: Chip data (EMV), b ...255.</span></td></tr>
+<tr><th scope="row" id="f56"><a href="#f56">56</a></th><td><b>Reserved, ISO</b></td><td class="mono">ans ...999</td><td class="q">Not used by the 1987 standard. <span class="v93">In 1993: Original data elements, n ..35.</span></td></tr>
+<tr><th scope="row" id="f57"><a href="#f57">57</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country. <span class="v93">In 1993: Authorization life cycle code, n 3.</span></td></tr>
+<tr><th scope="row" id="f58"><a href="#f58">58</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country. <span class="v93">In 1993: Authorizing agent institution, n ..11.</span></td></tr>
+<tr><th scope="row" id="f59"><a href="#f59">59</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country. <span class="v93">In 1993: Transport data, ans ...999.</span></td></tr>
+<tr><th scope="row" id="f60"><a href="#f60">60</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends. Some lists count it as national.</td></tr>
+<tr><th scope="row" id="f61"><a href="#f61">61</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f62"><a href="#f62">62</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f63"><a href="#f63">63</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f64"><a href="#f64">64</a></th><td><b>Message authentication code (MAC)</b></td><td class="mono">b 64</td><td class="q">Shows that nobody changed the message. Here when there is no second bitmap.</td></tr>
+<tr><th scope="row" id="f65"><a href="#f65">65</a></th><td><b>Third bitmap indicator</b></td><td class="mono">b 1</td><td class="q">Hardly ever used. <span class="v93">In 1993: Reserved, ISO, b 64.</span></td></tr>
+<tr><th scope="row" id="f66"><a href="#f66">66</a></th><td><b>Settlement code</b></td><td class="mono">n 1</td><td class="q">1 in balance, 2 out of balance, 3 error. <span class="v93">In 1993: Original fees, ans ...204.</span></td></tr>
+<tr><th scope="row" id="f67"><a href="#f67">67</a></th><td><b>Extended payment code</b></td><td class="mono">n 2</td><td class="q">The number of instalments.</td></tr>
+<tr><th scope="row" id="f68"><a href="#f68">68</a></th><td><b>Receiver's country</b></td><td class="mono">n 3</td><td class="q">ISO 3166 number.</td></tr>
+<tr><th scope="row" id="f69"><a href="#f69">69</a></th><td><b>Settlement institution's country</b></td><td class="mono">n 3</td><td class="q">ISO 3166 number.</td></tr>
+<tr><th scope="row" id="f70"><a href="#f70">70</a></th><td><b>Network management code</b></td><td class="mono">n 3</td><td class="q">What an 0800 is for: 001 sign on, 002 sign off, 301 echo. <span class="v93">In 1993: Authorizing agent's country, n 3.</span></td></tr>
+<tr><th scope="row" id="f71"><a href="#f71">71</a></th><td><b>Message number</b></td><td class="mono">n 4</td><td class="q">Counts messages within a session or file. <span class="v93">In 1993: Message number, n 8.</span></td></tr>
+<tr><th scope="row" id="f72"><a href="#f72">72</a></th><td><b>Last message number</b></td><td class="mono">n 4</td><td class="q">The number the count should end on. <span class="v93">In 1993: Data record, ans ...999.</span></td></tr>
+<tr><th scope="row" id="f73"><a href="#f73">73</a></th><td><b>Action date</b></td><td class="mono">n 6</td><td class="q">YYMMDD.</td></tr>
+<tr><th scope="row" id="f74"><a href="#f74">74</a></th><td><b>Credits, number</b></td><td class="mono">n 10</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f75"><a href="#f75">75</a></th><td><b>Credits reversed, number</b></td><td class="mono">n 10</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f76"><a href="#f76">76</a></th><td><b>Debits, number</b></td><td class="mono">n 10</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f77"><a href="#f77">77</a></th><td><b>Debits reversed, number</b></td><td class="mono">n 10</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f78"><a href="#f78">78</a></th><td><b>Transfers, number</b></td><td class="mono">n 10</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f79"><a href="#f79">79</a></th><td><b>Transfers reversed, number</b></td><td class="mono">n 10</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f80"><a href="#f80">80</a></th><td><b>Inquiries, number</b></td><td class="mono">n 10</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f81"><a href="#f81">81</a></th><td><b>Authorizations, number</b></td><td class="mono">n 10</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f82"><a href="#f82">82</a></th><td><b>Credits, processing fees</b></td><td class="mono">n 12</td><td class="q">In end-of-day totals. <span class="v93">In 1993: Inquiries reversed, number, n 10.</span></td></tr>
+<tr><th scope="row" id="f83"><a href="#f83">83</a></th><td><b>Credits, transaction fees</b></td><td class="mono">n 12</td><td class="q">In end-of-day totals. <span class="v93">In 1993: Payments, number, n 10.</span></td></tr>
+<tr><th scope="row" id="f84"><a href="#f84">84</a></th><td><b>Debits, processing fees</b></td><td class="mono">n 12</td><td class="q">In end-of-day totals. <span class="v93">In 1993: Payments reversed, number, n 10.</span></td></tr>
+<tr><th scope="row" id="f85"><a href="#f85">85</a></th><td><b>Debits, transaction fees</b></td><td class="mono">n 12</td><td class="q">In end-of-day totals. <span class="v93">In 1993: Fee collections, number, n 10.</span></td></tr>
+<tr><th scope="row" id="f86"><a href="#f86">86</a></th><td><b>Credits, amount</b></td><td class="mono">n 16</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f87"><a href="#f87">87</a></th><td><b>Credits reversed, amount</b></td><td class="mono">n 16</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f88"><a href="#f88">88</a></th><td><b>Debits, amount</b></td><td class="mono">n 16</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f89"><a href="#f89">89</a></th><td><b>Debits reversed, amount</b></td><td class="mono">n 16</td><td class="q">In end-of-day totals.</td></tr>
+<tr><th scope="row" id="f90"><a href="#f90">90</a></th><td><b>Original data elements</b></td><td class="mono">n 42</td><td class="q">In a reversal: the first message's type, trace number, date and time, acquirer and forwarder. <span class="v93">In 1993: Authorizations reversed, number, n 10.</span></td></tr>
+<tr><th scope="row" id="f91"><a href="#f91">91</a></th><td><b>File update code</b></td><td class="mono">an 1</td><td class="q">1 add, 2 change, 3 delete, 4 replace, 5 inquiry. <span class="v93">In 1993: Destination's country, n 3.</span></td></tr>
+<tr><th scope="row" id="f92"><a href="#f92">92</a></th><td><b>File security code</b></td><td class="mono">an 2</td><td class="q">Who may update the file. <span class="v93">In 1993: Originator's country, n 3.</span></td></tr>
+<tr><th scope="row" id="f93"><a href="#f93">93</a></th><td><b>Response indicator</b></td><td class="mono">an 5</td><td class="q">How far a stand-in system may answer. <span class="v93">In 1993: Destination institution, n ..11.</span></td></tr>
+<tr><th scope="row" id="f94"><a href="#f94">94</a></th><td><b>Service indicator</b></td><td class="mono">an 7</td><td class="q">What the sender can do. <span class="v93">In 1993: Originator institution, n ..11.</span></td></tr>
+<tr><th scope="row" id="f95"><a href="#f95">95</a></th><td><b>Replacement amounts</b></td><td class="mono">an 42</td><td class="q">In a partial reversal: what the customer keeps. <span class="v93">In 1993: Card issuer reference data, ans ..99.</span></td></tr>
+<tr><th scope="row" id="f96"><a href="#f96">96</a></th><td><b>Message security code</b></td><td class="mono">b 64</td><td class="q">Proves who sent a file or administrative message. <span class="v93">In 1993: Key management data, b ...999.</span></td></tr>
+<tr><th scope="row" id="f97"><a href="#f97">97</a></th><td><b>Net settlement amount</b></td><td class="mono">x+n 16</td><td class="q">C or D, then the difference between all credits and debits.</td></tr>
+<tr><th scope="row" id="f98"><a href="#f98">98</a></th><td><b>Payee</b></td><td class="mono">ans 25</td><td class="q">Who a bill payment goes to.</td></tr>
+<tr><th scope="row" id="f99"><a href="#f99">99</a></th><td><b>Settlement institution</b></td><td class="mono">n ..11</td><td class="q">Its identification. <span class="v93">In 1993: Settlement institution, an ..11.</span></td></tr>
+<tr><th scope="row" id="f100"><a href="#f100">100</a></th><td><b>Receiver identification</b></td><td class="mono">n ..11</td><td class="q">The institution the message is meant for.</td></tr>
+<tr><th scope="row" id="f101"><a href="#f101">101</a></th><td><b>File name</b></td><td class="mono">ans ..17</td><td class="q">For file updates.</td></tr>
+<tr><th scope="row" id="f102"><a href="#f102">102</a></th><td><b>From account</b></td><td class="mono">ans ..28</td><td class="q">The account the money leaves.</td></tr>
+<tr><th scope="row" id="f103"><a href="#f103">103</a></th><td><b>To account</b></td><td class="mono">ans ..28</td><td class="q">The account the money reaches.</td></tr>
+<tr><th scope="row" id="f104"><a href="#f104">104</a></th><td><b>Transaction description</b></td><td class="mono">ans ...100</td><td class="q">Free text.</td></tr>
+<tr><th scope="row" id="f105"><a href="#f105">105</a></th><td><b>Reserved, ISO</b></td><td class="mono">ans ...999</td><td class="q">Not used by the 1987 standard. <span class="v93">In 1993: Credits charged back, amount, n 16.</span></td></tr>
+<tr><th scope="row" id="f106"><a href="#f106">106</a></th><td><b>Reserved, ISO</b></td><td class="mono">ans ...999</td><td class="q">Not used by the 1987 standard. <span class="v93">In 1993: Debits charged back, amount, n 16.</span></td></tr>
+<tr><th scope="row" id="f107"><a href="#f107">107</a></th><td><b>Reserved, ISO</b></td><td class="mono">ans ...999</td><td class="q">Not used by the 1987 standard. <span class="v93">In 1993: Credits charged back, number, n 10.</span></td></tr>
+<tr><th scope="row" id="f108"><a href="#f108">108</a></th><td><b>Reserved, ISO</b></td><td class="mono">ans ...999</td><td class="q">Not used by the 1987 standard. <span class="v93">In 1993: Debits charged back, number, n 10.</span></td></tr>
+<tr><th scope="row" id="f109"><a href="#f109">109</a></th><td><b>Reserved, ISO</b></td><td class="mono">ans ...999</td><td class="q">Not used by the 1987 standard. <span class="v93">In 1993: Credit fees, ans ..84.</span></td></tr>
+<tr><th scope="row" id="f110"><a href="#f110">110</a></th><td><b>Reserved, ISO</b></td><td class="mono">ans ...999</td><td class="q">Not used by the 1987 standard. <span class="v93">In 1993: Debit fees, ans ..84.</span></td></tr>
+<tr><th scope="row" id="f111"><a href="#f111">111</a></th><td><b>Reserved, ISO</b></td><td class="mono">ans ...999</td><td class="q">Not used by the 1987 standard.</td></tr>
+<tr><th scope="row" id="f112"><a href="#f112">112</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f113"><a href="#f113">113</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f114"><a href="#f114">114</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f115"><a href="#f115">115</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f116"><a href="#f116">116</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f117"><a href="#f117">117</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f118"><a href="#f118">118</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f119"><a href="#f119">119</a></th><td><b>Reserved, national</b></td><td class="mono">ans ...999</td><td class="q">Agreed within a country.</td></tr>
+<tr><th scope="row" id="f120"><a href="#f120">120</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f121"><a href="#f121">121</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f122"><a href="#f122">122</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f123"><a href="#f123">123</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f124"><a href="#f124">124</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f125"><a href="#f125">125</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f126"><a href="#f126">126</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f127"><a href="#f127">127</a></th><td><b>Reserved, private</b></td><td class="mono">ans ...999</td><td class="q">Agreed between the two ends.</td></tr>
+<tr><th scope="row" id="f128"><a href="#f128">128</a></th><td><b>Message authentication code (MAC)</b></td><td class="mono">b 64</td><td class="q">Like field 64, in a message that has fields above 64.</td></tr>
+</tbody></table>
+<!-- /fields -->
+<h3 class="big" style="margin-top:56px">Formats</h3>
+<div class="scroller" style="margin-top:18px"><table class="ref stack2"><thead><tr><th scope="col">Written</th><th scope="col">Means</th></tr></thead><tbody>
+<tr><td class="mono"><b>n 6</b></td><td class="q">Six digits</td></tr>
+<tr><td class="mono"><b>n ..19</b></td><td class="q">Up to 19 digits, after a length of two digits</td></tr>
+<tr><td class="mono"><b>ans ...999</b></td><td class="q">Up to 999 characters, after a length of three digits</td></tr>
+<tr><td class="mono"><b>an 12</b></td><td class="q">Twelve letters or digits, padded with blanks</td></tr>
+<tr><td class="mono"><b>b 8</b></td><td class="q">Eight bytes</td></tr>
+<tr><td class="mono"><b>z ..37</b></td><td class="q">Track data</td></tr>
+<tr><td class="mono"><b>x+n 8</b></td><td class="q">C or D, then eight digits</td></tr>
+</tbody></table></div>
+<p style="margin-top:24px"><a class="more" href="formats.html">When your switch writes them another way</a></p>
+</div></section>
+<section class="ink end"><div class="wrap">
+  <h2>Read one of your own messages</h2>
+  <p class="cta"><a class="keyb go" href="iso-8583-decoder.html">Open the decoder</a><a class="keyb" href="app.html?create" data-start>Start free</a></p>
+</div></section>
+</main>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
+</div></footer>
+<!-- /foot -->
+<script src="find.js?v=20261227011602" defer></script>
+<script src="iso8583.js?v=20261227011602" defer></script>
+<script src="bitmap.js?v=20261227011602" defer></script>
+</body>
+</html>

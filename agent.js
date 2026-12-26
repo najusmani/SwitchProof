@@ -109,7 +109,8 @@ const AGENT = (() => {
   }
 
   // ---------- gates (hosted only) ----------
-  let sb = null;
+  let sb = null, service = null;   // the sign-in service, and the promise that it will be there
+  const NO_SERVICE = 'Could not load the sign-in service. Check your connection and reload.';
   let resolveReady;
   const ready = new Promise(r => { resolveReady = r; });
   const $g = (id) => document.getElementById(id);
@@ -232,13 +233,21 @@ const AGENT = (() => {
   async function startHosted() {
     document.body.classList.add('hosted');
     if (cfg.productName) document.querySelectorAll('.brand-name').forEach(el => { el.textContent = cfg.productName; });
-    try {
+    // Nobody has signed in on this browser, and this is no link from an e-mail: the form is there at once,
+    // instead of an empty console until the sign-in service has loaded.
+    let maybeSignedIn = true;
+    try { maybeSignedIn = Object.keys(localStorage).some(k => /^sb-.+-auth-token/.test(k)); } catch (e) { /* storage unavailable: wait for the service */ }
+    if (!maybeSignedIn && !['access_token', 'refresh_token', 'token_hash', 'code', 'type', 'error', 'error_code', 'error_description'].some(k => linkParams.has(k))) show('login');
+    service = (async () => {
       await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.min.js');
       sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
       sb.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') emailLink.recovery = true; });
+    })();
+    try {
+      await service;
     } catch (e) {
       show('login');
-      msg('glMsg', 'Could not load the sign-in service. Check your connection and reload.', 'bad');
+      msg('glMsg', NO_SERVICE, 'bad');
       return;
     }
     const { data } = await sb.auth.getSession();
@@ -265,24 +274,45 @@ const AGENT = (() => {
     setTimeout(() => $g('grPass').focus(), 50);
   }
 
+  /** The form can be filled in before the sign-in service is there: wait for it. False when it can't be loaded. */
+  async function serviceReady() {
+    if (sb) return true;
+    msg('glMsg', 'One moment…');
+    try { await service; } catch (e) { msg('glMsg', NO_SERVICE, 'bad'); return false; }
+    return !!sb;
+  }
+
   function wireGate() {
     let signUp = false;
-    $g('glToggle').addEventListener('click', () => {
-      signUp = !signUp;
+    const loginForm = () => {
+      $g('glOver').textContent = signUp ? 'Free plan, no card needed' : 'Account';
       $g('glTitle').textContent = signUp ? 'Create your account' : 'Sign in';
       $g('glSubmit').textContent = signUp ? 'Create account' : 'Sign in';
       $g('glToggle').textContent = signUp ? 'I already have an account' : 'Create an account';
+      $g('glPassNote').hidden = !signUp;
+      $g('glPass').autocomplete = signUp ? 'new-password' : 'current-password';
+      $g('glForgot').hidden = signUp;
       msg('glMsg', '');
-    });
+    };
+    $g('glToggle').addEventListener('click', () => { signUp = !signUp; loginForm(); });
+    // "Start free" on the public pages (app.html?create) opens the form that creates an account.
+    const q = new URLSearchParams(location.search);
+    if (q.has('create')) {
+      signUp = true;
+      q.delete('create');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+      loginForm();
+    }
     $g('glForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = $g('glEmail').value.trim(), password = $g('glPass').value;
+      if (!await serviceReady()) return;
       msg('glMsg', signUp ? 'Creating account…' : 'Signing in…');
-      // Confirmation emails return to this exact page (must be listed under Supabase > Auth > Redirect URLs).
+      // Confirmation emails return to the home address (listed under Supabase > Auth > Redirect URLs), which hands them on to this page.
       // A referral code travels with the new account too, so it still counts if the email is confirmed in another browser.
       const ref = refStore.get();
       const fn = signUp
-        ? sb.auth.signUp({ email, password, options: Object.assign({ emailRedirectTo: location.origin + location.pathname }, ref ? { data: { ref } } : {}) })
+        ? sb.auth.signUp({ email, password, options: Object.assign({ emailRedirectTo: location.origin + '/' }, ref ? { data: { ref } } : {}) })
         : sb.auth.signInWithPassword({ email, password });
       const { data, error } = await fn;
       if (error) { msg('glMsg', error.message, 'bad'); return; }
@@ -293,7 +323,8 @@ const AGENT = (() => {
     $g('glForgot').addEventListener('click', async () => {
       const email = $g('glEmail').value.trim();
       if (!email) { msg('glMsg', 'Enter your email first.', 'bad'); return; }
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (!await serviceReady()) return;
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' });
       msg('glMsg', error ? error.message : 'Check your email for a link to choose a new password. Use the newest email: each link works once.', error ? 'bad' : 'ok');
     });
     $g('grForm').addEventListener('submit', async (e) => {

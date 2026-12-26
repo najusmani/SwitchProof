@@ -1,62 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- head: written by tools/site/frame.mjs -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help and guide: ISO 8583 testing with SwitchProof</title>
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="How to use SwitchProof: install and connect, load tests, UAT cases and evidence, the simulator, stand-in, switch setup, PIN and MAC, troubleshooting and codes.">
+<meta name="description" content="Guide to every SwitchProof screen: add your switch, send transactions, run test cases and load tests, read results, use the simulator, and fix what goes wrong.">
 <link rel="canonical" href="https://switchproof.online/help.html">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="SwitchProof">
 <meta property="og:title" content="Help and guide: ISO 8583 testing with SwitchProof">
-<meta property="og:description" content="How to use SwitchProof: install and connect, load tests, UAT cases and evidence, the simulator, stand-in, switch setup, PIN and MAC, troubleshooting and codes.">
+<meta property="og:description" content="Guide to every SwitchProof screen: add your switch, send transactions, run test cases and load tests, read results, use the simulator, and fix what goes wrong.">
 <meta property="og:url" content="https://switchproof.online/help.html">
-<meta property="og:image" content="https://switchproof.online/social-card.png">
+<meta property="og:image" content="https://switchproof.online/card-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SwitchProof: ISO 8583 testing for card switches">
+<meta property="og:image:alt" content="SwitchProof: test your card switch before your customers do">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
+ "@graph": [
   {
-   "@type": "ListItem",
-   "position": 1,
-   "name": "SwitchProof",
-   "item": "https://switchproof.online/"
-  },
-  {
-   "@type": "ListItem",
-   "position": 2,
-   "name": "Help and guide",
-   "item": "https://switchproof.online/help.html"
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Help and guide",
+     "item": "https://switchproof.online/help.html"
+    }
+   ]
   }
  ]
 }
 </script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261225100332">
-<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
 </head>
-<body class="doc-page">
-
-<header class="doc-top"><div class="doc-top-in">
-  <a class="doc-brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg>SwitchProof</a>
-  <nav class="doc-nav" aria-label="SwitchProof">
-    <a href="features.html">Features</a><a href="help.html" aria-current="page">Help</a><a href="formats.html">Formats</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a><a href="./">Sign in</a>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html" aria-current="page">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
   </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
 </div></header>
-
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><span aria-current="page">Help and guide</span></li></ol></nav>
+<!-- /top -->
 <div class="hp">
 <details class="hp-toc" open>
   <summary>Topics</summary>
+  <script>if (matchMedia('(max-width: 900px)').matches) document.currentScript.parentNode.open = false;</script>
   <nav aria-label="Help topics">
     <div class="hp-grp"><p>Start</p>
       <a href="#start">Start here</a><a href="#install">Install</a><a href="#connect">Sign in and connect</a><a href="#target">Add your switch</a><a href="#check">Check the switch</a><a href="#first-test">First test</a>
@@ -73,12 +108,12 @@
   </nav>
 </details>
 
-<main class="doc hp-main">
+<main id="main" class="doc hp-main">
   <h1>Help and guide</h1>
-  <p class="doc-meta">Every screen and setting in SwitchProof, with examples</p>
   <div class="hp-search">
     <input type="search" id="hpQ" placeholder="Search help: timeout, PIN, 96, ramp-up" aria-label="Search help" autocomplete="off">
   </div>
+  <ol class="hp-hits" id="hpHits" hidden></ol>
   <p class="hp-none" id="hpNone" hidden>No topic matches. Try another word, or write to <a href="mailto:support@switchproof.online">support@switchproof.online</a>.</p>
 
   <!-- ================= Start ================= -->
@@ -104,9 +139,9 @@
     </ol>
     <table class="doc-tbl">
       <tbody>
-        <tr><td>Start it again</td><td>From the Start menu or the desktop</td></tr>
-        <tr><td>The program</td><td><code>%LOCALAPPDATA%\SwitchProof</code></td></tr>
-        <tr><td>Your data</td><td><code>%USERPROFILE%\SwitchProof</code>: see <a href="#data">Your data</a></td></tr>
+        <tr><th scope="row">Start it again</th><td>From the Start menu or the desktop</td></tr>
+        <tr><th scope="row">The program</th><td><code>%LOCALAPPDATA%\SwitchProof</code></td></tr>
+        <tr><th scope="row">Your data</th><td><code>%USERPROFILE%\SwitchProof</code>: see <a href="#data">Your data</a></td></tr>
       </tbody>
     </table>
     <h3 id="update">Updating</h3>
@@ -190,9 +225,9 @@
     <h3 id="bar">The bar at the top</h3>
     <table class="doc-tbl">
       <tbody>
-        <tr><td>Your switch</td><td>Its name and when it last answered. SwitchProof never sends a message by itself to find out. Click it for <b>Switches</b></td></tr>
-        <tr><td>Find</td><td>Type an RRN, a test case or the name of a setting, and go straight to it</td></tr>
-        <tr><td>Plain · Technical</td><td><b>Technical</b> adds message types, fields and codes to every screen, such as <code>0200</code>, <code>F39</code> and <code>F4</code></td></tr>
+        <tr><th scope="row">Your switch</th><td>Its name and when it last answered. SwitchProof never sends a message by itself to find out. Click it for <b>Switches</b></td></tr>
+        <tr><th scope="row">Find</th><td>Type an RRN, a test case or the name of a setting, and go straight to it</td></tr>
+        <tr><th scope="row">Plain · Technical</th><td><b>Technical</b> adds message types, fields and codes to every screen, such as <code>0200</code>, <code>F39</code> and <code>F4</code></td></tr>
       </tbody>
     </table>
   </section>
@@ -331,9 +366,9 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <p>Click a type to add it, set each one's share, and choose what follows an approval: leave it, reverse it or settle it. <b>More settings</b> has ready-made mixes:</p>
     <table class="doc-tbl">
       <tbody>
-        <tr><td>ATM day</td><td>Withdrawals, balance inquiries, mini statements and a few transfers</td></tr>
-        <tr><td>POS day</td><td>Purchases (settled), cash advances, offline purchases and refunds</td></tr>
-        <tr><td>Balances end as they began</td><td>Every money-moving message is reversed straight after approval</td></tr>
+        <tr><th scope="row">ATM day</th><td>Withdrawals, balance inquiries, mini statements and a few transfers</td></tr>
+        <tr><th scope="row">POS day</th><td>Purchases (settled), cash advances, offline purchases and refunds</td></tr>
+        <tr><th scope="row">Balances end as they began</th><td>Every money-moving message is reversed straight after approval</td></tr>
       </tbody>
     </table>
     <h3 id="data-set">A file of accounts</h3>
@@ -368,12 +403,12 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <figure class="hp-fig"><img src="help-results.webp" width="1024" height="560" loading="lazy" alt="A load test that passed: The switch kept up, with 95% within the limit, all answered and the pace held; the answer time and the answers a second over the run, and the codes that came back."><figcaption>The verdict, the three checks, and the whole run second by second.</figcaption></figure>
     <table class="doc-tbl">
       <tbody>
-        <tr><td>Average answer time</td><td>Over the whole run, with your limit as a dashed line. Point at the chart for the numbers of a moment</td></tr>
-        <tr><td>Answered a second</td><td>How many answers came back in each second</td></tr>
-        <tr><td>What came back</td><td>How many answers carried each code: see <a href="#codes">Response codes</a></td></tr>
-        <tr><td>Answer times</td><td>With <b>Technical</b> on: half within, 95% within, 99% within and the slowest, from request to reply</td></tr>
-        <tr><td>No usable answer</td><td>By <a href="#errors">kind of error</a>. Those that may have moved money are listed under <a href="#open">Open transactions</a></td></tr>
-        <tr><td>Every transaction</td><td>For a mix, each type with its own counts and times; then the newest 200. <b>Message report</b> shows every request and response field by field. <b>Money trail</b> and <b>Check the money side</b> show what each did to the money (<a href="#money">Money checks</a>)</td></tr>
+        <tr><th scope="row">Average answer time</th><td>Over the whole run, with your limit as a dashed line. Point at the chart for the numbers of a moment</td></tr>
+        <tr><th scope="row">Answered a second</th><td>How many answers came back in each second</td></tr>
+        <tr><th scope="row">What came back</th><td>How many answers carried each code: see <a href="#codes">Response codes</a></td></tr>
+        <tr><th scope="row">Answer times</th><td>With <b>Technical</b> on: half within, 95% within, 99% within and the slowest, from request to reply</td></tr>
+        <tr><th scope="row">No usable answer</th><td>By <a href="#errors">kind of error</a>. Those that may have moved money are listed under <a href="#open">Open transactions</a></td></tr>
+        <tr><th scope="row">Every transaction</th><td>For a mix, each type with its own counts and times; then the newest 200. <b>Message report</b> shows every request and response field by field. <b>Money trail</b> and <b>Check the money side</b> show what each did to the money (<a href="#money">Money checks</a>)</td></tr>
       </tbody>
     </table>
     <p><b>Not sent at the pace asked</b> means SwitchProof itself ran short of free connections, so the switch isn't to blame. Press <b>Use N at once</b> and run again.</p>
@@ -385,10 +420,10 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <figure class="hp-fig"><img src="help-evidence.webp" width="1280" height="850" loading="lazy" alt="The Results screen: runs at the left; at the right the sheet of a run in which all ten cases passed, compared with the run before, in which one had failed; not edited since the run, tested by Sam Tester and reviewed by Dana Reviewer."><figcaption>A run that passed, with its check mark, tester and reviewer.</figcaption></figure>
     <table class="doc-tbl">
       <tbody>
-        <tr><td>Compared with</td><td>Pick an earlier run to see what was fixed, and what fails now</td></tr>
-        <tr><td>Print</td><td>The full report of a test case run, or the sheet of a load test: print it to PDF for sign-off</td></tr>
-        <tr><td>More</td><td>Save as CSV (every step), save as a bank test sheet (one row per case), check the money side again, run these cases again, delete</td></tr>
-        <tr><td>Every step</td><td>Each step with its RRN, account, amount, what was expected and what came back</td></tr>
+        <tr><th scope="row">Compared with</th><td>Pick an earlier run to see what was fixed, and what fails now</td></tr>
+        <tr><th scope="row">Print</th><td>The full report of a test case run, or the sheet of a load test: print it to PDF for sign-off</td></tr>
+        <tr><th scope="row">More</th><td>Save as CSV (every step), save as a bank test sheet (one row per case), check the money side again, run these cases again, delete</td></tr>
+        <tr><th scope="row">Every step</th><td>Each step with its RRN, account, amount, what was expected and what came back</td></tr>
       </tbody>
     </table>
     <h3 id="review">Reviewer <span class="hp-plan">1.6</span></h3>
@@ -397,10 +432,10 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <p>Each finished run of test cases is sealed on the PC that ran it, and its sheet and report say whether the file was changed since:</p>
     <table class="doc-tbl">
       <tbody>
-        <tr><td>Not edited since the run</td><td>The file is as SwitchProof wrote it</td></tr>
-        <tr><td>Edited after the run</td><td>Something in it was changed by hand. It can't be signed</td></tr>
-        <tr><td>Can't be checked here</td><td>It was sealed on another PC or Windows account</td></tr>
-        <tr><td>Not sealed</td><td>It is from a version before 1.6</td></tr>
+        <tr><th scope="row">Not edited since the run</th><td>The file is as SwitchProof wrote it</td></tr>
+        <tr><th scope="row">Edited after the run</th><td>Something in it was changed by hand. It can't be signed</td></tr>
+        <tr><th scope="row">Can't be checked here</th><td>It was sealed on another PC or Windows account</td></tr>
+        <tr><th scope="row">Not sealed</th><td>It is from a version before 1.6</td></tr>
       </tbody>
     </table>
     <p>Test case runs are saved in <code>uat-runs</code> in your data folder. The last twenty load tests are kept in this browser.</p>
@@ -658,14 +693,14 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
     <h3 id="menu">The account menu</h3>
     <table class="doc-tbl">
       <tbody>
-        <tr><td>Feedback</td><td>Ask for a feature or report a problem. Vote on others' requests. Never include card numbers, account numbers, switch addresses or other bank data</td></tr>
-        <tr><td>Videos</td><td>Step-by-step videos</td></tr>
-        <tr><td>Releases</td><td>What changed in each version</td></tr>
-        <tr><td>Help and guide</td><td>This page</td></tr>
-        <tr><td>Refer a colleague</td><td>On the Free plan: 30 days of Team when someone you refer buys a plan (<a href="terms.html#referrals">referral terms</a>)</td></tr>
-        <tr><td>Update emails</td><td>Emails about new videos and releases, on or off</td></tr>
-        <tr><td>Update SwitchProof</td><td>Shows when a new version is out: see <a href="#update">Updating</a></td></tr>
-        <tr><td>Disconnect agent · Sign out</td><td>Forget the pairing with this PC's SwitchProof · sign out</td></tr>
+        <tr><th scope="row">Feedback</th><td>Ask for a feature or report a problem. Vote on others' requests. Never include card numbers, account numbers, switch addresses or other bank data</td></tr>
+        <tr><th scope="row">Videos</th><td>Step-by-step videos</td></tr>
+        <tr><th scope="row">Releases</th><td>What changed in each version</td></tr>
+        <tr><th scope="row">Help and guide</th><td>This page</td></tr>
+        <tr><th scope="row">Refer a colleague</th><td>On the Free plan: 30 days of Team when someone you refer buys a plan (<a href="terms.html#referrals">referral terms</a>)</td></tr>
+        <tr><th scope="row">Update emails</th><td>Emails about new videos and releases, on or off</td></tr>
+        <tr><th scope="row">Update SwitchProof</th><td>Shows when a new version is out: see <a href="#update">Updating</a></td></tr>
+        <tr><th scope="row">Disconnect agent · Sign out</th><td>Forget the pairing with this PC's SwitchProof · sign out</td></tr>
       </tbody>
     </table>
     <p>The moon button, top right, switches between light and dark.</p>
@@ -773,49 +808,21 @@ TC-102,Transfer then reverse,,,,,2,REVERSAL,,,,,,,,,,00,</pre>
       <dt>95% within</dt><dd>95 of every 100 answers came within this time</dd>
     </dl>
   </section>
+  <p class="hp-next" id="hpNext" hidden></p>
 </main>
+<script src="help.js?v=20261227011602"></script>
 </div>
-
-<footer class="doc-foot"><div class="doc-foot-in">
-  <span>SwitchProof is a product of <a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a>, Burnaby, British Columbia, Canada · <a href="mailto:support@switchproof.online">support@switchproof.online</a></span>
-  <a href="features.html">Features</a><a href="help.html">Help</a><a href="formats.html">Formats</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
 </div></footer>
-
-<script>
-(function () {
-  var q = document.getElementById('hpQ'), none = document.getElementById('hpNone'), toc = document.querySelector('.hp-toc');
-  var secs = [].slice.call(document.querySelectorAll('.hp-sec'));
-  var text = secs.map(function (s) { return (s.textContent + ' ' + (s.getAttribute('data-k') || '')).toLowerCase(); });
-  var groups = [].slice.call(document.querySelectorAll('.hp-grp'));
-  function sectionOf(id) { var el = document.getElementById(id); return el && (el.classList.contains('hp-sec') ? el : el.closest('.hp-sec')); }
-  function apply() {
-    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
-    secs.forEach(function (s, i) {
-      var hit = words.every(function (w) { return text[i].indexOf(w) >= 0; });
-      s.hidden = !hit;
-      if (hit) shown++;
-    });
-    groups.forEach(function (g) {
-      var any = false;
-      [].forEach.call(g.querySelectorAll('a'), function (a) { var s = sectionOf(a.getAttribute('href').slice(1)); a.hidden = !!(s && s.hidden); if (!a.hidden) any = true; });
-      g.hidden = !any;
-    });
-    none.hidden = shown > 0;
-  }
-  q.addEventListener('input', apply);
-  // The topic list is a side column on a wide screen (always open) and a fold-away list on a narrow one.
-  var narrow = window.matchMedia('(max-width: 900px)');
-  function fit() { if (toc) toc.open = !narrow.matches; }
-  fit();
-  if (narrow.addEventListener) narrow.addEventListener('change', fit); else if (narrow.addListener) narrow.addListener(fit);
-  // A topic link clears the search, so the topic is there to land on; on a narrow screen it also folds the list away.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
-    if (q.value) { q.value = ''; apply(); }
-    if (toc && a.closest('.hp-toc') && narrow.matches) toc.open = false;
-  });
-})();
-</script>
+<!-- /foot -->
 </body>
 </html>

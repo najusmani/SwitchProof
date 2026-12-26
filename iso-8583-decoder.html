@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- head: written by tools/site/frame.mjs -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 8583 message decoder: parse hex or text, free online</title>
+<meta name="description" content="Paste an ISO 8583 message as hex or text and read every field: message type, bitmap, amounts, response code and EMV tags. Runs in your browser, sends nothing.">
+<link rel="canonical" href="https://switchproof.online/iso-8583-decoder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwitchProof">
+<meta property="og:title" content="ISO 8583 message decoder: parse hex or text, free online">
+<meta property="og:description" content="Paste an ISO 8583 message as hex or text and read every field: message type, bitmap, amounts, response code and EMV tags. Runs in your browser, sends nothing.">
+<meta property="og:url" content="https://switchproof.online/iso-8583-decoder.html">
+<meta property="og:image" content="https://switchproof.online/card-decoder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ISO 8583 message decoder: paste a message, read its fields">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Message decoder",
+     "item": "https://switchproof.online/iso-8583-decoder.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "ISO 8583 message decoder",
+   "description": "Paste an ISO 8583 message as hex or text and read every field: message type, bitmap, amounts, response code and EMV tags. Runs in your browser, sends nothing.",
+   "url": "https://switchproof.online/iso-8583-decoder.html",
+   "image": "https://switchproof.online/card-decoder.png",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any, in a web browser",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://switchproof.online/#org",
+    "@type": "Organization",
+    "name": "TrustRoute Technologies"
+   }
+  }
+ ]
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
+</head>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp here"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html" aria-current="page">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
+  </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
+</div></header>
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><span aria-current="page">Message decoder</span></li></ol></nav>
+<!-- /top -->
+<main id="main">
+<section class="hero plain"><div class="wrap">
+  <h1>ISO 8583 message decoder</h1>
+  <p class="lead">Paste a message, read its fields. Nothing leaves your browser.</p>
+</div></section>
+<section class="sec" style="padding-top:clamp(30px,4vw,46px)"><div class="wrap">
+<form class="tool" id="dec">
+  <label for="decIn">The message</label>
+  <textarea id="decIn" spellcheck="false" autocapitalize="off" autocomplete="off">0200 7238440008808000 164000001234567899 010000 000000005000 1225140906 004217 140906 1225 6011 051 635914004217 ATM00042 840</textarea>
+  <div class="tool-row"><span class="fine">Examples:</span>
+<!-- examples: written by tools/site/tables.mjs -->
+<button type="button" class="linkb" data-ex="0200 7238440008808000 164000001234567899 010000 000000005000 1225140906 004217 140906 1225 6011 051 635914004217 ATM00042 840">Withdrawal</button>
+<button type="button" class="linkb" data-ex="0210 723800000E808000 164000001234567899 010000 000000005000 1225140906 004217 140906 1225 635914004217 731045 00 ATM00042 840">Its answer</button>
+<button type="button" class="linkb" data-ex="F0F2F1F0F3F2F3F8F0F0F0F0F0C1F8F0F8F0F0F0F0F1F0F0F0F0F0F0F0F0F0F0F9F0F0F0F0F0F1F2F2F5F1F4F1F1F3F0F0F0F4F2F1F8F1F4F1F1F3F0F1F2F2F5F6F3F5F9F1F4F0F0F4F2F1F8F5F1C1E3D4F0F0F0F4F2F8F4F0">Declined, in EBCDIC</button>
+<button type="button" class="linkb" data-ex="01007224048028A0820016400000123456789900000000000000725012251412090042202912007100344000001234567899D29121010000000000363335393134303034323230504F533030303432434F524E45522053484F502020202020202020202020204255524E4142592020202020204243434138343000659F2608A1B2C3D4E5F607189F2701809F360200419F3704112233449505000000800082021C009A032612259C01005F2A0208409F02060000000072509F1A020840">Sale with chip data</button>
+<button type="button" class="linkb" data-ex="0400F2200000088080000000004004000000164000001234567899010000000000005000122514095000421936333539313430303432313741544D303030343238343002000042171225140906000000123450000000000012303030313233343536303031">Reversal, packed</button>
+<button type="button" class="linkb" data-ex="31323130303000000A80800030313030303030303030303030303530303030303432313732363132323531343039303636333539313430303432313731313641544D3030303432383430">1993, declined</button>
+<!-- /examples -->
+  </div>
+  <div class="tool-row"><button class="keyb go">Read it</button>
+    <label class="check"><input type="checkbox" id="decCard"> Show card data</label>
+    <button type="button" class="linkb" id="decCopy">Copy the fields</button></div>
+  <details class="how" id="decHow"><summary>Tell it how the message is written</summary>
+    <div class="opts">
+      <label>What you pasted<select name="source"><option value="">Work it out</option><option value="hex">Hex</option><option value="text">Text</option></select></label>
+      <label>Characters<select name="chars"><option value="">Work it out</option><option value="ascii">ASCII</option><option value="ebcdic">EBCDIC</option></select></label>
+      <label>Message type<select name="mti"><option value="">Work it out</option><option value="text">Four characters</option><option value="bcd">Two packed bytes</option></select></label>
+      <label>Bitmap<select name="bitmap"><option value="">Work it out</option><option value="binary">Binary</option><option value="hex">Hex signs</option></select></label>
+      <label>Digits<select name="numbers"><option value="">Work it out</option><option value="text">One a byte</option><option value="bcd">Packed, two a byte</option></select></label>
+      <label>Lengths in front of fields<select name="lengths"><option value="">Work it out</option><option value="text">Characters</option><option value="bcd">Packed</option><option value="binary">Binary, 1 or 2 bytes</option><option value="byte">Binary, always 1 byte</option></select></label>
+      <label>An odd digit is filled up<select name="pad"><option value="">Work it out</option><option value="left">On the left</option><option value="right">On the right</option></select></label>
+    </div>
+    <p class="fine" style="margin-top:12px">Only needed when the reading below looks wrong.</p>
+  </details>
+  <div class="dec-sum" id="decOut" aria-live="polite">
+<!-- result: written by tools/site/tables.mjs -->
+<h2>Cash withdrawal, 50.00 USD</h2><p>Financial request, ISO 8583:1987. Pasted as text, ASCII, digits as text, bitmap in hex signs.</p>
+<div class="scroller"><table class="ref stack dec"><thead><tr><th scope="col">Field</th><th scope="col">Name</th><th scope="col">Value</th><th scope="col">In words</th></tr></thead><tbody>
+<tr><th scope="row">Type</th><td><b>Message type</b></td><td class="v">0200</td><td class="q">Financial request</td></tr>
+<tr><th scope="row">Bitmap</th><td><b>Which fields follow</b></td><td class="v">7238440008808000</td><td class="q">2, 3, 4, 7, 11, 12, 13, 18, 22, 37, 41, 49</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f2">2</a></th><td><b>Card number (PAN)</b></td><td class="v">400000••••••7899</td><td class="q">Partly hidden</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f3">3</a></th><td><b>Processing code</b></td><td class="v">010000</td><td class="q">Cash withdrawal</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f4">4</a></th><td><b>Transaction amount</b></td><td class="v">000000005000</td><td class="q">50.00 USD</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f7">7</a></th><td><b>Transmission date and time</b></td><td class="v">1225140906</td><td class="q">25 December, 14:09:06</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f11">11</a></th><td><b>Trace number (STAN)</b></td><td class="v">004217</td><td class="q"></td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f12">12</a></th><td><b>Local time</b></td><td class="v">140906</td><td class="q">14:09:06</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f13">13</a></th><td><b>Local date</b></td><td class="v">1225</td><td class="q">25 December</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f18">18</a></th><td><b>Merchant type</b></td><td class="v">6011</td><td class="q">A cash machine</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f22">22</a></th><td><b>Point of service entry mode</b></td><td class="v">051</td><td class="q">Chip, PIN can be typed</td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f37">37</a></th><td><b>Retrieval reference number (RRN)</b></td><td class="v">635914004217</td><td class="q"></td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f41">41</a></th><td><b>Terminal</b></td><td class="v">ATM00042</td><td class="q"></td></tr>
+<tr><th scope="row"><a href="iso-8583-fields.html#f49">49</a></th><td><b>Transaction currency</b></td><td class="v">840</td><td class="q">USD</td></tr>
+</tbody></table></div>
+<!-- /result -->
+  </div>
+</form>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2 id="not-read">When it doesn't read</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref stack2"><thead><tr><th scope="col">What you see</th><th scope="col">Try</th></tr></thead><tbody>
+<tr><td><b>No message type was found</b></td><td class="q">Copy only the payload, without log times or TCP headers</td></tr>
+<tr><td><b>Neither hex nor text</b></td><td class="q">Copy the hex side of the trace</td></tr>
+<tr><td><b>It stops at field 2 or 35</b></td><td class="q">Packed or binary lengths, above</td></tr>
+<tr><td><b>It stops after field 43 or 48</b></td><td class="q">Your switch's own field lengths</td></tr>
+<tr><td><b>Nothing fits at all</b></td><td class="q">The line is encrypted: take the trace after TLS</td></tr>
+</tbody></table></div>
+<p style="margin-top:26px"><a class="more" href="iso-8583-fields.html">All 128 fields</a></p>
+</div></section>
+<section class="ink end"><div class="wrap">
+  <h2>Now send one yourself</h2>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="help.html">Read the guide</a></p>
+</div></section>
+</main>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
+</div></footer>
+<!-- /foot -->
+<script src="iso8583.js?v=20261227011602" defer></script>
+<script src="decoder.js?v=20261227011602" defer></script>
+</body>
+</html>

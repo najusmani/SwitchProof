@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- head: written by tools/site/frame.mjs -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 8583 load testing for ATM and POS switches · SwitchProof</title>
+<meta name="description" content="Load test a card switch over ISO 8583: work out the messages a second you need, run a normal day or payday, and read a clear verdict with response times.">
+<link rel="canonical" href="https://switchproof.online/iso-8583-load-testing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwitchProof">
+<meta property="og:title" content="ISO 8583 load testing for ATM and POS switches · SwitchProof">
+<meta property="og:description" content="Load test a card switch over ISO 8583: work out the messages a second you need, run a normal day or payday, and read a clear verdict with response times.">
+<meta property="og:url" content="https://switchproof.online/iso-8583-load-testing.html">
+<meta property="og:image" content="https://switchproof.online/card-load.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Load test your card switch before payday does">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Features",
+     "item": "https://switchproof.online/features.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Load testing",
+     "item": "https://switchproof.online/iso-8583-load-testing.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
+</head>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp here"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html" aria-current="page">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
+  </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
+</div></header>
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><a href="features.html">Features</a></li><li><span aria-current="page">Load testing</span></li></ol></nav>
+<!-- /top -->
+<main id="main">
+<section class="hero plain"><div class="wrap">
+  <h1>Load test your card switch before payday does</h1>
+  <p class="lead">A steady pace, and a clear verdict.</p>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="#pace">Work out your pace</a></p>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>How many transactions a second do you need?</h2>
+<form class="tool calc" id="pace" style="margin-top:30px;scroll-margin-top:90px">
+  <div>
+    <label class="line"><span>Transactions a day</span><input type="number" id="cDay" value="250000" min="1" step="1000" inputmode="numeric"></label>
+    <label class="line"><span>Busiest hour, %</span><input type="number" id="cHour" value="12" min="1" max="100" inputmode="decimal"></label>
+    <label class="line"><span>Payday, times a normal day</span><input type="number" id="cPay" value="2.5" min="1" step="0.1" inputmode="decimal"></label>
+    <label class="line"><span>Room to grow, %</span><input type="number" id="cRoom" value="50" min="0" step="10" inputmode="decimal"></label>
+    <label class="line"><span>Time for an answer, ms</span><input type="number" id="cMs" value="300" min="1" step="50" inputmode="numeric"></label>
+  </div>
+  <div aria-live="polite">
+    <output id="cOut">32</output>
+    <p class="says" id="cSays"><b>transactions a second</b>, with 10 waiting for an answer at once.</p>
+  </div>
+</form>
+</div></section>
+<section class="sec alt"><div class="wrap">
+  <div class="row"><div>
+    <h2>The verdict comes first</h2>
+    <p>It kept up, or it fell behind at 2:10.</p>
+    <a class="more" href="help.html#results">Reading a load test</a>
+  </div><figure class="shot"><a href="shot-load.webp"><img src="shot-load-s.webp" srcset="shot-load-s.webp 700w, shot-load.webp 1400w" sizes="(max-width: 860px) 92vw, 640px" width="1400" height="766" alt="Load test verdict: the switch kept up. 95 percent answered within 54 ms, all were answered, 40 a second held." loading="lazy" decoding="async"></a></figure></div>
+<h2 style="margin-top:72px">Four runs to start from</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref stack2"><thead><tr><th scope="col">Goal</th><th scope="col">Starts as</th></tr></thead><tbody>
+<tr><td><b>Quick check</b></td><td class="q">100 transactions, 5 a second</td></tr>
+<tr><td><b>Normal day</b> <span class="plan">Team</span></td><td class="q">12,000 transactions, 40 a second</td></tr>
+<tr><td><b>Payday</b> <span class="plan">Team</span></td><td class="q">36,000 transactions, 120 a second</td></tr>
+<tr><td><b>Find the limit</b> <span class="plan">Team</span></td><td class="q">From 10 a second, faster every 30 seconds</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Six things that spoil a load test</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref stack2"><thead><tr><th scope="col">The test</th><th scope="col">What you measure</th></tr></thead><tbody>
+<tr><td><b>One account for everything</b></td><td class="q">A lock in the core</td></tr>
+<tr><td><b>The same trace number again</b></td><td class="q">The switch's memory</td></tr>
+<tr><td><b>An empty account</b></td><td class="q">How fast it says no</td></tr>
+<tr><td><b>Waiting for each answer</b></td><td class="q">A test that slows down with the switch</td></tr>
+<tr><td><b>Only the average</b></td><td class="q">Not the 5 in 100 who wait</td></tr>
+<tr><td><b>A new connection each time</b></td><td class="q">The firewall</td></tr>
+</tbody></table></div>
+<h2 style="margin-top:72px">Every night, from your pipeline</h2>
+<pre class="doc-code" style="margin-top:22px">switchproof-cli load --type WITHDRAWAL --from @SAVINGS --amount 10.00 --count 600 --seconds 60 --max-p95-ms 800 --junit load.xml</pre>
+<p style="margin-top:16px"><a class="more" href="help.html#cli">Command line</a></p>
+</div></section>
+<section class="ink end"><div class="wrap">
+  <h2>Know your number before payday</h2>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="help.html">Read the guide</a></p>
+</div></section>
+</main>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
+</div></footer>
+<!-- /foot -->
+<script src="pace.js?v=20261227011602" defer></script>
+</body>
+</html>

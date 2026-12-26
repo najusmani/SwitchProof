@@ -1,170 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- head: written by tools/site/frame.mjs -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features: ISO 8583 load tests, UAT, simulator · SwitchProof</title>
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="What SwitchProof tests on ATM and POS card switches: ISO 8583 load tests, UAT cases with evidence, a switch simulator, PIN, MAC and EMV data, and CI runs.">
+<title>Features: what SwitchProof tests on a card switch</title>
+<meta name="description" content="Everything SwitchProof does for ATM and POS switch testing: single messages, UAT cases, load tests, a simulator, PIN and MAC, cutover rehearsal and CI runs.">
 <link rel="canonical" href="https://switchproof.online/features.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SwitchProof">
-<meta property="og:title" content="Features: ISO 8583 load tests, UAT, simulator · SwitchProof">
-<meta property="og:description" content="What SwitchProof tests on ATM and POS card switches: ISO 8583 load tests, UAT cases with evidence, a switch simulator, PIN, MAC and EMV data, and CI runs.">
+<meta property="og:title" content="Features: what SwitchProof tests on a card switch">
+<meta property="og:description" content="Everything SwitchProof does for ATM and POS switch testing: single messages, UAT cases, load tests, a simulator, PIN and MAC, cutover rehearsal and CI runs.">
 <meta property="og:url" content="https://switchproof.online/features.html">
-<meta property="og:image" content="https://switchproof.online/social-card.png">
+<meta property="og:image" content="https://switchproof.online/card-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SwitchProof: ISO 8583 testing for card switches">
+<meta property="og:image:alt" content="SwitchProof: test your card switch before your customers do">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-  {"@type": "ListItem", "position": 1, "name": "SwitchProof", "item": "https://switchproof.online/"},
-  {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://switchproof.online/features.html"}
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Features",
+     "item": "https://switchproof.online/features.html"
+    }
+   ]
+  }
  ]
 }
 </script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261225100332">
-<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
 </head>
-<body class="doc-page">
-
-<header class="doc-top"><div class="doc-top-in">
-  <a class="doc-brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg>SwitchProof</a>
-  <nav class="doc-nav" aria-label="SwitchProof">
-    <a href="features.html" aria-current="page">Features</a><a href="help.html">Help</a><a href="formats.html">Formats</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a><a href="./">Sign in</a>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp here"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html" aria-current="page">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
   </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
 </div></header>
-
-<main class="doc wide fx">
-  <section class="fx-hero">
-    <p class="fx-k">Features</p>
-    <h1>ISO 8583 testing for card switches</h1>
-    <p class="fx-lead">Load, UAT and functional tests for ATM and POS switches. SwitchProof sends real ISO&nbsp;8583 messages from a Windows PC inside your network, checks every answer against what you expect, and keeps the evidence for sign-off.</p>
-    <div class="fx-cta"><a class="fx-btn primary" href="./">Start free</a><a class="fx-btn" href="pricing.html">See pricing</a></div>
-  </section>
-
-  <section class="fx-row" id="load-testing">
-    <div class="fx-text">
-      <p class="fx-k">Load testing</p>
-      <h2>ISO 8583 load tests</h2>
-      <p>Send hundreds or thousands of transactions at the pace you set, and see how your switch keeps up.</p>
-      <ul>
-        <li>Messages per second, and the time half, 95% and 99% of answers took, not just an average</li>
-        <li>A ramp-up, and how many messages wait for their reply at once</li>
-        <li>Response codes and errors by kind: no connection, no reply, dropped, unreadable</li>
-        <li>Mixed traffic in one run: an ATM day, a POS day, or every money message reversed <span class="hp-plan">Team</span></li>
-        <li>Honest numbers: when SwitchProof itself can't keep your pace, it says so</li>
-      </ul>
-    </div>
-    <figure class="fx-fig"><a href="help-results.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-results.webp" width="1024" height="560" loading="lazy" alt="A load test result headed The switch kept up: 800 transactions at 40 a second, 95% within 54 ms, all answered, with the answer time and the answers a second over the run."></a><figcaption>A normal day of mixed traffic against the simulator. Test data.</figcaption></figure>
-  </section>
-
-  <section class="fx-row" id="atm-pos">
-    <div class="fx-text">
-      <p class="fx-k">ATM and POS</p>
-      <h2>A cash machine and a card terminal on screen</h2>
-      <p>Use them like the real ones. Every button sends a real message to your switch, and beside the machine you see what the switch saw.</p>
-      <ul>
-        <li>Withdrawal, balance, mini statement and transfer at the cash machine</li>
-        <li>Sale, refund and void at the terminal: tap, insert or swipe</li>
-        <li>Things that go wrong: no cash comes out, or the answer gets lost, and the money goes back to the account</li>
-        <li>A check that the cash given and the money off the account match</li>
-        <li>Any visit can be saved as a test case</li>
-      </ul>
-    </div>
-    <figure class="fx-fig"><a href="help-pos.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-pos.webp" width="1280" height="1040" loading="lazy" alt="The drawn card terminal after a sale of 72.50 USD: Approved on its screen, the receipt above it, and beside it the purchase as the switch saw it."></a><figcaption>A sale at the card terminal. Test data.</figcaption></figure>
-  </section>
-
-  <section class="fx-row" id="uat">
-    <div class="fx-text">
-      <p class="fx-k">UAT</p>
-      <h2>UAT test cases with printable evidence</h2>
-      <p>Write each scenario once, run it on any environment, and hand over evidence your bank can sign off.</p>
-      <ul>
-        <li>Chains of steps: purchase, settle, withdraw, reverse, transfer, balance</li>
-        <li>The answer you expect for each step: <code>00</code>, a list such as <code>05,51</code>, or any decline</li>
-        <li>Account roles, so the same cases run on UAT and production</li>
-        <li>A printable report, an evidence CSV, and your bank's own test-sheet columns</li>
-        <li>Money checks: what each transaction really did to the account <span class="hp-plan">Enterprise</span></li>
-      </ul>
-    </div>
-    <figure class="fx-fig"><a href="help-uat.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-uat.webp" width="1280" height="800" loading="lazy" alt="Test cases: nine of ten pass; the list at the left, and at the right the case that needs a look, with the answer each step expected and the one it got."></a><figcaption>Nine of ten pass, and the one that needs a look. Test data.</figcaption></figure>
-  </section>
-
-  <section class="fx-row" id="simulator">
-    <div class="fx-text">
-      <p class="fx-k">Simulator <span class="hp-plan">Team</span></p>
-      <h2>An ISO 8583 switch simulator</h2>
-      <p>SwitchProof answers as the switch or the issuer, so you can test an ATM, a POS or a switch's own link without the real host.</p>
-      <ul>
-        <li>Rules by message type, processing code, card range, account or amount</li>
-        <li>Any response code, a delay, or no reply at all to test timeouts</li>
-        <li>Balances kept per account: insufficient funds when they run out</li>
-        <li>Runs from the console or the command line</li>
-      </ul>
-    </div>
-    <figure class="fx-fig"><a href="help-sim.webp" target="_blank" rel="noopener" title="Open the full-size picture"><img src="help-sim.webp" width="1280" height="900" loading="lazy" alt="The simulator listening on a port with one rule, its log of withdrawals and answers, and the balances it keeps for each account."></a><figcaption>The simulator answering a load test. Test data.</figcaption></figure>
-  </section>
-
-  <section class="fx-more" id="more">
-    <h2>And everything around it</h2>
-    <div class="fx-grid">
-      <div class="fx-card" id="formats">
-        <h3>Any ISO 8583 message format</h3>
-        <p>ASCII or EBCDIC, packed or text numbers, binary or hex bitmaps, length headers. FLEXCUBE, ISO 1987, 1993 and 2003 built in, and your own checked against a real message. <a href="formats.html">Formats guide</a></p>
-      </div>
-      <div class="fx-card" id="security">
-        <h3>PIN blocks, MAC and EMV chip data</h3>
-        <p>Encrypted PIN blocks (ISO 0, 1, 3), MACs (X9.19, X9.9, triple-DES) and chip data in field 55, with test keys you can check by their check value.</p>
-      </div>
-      <div class="fx-card" id="cli">
-        <h3>Command line for CI</h3>
-        <p>Run UAT cases and load tests from a pipeline, with JUnit results and an exit code. Fail a build on errors, declines or slow answers.</p>
-      </div>
-      <div class="fx-card" id="standin">
-        <h3>Stand-in cutover rehearsal <span class="hp-plan">Enterprise</span></h3>
-        <p>Rehearse a core banking cutover: stand-in, the balance file, the queue release, and every transaction, account and GL reconciled.</p>
-      </div>
-      <div class="fx-card" id="switch-setup">
-        <h3>Switch setup for Oracle FLEXCUBE <span class="hp-plan">Enterprise</span></h3>
-        <p>See how the switch interface is set up for each processing code, plan a change through the transaction life cycle, and get a change pack to review.</p>
-      </div>
-      <div class="fx-card" id="data">
-        <h3>Your data stays in your network</h3>
-        <p>Messages go from SwitchProof on your PC straight to your switch. Switch addresses, accounts and evidence never reach this site.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="fx-faq" id="questions">
-    <h2>Questions</h2>
-    <details><summary>Does SwitchProof see our card data?</summary><p>No. SwitchProof for Windows sends the messages from your PC to your switch and keeps the results there. This website handles your account and plan only. Use test cards and test keys: SwitchProof is not an HSM.</p></details>
-    <details><summary>Which switches does it work with?</summary><p>Switches that speak ISO 8583 over TCP or TLS. Four formats are built in, including the Oracle FLEXCUBE switch interface; for another switch, describe its format in the console and check it against a message captured from it.</p></details>
-    <details><summary>What do we need to install?</summary><p>SwitchProof for Windows, on a PC that can reach your switch (bank network or VPN). It's about 38 MB with Java included, and needs no admin rights.</p></details>
-    <details><summary>Is there a free plan?</summary><p>Yes. The Free plan runs load tests of up to 200 messages and UAT runs of up to 10 cases, with no card needed. <a href="pricing.html">Pricing</a> lists Team and Enterprise.</p></details>
-    <details><summary>Can it run in our CI pipeline?</summary><p>Yes. <code>switchproof-cli</code> runs UAT cases and load tests, writes JUnit XML, and ends with an exit code your pipeline can act on. See the <a href="help.html#cli">command line help</a>.</p></details>
-  </section>
-
-  <section class="fx-end">
-    <h2>Try it on your switch</h2>
-    <p>Create a free account, install SwitchProof, and send your first message in minutes.</p>
-    <div class="fx-cta"><a class="fx-btn primary" href="./">Start free</a><a class="fx-btn" href="help.html">Read the guide</a></div>
-    <p class="fx-note">Oracle and FLEXCUBE are trademarks of Oracle Corporation. SwitchProof is not affiliated with Oracle.</p>
-  </section>
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><span aria-current="page">Features</span></li></ol></nav>
+<!-- /top -->
+<main id="main">
+<section class="hero plain"><div class="wrap">
+  <h1>Everything SwitchProof tests on a card switch</h1>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="pricing.html#plans">Compare the plans</a></p>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="row"><div>
+    <h2 id="send">A cash machine and a card terminal</h2>
+    <p>Every button sends a real message.</p>
+    <a class="more" href="help.html#send">How it works</a>
+  </div><figure class="shot"><a href="shot-pos.webp"><img src="shot-pos-s.webp" srcset="shot-pos-s.webp 700w, shot-pos.webp 1400w" sizes="(max-width: 860px) 92vw, 640px" width="1400" height="1093" alt="A drawn card terminal in SwitchProof after a sale of 72.50 USD by chip and PIN. The till and the account match." decoding="async"></a></figure></div>
+  <div class="row flip"><div>
+    <h2>UAT test cases</h2>
+    <p>Bring your spreadsheet. A reviewer signs the result.</p>
+    <a class="more" href="atm-pos-test-cases.html">45 ready-made test cases</a>
+  </div><figure class="shot"><a href="shot-evidence.webp"><img src="shot-evidence-s.webp" srcset="shot-evidence-s.webp 700w, shot-evidence.webp 1194w" sizes="(max-width: 860px) 92vw, 640px" width="1194" height="1202" alt="The evidence of a UAT run: 10 of 10 cases pass, compared with an earlier run, signed by a tester and a reviewer, not edited since the run." loading="lazy" decoding="async"></a></figure></div>
+  <div class="row"><div>
+    <h2>Load tests</h2>
+    <p>A normal day, payday, or until it gives in.</p>
+    <a class="more" href="iso-8583-load-testing.html">Load testing, with a calculator</a>
+  </div><figure class="shot"><a href="shot-load.webp"><img src="shot-load-s.webp" srcset="shot-load-s.webp 700w, shot-load.webp 1400w" sizes="(max-width: 860px) 92vw, 640px" width="1400" height="766" alt="Load test verdict: the switch kept up. 95 percent answered within 54 ms, all were answered, 40 a second held." loading="lazy" decoding="async"></a></figure></div>
+  <div class="row flip"><div>
+    <h2>Simulator <span class="plan">Team</span></h2>
+    <p>Plays the host, with the answers you choose.</p>
+    <a class="more" href="iso-8583-simulator.html">The simulator</a>
+  </div><figure class="shot"><a href="shot-simulator.webp"><img src="shot-simulator-s.webp" srcset="shot-simulator-s.webp 700w, shot-simulator.webp 1400w" sizes="(max-width: 860px) 92vw, 640px" width="1400" height="930" alt="The simulator running: one rule answers 61 for amounts over 5,000, and the log shows each message and its answer." loading="lazy" decoding="async"></a></figure></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+  <h2>Also built in</h2>
+  <div class="cards three">
+  <div class="card"><h3><a href="formats.html">Message formats</a></h3><p>ASCII or EBCDIC, packed or plain.</p></div>
+  <div class="card"><h3>PIN, MAC and chip data</h3><p>Made with your test keys.</p></div>
+  <div class="card"><h3>Own and foreign cards</h3><p>Yours abroad, theirs at your machine.</p></div>
+  <div class="card"><h3>Open transactions</h3><p>Settle or reverse what is left.</p></div>
+  <div class="card"><h3><a href="help.html#cli">Command line</a></h3><p>JUnit results for your pipeline.</p></div>
+  <div class="card"><h3>Your own transactions <span class="plan">Team</span></h3><p>Top-ups, bills, card activation.</p></div>
+  <div class="card"><h3><a href="help.html#money">Money checks</a> <span class="plan">Enterprise</span></h3><p>Holds and entries, from the database.</p></div>
+  <div class="card"><h3><a href="core-banking-cutover-testing.html">Cutover rehearsal</a> <span class="plan">Enterprise</span></h3><p>Stand-in, queue, reconciliation.</p></div>
+  <div class="card"><h3><a href="flexcube-switch-testing.html#setup">FLEXCUBE switch setup</a> <span class="plan">Enterprise</span></h3><p>See it, plan a change, take the scripts.</p></div>
+  </div>
+</div></section>
+<section class="ink end"><div class="wrap">
+  <h2>Try it on your own switch</h2>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="help.html">Read the guide</a></p>
+</div></section>
 </main>
-
-<footer class="doc-foot"><div class="doc-foot-in">
-  <span>SwitchProof is a product of <a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a>, Burnaby, British Columbia, Canada · <a href="mailto:support@switchproof.online">support@switchproof.online</a></span>
-  <a href="features.html">Features</a><a href="help.html">Help</a><a href="formats.html">Formats</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
 </div></footer>
+<!-- /foot -->
 </body>
 </html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- head: written by tools/site/frame.mjs -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEXCUBE ATM and POS switch interface testing · SwitchProof</title>
+<meta name="description" content="Test the Oracle FLEXCUBE switch interface over ISO 8583: holds, settlements, reversals, stand-in and upgrades, with accounting entries and balances checked.">
+<link rel="canonical" href="https://switchproof.online/flexcube-switch-testing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwitchProof">
+<meta property="og:title" content="FLEXCUBE ATM and POS switch interface testing · SwitchProof">
+<meta property="og:description" content="Test the Oracle FLEXCUBE switch interface over ISO 8583: holds, settlements, reversals, stand-in and upgrades, with accounting entries and balances checked.">
+<meta property="og:url" content="https://switchproof.online/flexcube-switch-testing.html">
+<meta property="og:image" content="https://switchproof.online/card-flexcube.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Test the Oracle FLEXCUBE switch interface">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Features",
+     "item": "https://switchproof.online/features.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "FLEXCUBE switch testing",
+     "item": "https://switchproof.online/flexcube-switch-testing.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
+</head>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp here"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html" aria-current="page">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
+  </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
+</div></header>
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><a href="features.html">Features</a></li><li><span aria-current="page">FLEXCUBE switch testing</span></li></ol></nav>
+<!-- /top -->
+<main id="main">
+<section class="hero plain"><div class="wrap">
+  <h1>Test the Oracle FLEXCUBE switch interface</h1>
+  <p class="lead">Act as the card switch. Check the answer, then the booking.</p>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="#messages">What should happen</a></p>
+  <p class="fine">Made by TrustRoute Technologies. Not an Oracle product.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="row tall" style="padding-top:0"><div>
+  <h2>Pre-integrated</h2>
+  <p>The message format is built in. Enter address and port, and press Check.</p>
+  <a class="more" href="help.html#target">Add your switch</a>
+</div><figure class="shot"><a href="shot-check.webp"><img src="shot-check-s.webp" width="636" height="1116" alt="The connection check: reached, not encrypted as set, signed on, card works, account found. Ready to test." decoding="async"></a></figure></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2 id="messages">What FLEXCUBE should do</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref stack2"><thead><tr><th scope="col">Transaction</th><th scope="col">Message</th><th scope="col">In FLEXCUBE</th></tr></thead><tbody>
+<tr><td><b>Cash withdrawal</b></td><td class="mono">0200, 010000</td><td class="q">Account debited, cash ledger credited</td></tr>
+<tr><td><b>Purchase</b></td><td class="mono">0100, 000000</td><td class="q">Amount blocked, nothing booked</td></tr>
+<tr><td><b>Settlement</b></td><td class="mono">0220</td><td class="q">Block released, final amount booked</td></tr>
+<tr><td><b>Refund, deposit</b></td><td class="mono">0200, 200000 and 210000</td><td class="q">Account credited</td></tr>
+<tr><td><b>Transfer</b></td><td class="mono">0200, 400020</td><td class="q">One account down, the other up</td></tr>
+<tr><td><b>Balance inquiry</b></td><td class="mono">0200, 310000</td><td class="q">Nothing booked, balances in field 54</td></tr>
+<tr><td><b>Mini statement</b></td><td class="mono">0200, 380000</td><td class="q">Nothing booked, last entries returned</td></tr>
+<tr><td><b>Reversal</b></td><td class="mono">0400</td><td class="q">Block released, or entries reversed, once</td></tr>
+<tr><td><b>Sign-on, echo</b></td><td class="mono">0800</td><td class="q">Line open</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="two" style="margin-top:0">
+<div><h2 class="big">Approved is not booked <span class="plan">Enterprise</span></h2><p>SwitchProof finds each RRN in the bank database: the hold, the entries, the balance.</p><a class="more" href="help.html#money">Money checks</a></div>
+<div><h2 class="big" id="setup">See how it is set up <span class="plan">Enterprise</span></h2><p>Every processing code as one life cycle. Plan a change, and take the scripts.</p><a class="more" href="help.html#setup">Switch setup</a></div>
+</div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>Questions</h2><div class="faq">
+<details><summary>Which FLEXCUBE versions does it work with?</summary><p>The format was checked against one real FLEXCUBE switch interface. Versions differ, so begin with a sign-on and a balance inquiry. The Free plan is enough for that.</p></details>
+<details><summary>Does SwitchProof change anything in FLEXCUBE?</summary><p>Only what the transactions book, as a card switch would. Money checks only read, and change scripts are run by your own team.</p></details>
+<details><summary>What about Temenos or Finacle?</summary><p>SwitchProof is configurable for the ISO&nbsp;8583 switch in front of them. The checks in the bank database are made for FLEXCUBE only.</p></details>
+</div>
+</div></section>
+<section class="ink end"><div class="wrap">
+  <h2>Start with a sign-on</h2>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="help.html">Read the guide</a></p>
+</div></section>
+</main>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
+</div></footer>
+<!-- /foot -->
+</body>
+</html>

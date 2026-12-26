@@ -1,44 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- head: written by tools/site/frame.mjs -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
 <title>Page not found · SwitchProof</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="/site.css?v=20261227011602">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261225100332">
-<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="/site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
 </head>
-<body class="doc-page">
-
-<header class="doc-top"><div class="doc-top-in">
-  <a class="doc-brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg>SwitchProof</a>
-  <nav class="doc-nav" aria-label="SwitchProof">
-    <a href="features.html">Features</a><a href="help.html">Help</a><a href="formats.html">Formats</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a><a href="./">Sign in</a>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="/" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="/features.html">All features</a></li>
+        <li><a href="/iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="/iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="/flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="/core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="/iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="/iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="/iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="/atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="/pricing.html">Pricing</a></li>
+    <li><a href="/help.html">Help</a></li>
+    <li class="only-narrow"><a href="/app.html">Sign in</a></li>
+    </ul>
   </nav>
+  <div class="top-end"><a class="signin" href="/app.html">Sign in</a><a class="keyb go sm" href="/app.html?create" data-start>Start free</a></div>
 </div></header>
-
-<main class="doc">
+<!-- /top -->
+<main id="main" class="doc">
   <h1>Page not found</h1>
-  <p class="doc-meta">There's no page at this address. It may have moved, or the link has a typo.</p>
+  <p class="doc-lead">There's no page at this address. It may have moved, or the link has a typo.</p>
   <ul>
-    <li><a href="./">Sign in to SwitchProof</a></li>
-    <li><a href="features.html">Features</a>: what SwitchProof tests on your card switch</li>
-    <li><a href="help.html">Help and guide</a>: every screen and setting, with examples</li>
-    <li><a href="formats.html">Message formats</a>: how SwitchProof reads your switch's ISO 8583</li>
-    <li><a href="pricing.html">Pricing</a>: Free, Team and Enterprise</li>
+    <li><a href="/">SwitchProof</a>: test your ATM and POS switch</li>
+    <li><a href="/app.html">Sign in</a> to the console</li>
+    <li><a href="/features.html">Features</a>: everything it tests</li>
+    <li><a href="/iso-8583-decoder.html">ISO 8583 message decoder</a>, <a href="/iso-8583-response-codes.html">response codes</a> and <a href="/iso-8583-fields.html">fields</a></li>
+    <li><a href="/help.html">Help and guide</a>: every screen and setting</li>
   </ul>
 </main>
-
-<footer class="doc-foot"><div class="doc-foot-in">
-  <span>SwitchProof is a product of <a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a>, Burnaby, British Columbia, Canada · <a href="mailto:support@switchproof.online">support@switchproof.online</a></span>
-  <a href="features.html">Features</a><a href="help.html">Help</a><a href="formats.html">Formats</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/features.html">Features</a></li><li><a href="/iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="/iso-8583-load-testing.html">Load testing</a></li><li><a href="/flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="/core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="/pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="/iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="/iso-8583-response-codes.html">Response codes</a></li><li><a href="/iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="/atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/help.html">Help and guide</a></li><li><a href="/formats.html">Message formats</a></li><li><a href="/help.html#cli">Command line</a></li><li><a href="/help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
 </div></footer>
+<!-- /foot -->
 </body>
 </html>

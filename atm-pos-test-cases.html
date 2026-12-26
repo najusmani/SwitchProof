@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- head: written by tools/site/frame.mjs -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATM and POS test cases for card switch UAT, with a free CSV</title>
+<meta name="description" content="45 test cases for an ATM and POS switch, with the response code to expect: withdrawals, purchases, reversals, timeouts, limits, PIN and cards. Free CSV.">
+<link rel="canonical" href="https://switchproof.online/atm-pos-test-cases.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SwitchProof">
+<meta property="og:title" content="ATM and POS test cases for card switch UAT, with a free CSV">
+<meta property="og:description" content="45 test cases for an ATM and POS switch, with the response code to expect: withdrawals, purchases, reversals, timeouts, limits, PIN and cards. Free CSV.">
+<meta property="og:url" content="https://switchproof.online/atm-pos-test-cases.html">
+<meta property="og:image" content="https://switchproof.online/card-cases.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ATM and POS test cases for card switch UAT">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Features",
+     "item": "https://switchproof.online/features.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ATM and POS test cases",
+     "item": "https://switchproof.online/atm-pos-test-cases.html"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "45 test cases for an ATM and POS switch",
+   "description": "45 test cases for an ATM and POS switch, with the response code to expect: withdrawals, purchases, reversals, timeouts, limits, PIN and cards. Free CSV.",
+   "url": "https://switchproof.online/atm-pos-test-cases.html",
+   "image": "https://switchproof.online/card-cases.png",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://switchproof.online/#org",
+    "@type": "Organization",
+    "name": "TrustRoute Technologies"
+   },
+   "publisher": {
+    "@id": "https://switchproof.online/#org",
+    "@type": "Organization",
+    "name": "TrustRoute Technologies"
+   },
+   "isPartOf": {
+    "@id": "https://switchproof.online/#site"
+   }
+  }
+ ]
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
+</head>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp here"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html" aria-current="page">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
+  </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
+</div></header>
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><a href="features.html">Features</a></li><li><span aria-current="page">ATM and POS test cases</span></li></ol></nav>
+<!-- /top -->
+<main id="main">
+<section class="hero plain"><div class="wrap">
+  <h1>45 test cases for an ATM and POS switch</h1>
+  <p class="lead">What to send, and the answer to expect.</p>
+  <p class="cta"><a class="keyb go" href="atm-pos-test-cases.csv" download>Download the CSV</a><a class="keyb" href="app.html?create" data-start>Start free</a></p>
+  <p class="fine">45 cases, 87 steps. Run ten at a time on the Free plan.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2 id="cases">The cases</h2>
+<!-- cases: written by tools/site/tables.mjs -->
+<table class="ref stack cases">
+<thead><tr><th scope="col">Case</th><th scope="col">What it tests</th><th scope="col">Steps, and the answer to expect</th><th scope="col">Then look for</th></tr></thead>
+<tbody>
+<tr class="sub-h"><th colspan="4" scope="colgroup">Cash machine</th></tr>
+<tr><th scope="row" id="tc-101">TC-101</th><td><b>Withdrawal</b></td><td><ol class="st"><li>Withdraw 50.00 <b class="ex ok">00</b></li></ol></td><td class="q">Approved. The account goes down by 50.00, plus any fee</td></tr>
+<tr><th scope="row" id="tc-102">TC-102</th><td><b>Balance before and after a withdrawal</b></td><td><ol class="st"><li>Balance <b class="ex ok">00</b></li><li>Withdraw 50.00 <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li></ol></td><td class="q">The second balance is lower by exactly 50.00, plus any fee</td></tr>
+<tr><th scope="row" id="tc-103">TC-103</th><td><b>Two withdrawals of the same amount</b></td><td><ol class="st"><li>Withdraw 20.00 <b class="ex ok">00</b></li><li>Withdraw 20.00 <b class="ex ok">00</b></li></ol></td><td class="q">Both are booked. The second is not taken for a repeat of the first</td></tr>
+<tr><th scope="row" id="tc-104">TC-104</th><td><b>More than the account holds</b></td><td><ol class="st"><li>Withdraw 50.00 from the empty account <b class="ex">51</b></li></ol></td><td class="q">Declined. No hold and no fee is left behind</td></tr>
+<tr><th scope="row" id="tc-105">TC-105</th><td><b>Over the limit for one withdrawal</b><br><span class="q">Needs: @SAVINGS holds more than 5,000.00. Change the amount to just above your own limit.</span></td><td><ol class="st"><li>Withdraw 5,000.00 <b class="ex">61</b></li></ol></td><td class="q">Declined for the limit, not for the balance</td></tr>
+<tr><th scope="row" id="tc-106">TC-106</th><td><b>Over the limit for the day</b><br><span class="q">Needs: A daily limit of 1,000.00, not used yet today. Change the amounts to fit yours.</span></td><td><ol class="st"><li>Withdraw 400.00 <b class="ex ok">00</b></li><li>Withdraw 400.00 <b class="ex ok">00</b></li><li>Withdraw 400.00 <b class="ex">61</b></li></ol></td><td class="q">The third is declined</td></tr>
+<tr><th scope="row" id="tc-107">TC-107</th><td><b>Too many withdrawals in a day</b><br><span class="q">Needs: At most three withdrawals a day, none used yet.</span></td><td><ol class="st"><li>Withdraw 10.00 <b class="ex ok">00</b></li><li>Withdraw 10.00 <b class="ex ok">00</b></li><li>Withdraw 10.00 <b class="ex ok">00</b></li><li>Withdraw 10.00 <b class="ex">65</b></li></ol></td><td class="q">The fourth is declined for the count, not the amount</td></tr>
+<tr><th scope="row" id="tc-108">TC-108</th><td><b>Declined, then a smaller amount</b><br><span class="q">Needs: The limit of TC-105.</span></td><td><ol class="st"><li>Withdraw 5,000.00 <b class="ex">61</b></li><li>Withdraw 50.00 <b class="ex ok">00</b></li></ol></td><td class="q">The first try neither uses up the limit nor blocks the card</td></tr>
+<tr><th scope="row" id="tc-109">TC-109</th><td><b>Mini statement after a withdrawal</b></td><td><ol class="st"><li>Withdraw 30.00 <b class="ex ok">00</b></li><li>Mini statement <b class="ex ok">00</b></li></ol></td><td class="q">The withdrawal is on it, once</td></tr>
+<tr class="sub-h"><th colspan="4" scope="colgroup">Reversals</th></tr>
+<tr><th scope="row" id="tc-110">TC-110</th><td><b>Withdrawal reversed in full</b></td><td><ol class="st"><li>Withdraw 50.00 <b class="ex ok">00</b></li><li>Reverse it <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li></ol></td><td class="q">The balance is where it was, and the fee came back too</td></tr>
+<tr><th scope="row" id="tc-111">TC-111</th><td><b>A reversal frees the daily limit</b><br><span class="q">Needs: A daily limit of 1,000.00, not used yet today.</span></td><td><ol class="st"><li>Withdraw 900.00 <b class="ex ok">00</b></li><li>Reverse it <b class="ex ok">00</b></li><li>Withdraw 900.00 <b class="ex ok">00</b></li></ol></td><td class="q">The second 900.00 goes through</td></tr>
+<tr><th scope="row" id="tc-112">TC-112</th><td><b>Only the second of two is reversed</b></td><td><ol class="st"><li>Withdraw 20.00 <b class="ex ok">00</b></li><li>Withdraw 30.00 <b class="ex ok">00</b></li><li>Reverse it <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li></ol></td><td class="q">20.00 stays off the account, 30.00 comes back</td></tr>
+<tr><th scope="row" id="tc-113">TC-113</th><td><b>Transfer reversed</b></td><td><ol class="st"><li>Transfer 9.00 to the current account <b class="ex ok">00</b></li><li>Reverse it <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li><li>Balance of the current account <b class="ex ok">00</b></li></ol></td><td class="q">Both accounts are where they were</td></tr>
+<tr><th scope="row" id="tc-114">TC-114</th><td><b>Cash deposit reversed</b></td><td><ol class="st"><li>Deposit 80.00 <b class="ex ok">00</b></li><li>Reverse it <b class="ex ok">00</b></li></ol></td><td class="q">The credit is taken off again</td></tr>
+<tr class="sub-h"><th colspan="4" scope="colgroup">Card terminal</th></tr>
+<tr><th scope="row" id="tc-115">TC-115</th><td><b>Purchase, then settlement</b></td><td><ol class="st"><li>Buy for 25.00 <b class="ex ok">00</b></li><li>Settle 25.00 <b class="ex ok">00</b></li></ol></td><td class="q">25.00 is booked once, and the hold is gone</td></tr>
+<tr><th scope="row" id="tc-116">TC-116</th><td><b>A purchase lowers what is available</b></td><td><ol class="st"><li>Balance <b class="ex ok">00</b></li><li>Buy for 40.00 <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li><li>Settle 40.00 <b class="ex ok">00</b></li></ol></td><td class="q">After the purchase the available balance is 40.00 lower and the ledger balance is the same</td></tr>
+<tr><th scope="row" id="tc-117">TC-117</th><td><b>Settled for less</b></td><td><ol class="st"><li>Buy for 100.00 <b class="ex ok">00</b></li><li>Settle 60.00 <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li></ol></td><td class="q">60.00 is booked, and the other 40.00 is free again</td></tr>
+<tr><th scope="row" id="tc-118">TC-118</th><td><b>Settled for more</b><br><span class="q">Needs: Your rules allow 15% above the amount that was held.</span></td><td><ol class="st"><li>Buy for 50.00 <b class="ex ok">00</b></li><li>Settle 57.50 <b class="ex ok">00</b></li></ol></td><td class="q">57.50 is booked, and no hold is left</td></tr>
+<tr><th scope="row" id="tc-119">TC-119</th><td><b>Purchase voided</b></td><td><ol class="st"><li>Buy for 35.00 <b class="ex ok">00</b></li><li>Reverse it <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li></ol></td><td class="q">The hold is released, and nothing is booked</td></tr>
+<tr><th scope="row" id="tc-120">TC-120</th><td><b>Purchase for more than the balance</b></td><td><ol class="st"><li>Buy for 75.00 from the empty account <b class="ex">51</b></li></ol></td><td class="q">Declined, and no hold is left behind</td></tr>
+<tr><th scope="row" id="tc-121">TC-121</th><td><b>Purchase with cashback</b></td><td><ol class="st"><li>Buy with cashback for 60.00 <b class="ex ok">00</b></li></ol></td><td class="q">The goods and the cash leave the account in one booking</td></tr>
+<tr><th scope="row" id="tc-122">TC-122</th><td><b>Refund</b></td><td><ol class="st"><li>Refund 25.00 <b class="ex ok">00</b></li></ol></td><td class="q">25.00 is credited, and marked as a refund on the statement</td></tr>
+<tr><th scope="row" id="tc-123">TC-123</th><td><b>Bought, settled, refunded</b></td><td><ol class="st"><li>Balance <b class="ex ok">00</b></li><li>Buy for 45.00 <b class="ex ok">00</b></li><li>Settle 45.00 <b class="ex ok">00</b></li><li>Refund 45.00 <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li></ol></td><td class="q">The account is where it started</td></tr>
+<tr><th scope="row" id="tc-124">TC-124</th><td><b>Cash advance at a terminal</b></td><td><ol class="st"><li>Cash advance of 100.00 <b class="ex ok">00</b></li></ol></td><td class="q">Approved, with the fee for a cash advance</td></tr>
+<tr><th scope="row" id="tc-125">TC-125</th><td><b>Offline purchase, sent later</b></td><td><ol class="st"><li>Offline purchase of 15.00 <b class="ex ok">00</b></li></ol></td><td class="q">The advice is accepted and booked</td></tr>
+<tr><th scope="row" id="tc-126">TC-126</th><td><b>Offline purchase on an empty account</b></td><td><ol class="st"><li>Offline purchase of 15.00 from the empty account <b class="ex ok">00</b></li></ol></td><td class="q">Accepted all the same. The account may go below zero</td></tr>
+<tr class="sub-h"><th colspan="4" scope="colgroup">Balances and transfers</th></tr>
+<tr><th scope="row" id="tc-127">TC-127</th><td><b>Balance inquiry</b></td><td><ol class="st"><li>Balance <b class="ex ok">00</b></li></ol></td><td class="q">Field 54 has both the ledger and the available balance, in the right currency</td></tr>
+<tr><th scope="row" id="tc-128">TC-128</th><td><b>Transfer between two accounts</b></td><td><ol class="st"><li>Transfer 100.00 to the current account <b class="ex ok">00</b></li><li>Balance <b class="ex ok">00</b></li><li>Balance of the current account <b class="ex ok">00</b></li></ol></td><td class="q">One goes down by 100.00 and the other goes up by it</td></tr>
+<tr><th scope="row" id="tc-129">TC-129</th><td><b>Transfer for more than the balance</b></td><td><ol class="st"><li>Transfer 50.00 from the empty account to the current account <b class="ex">51</b></li></ol></td><td class="q">Declined, and nothing arrives at the other account</td></tr>
+<tr><th scope="row" id="tc-130">TC-130</th><td><b>Transfer to a closed account</b></td><td><ol class="st"><li>Transfer 10.00 to the closed account <b class="ex">any decline</b></li><li>Balance <b class="ex ok">00</b></li></ol></td><td class="q">Declined, and nothing leaves the first account</td></tr>
+<tr><th scope="row" id="tc-131">TC-131</th><td><b>Cash deposit</b></td><td><ol class="st"><li>Deposit 200.00 <b class="ex ok">00</b></li></ol></td><td class="q">200.00 is credited</td></tr>
+<tr class="sub-h"><th colspan="4" scope="colgroup">Accounts</th></tr>
+<tr><th scope="row" id="tc-132">TC-132</th><td><b>Withdrawal from an account with debits blocked</b></td><td><ol class="st"><li>Withdraw 20.00 from the blocked account <b class="ex">any decline</b></li></ol></td><td class="q">Declined for the block. 57, 62 or 05 are usual</td></tr>
+<tr><th scope="row" id="tc-133">TC-133</th><td><b>Deposit to an account with debits blocked</b></td><td><ol class="st"><li>Deposit 20.00 to the blocked account <b class="ex ok">00</b></li></ol></td><td class="q">Accepted</td></tr>
+<tr><th scope="row" id="tc-134">TC-134</th><td><b>Withdrawal from a dormant account</b></td><td><ol class="st"><li>Withdraw 20.00 from the dormant account <b class="ex">any decline</b></li></ol></td><td class="q">Declined, or allowed if that is your rule</td></tr>
+<tr><th scope="row" id="tc-135">TC-135</th><td><b>Withdrawal from a closed account</b></td><td><ol class="st"><li>Withdraw 20.00 from the closed account <b class="ex">any decline</b></li></ol></td><td class="q">Declined</td></tr>
+<tr><th scope="row" id="tc-136">TC-136</th><td><b>Withdrawal from an account that doesn't exist</b></td><td><ol class="st"><li>Withdraw 20.00 from an unknown account <b class="ex">any decline</b></li></ol></td><td class="q">Declined. 14, 52 or 53 are usual</td></tr>
+<tr class="sub-h"><th colspan="4" scope="colgroup">Cards</th></tr>
+<tr><th scope="row" id="tc-137">TC-137</th><td><b>Expired card</b><br><span class="q">Needs: A test card past its expiry date.</span></td><td><ol class="st"><li>Withdraw 20.00 <b class="ex">54 or 33</b></li></ol></td><td class="q">Declined. With 33 the machine keeps the card</td></tr>
+<tr><th scope="row" id="tc-138">TC-138</th><td><b>Lost or stolen card</b><br><span class="q">Needs: A test card reported lost or stolen.</span></td><td><ol class="st"><li>Withdraw 20.00 <b class="ex">41, 43 or 04</b></li></ol></td><td class="q">Declined, and the machine keeps the card</td></tr>
+<tr><th scope="row" id="tc-139">TC-139</th><td><b>Card not active yet, or blocked</b><br><span class="q">Needs: A test card that is blocked or was never activated.</span></td><td><ol class="st"><li>Withdraw 20.00 <b class="ex">05, 57 or 62</b></li></ol></td><td class="q">Declined</td></tr>
+<tr><th scope="row" id="tc-140">TC-140</th><td><b>Card number that was never issued</b><br><span class="q">Needs: A number of your own card range that no card has.</span></td><td><ol class="st"><li>Withdraw 20.00 <b class="ex">14 or 56</b></li></ol></td><td class="q">Declined</td></tr>
+<tr><th scope="row" id="tc-141">TC-141</th><td><b>Your card at another bank's machine</b><br><span class="q">Needs: The other bank is set up at the switch.</span></td><td><ol class="st"><li>Withdraw 50.00 at another bank's machine <b class="ex ok">00</b></li></ol></td><td class="q">Approved, with the fee for a foreign machine</td></tr>
+<tr class="sub-h"><th colspan="4" scope="colgroup">Currencies</th></tr>
+<tr><th scope="row" id="tc-142">TC-142</th><td><b>Withdrawal in a foreign currency</b><br><span class="q">Needs: The card may be used abroad. Pick a currency that is not the account's.</span></td><td><ol class="st"><li>Withdraw 40.00 EUR <b class="ex ok">00</b></li></ol></td><td class="q">Converted at the rate of the day. The statement shows both amounts</td></tr>
+<tr><th scope="row" id="tc-143">TC-143</th><td><b>Currencies with three decimals, and with none</b><br><span class="q">Needs: Rates for KWD and JPY are set up.</span></td><td><ol class="st"><li>Buy for 1.250 KWD <b class="ex ok">00</b></li><li>Reverse it <b class="ex ok">00</b></li><li>Buy for 1,000 JPY <b class="ex ok">00</b></li><li>Reverse it <b class="ex ok">00</b></li></ol></td><td class="q">1.250 KWD and 1,000 JPY arrive as they were sent</td></tr>
+<tr class="sub-h"><th colspan="4" scope="colgroup">Network</th></tr>
+<tr><th scope="row" id="tc-144">TC-144</th><td><b>Sign-on</b></td><td><ol class="st"><li>Sign on <b class="ex ok">00</b></li></ol></td><td class="q">Accepted</td></tr>
+<tr><th scope="row" id="tc-145">TC-145</th><td><b>Sign off, sign on, carry on</b><br><span class="q">Needs: Nobody else is using this line.</span></td><td><ol class="st"><li>Sign off <b class="ex ok">00</b></li><li>Sign on <b class="ex ok">00</b></li><li>Withdraw 10.00 <b class="ex ok">00</b></li></ol></td><td class="q">Business as usual after the second sign-on</td></tr>
+</tbody></table>
+<!-- /cases -->
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2 id="accounts">Accounts to prepare</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref stack2"><thead><tr><th scope="col">In the file</th><th scope="col">Which account</th></tr></thead><tbody>
+<tr><td><code>@SAVINGS</code></td><td class="q">Everyday, with money</td></tr>
+<tr><td><code>@CURRENT</code></td><td class="q">Another one of the same customer</td></tr>
+<tr><td><code>@EMPTY</code></td><td class="q">Next to no money, no overdraft</td></tr>
+<tr><td><code>@FROZEN</code></td><td class="q">Money on it, and a debit block</td></tr>
+<tr><td><code>@DORMANT</code></td><td class="q">Dormant</td></tr>
+<tr><td><code>@CLOSED</code></td><td class="q">Closed</td></tr>
+<tr><td><code>@NOBODY</code></td><td class="q">A number that was never opened</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2 id="by-hand">What no file can test</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref stack2"><thead><tr><th scope="col">Make it happen</th><th scope="col">Then</th></tr></thead><tbody>
+<tr><td><b>The answer gets lost</b></td><td class="q">A reversal goes out, and the account is where it began</td></tr>
+<tr><td><b>Only part of the cash comes out</b></td><td class="q">The account is charged what was paid</td></tr>
+<tr><td><b>The reversal gets no answer</b></td><td class="q">It is repeated, and booked once</td></tr>
+<tr><td><b>The answer comes too late</b></td><td class="q">The approval is reversed</td></tr>
+<tr><td><b>A wrong PIN, three times</b></td><td class="q">55, 55, then 75 or 38</td></tr>
+<tr><td><b>The core is away</b></td><td class="q"><a href="core-banking-cutover-testing.html">Stand-in</a> approves within its limits</td></tr>
+<tr><td><b>Midnight</b></td><td class="q">Each withdrawal belongs to one business date</td></tr>
+<tr><td><b>A restart under <a href="iso-8583-load-testing.html">load</a></b></td><td class="q">Every transaction is accounted for</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="ink end"><div class="wrap">
+  <h2>Run them, and keep the evidence</h2>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="help.html">Read the guide</a></p>
+</div></section>
+</main>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
+</div></footer>
+<!-- /foot -->
+</body>
+</html>

@@ -1,115 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- head: written by tools/site/frame.mjs -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISO 8583 message formats: EBCDIC, BCD, bitmaps · SwitchProof</title>
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Describe your switch&#x27;s ISO 8583 format in SwitchProof: field kinds, packed numbers, EBCDIC, bitmaps and length headers, checked against a real message.">
+<meta name="description" content="How to set SwitchProof to your switch's ISO 8583 dialect: length header, ASCII or EBCDIC, packed digits, bitmaps and field lengths, checked on a real message.">
 <link rel="canonical" href="https://switchproof.online/formats.html">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="SwitchProof">
 <meta property="og:title" content="ISO 8583 message formats: EBCDIC, BCD, bitmaps · SwitchProof">
-<meta property="og:description" content="Describe your switch&#x27;s ISO 8583 format in SwitchProof: field kinds, packed numbers, EBCDIC, bitmaps and length headers, checked against a real message.">
+<meta property="og:description" content="How to set SwitchProof to your switch's ISO 8583 dialect: length header, ASCII or EBCDIC, packed digits, bitmaps and field lengths, checked on a real message.">
 <meta property="og:url" content="https://switchproof.online/formats.html">
-<meta property="og:image" content="https://switchproof.online/social-card.png">
+<meta property="og:image" content="https://switchproof.online/card-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SwitchProof: ISO 8583 testing for card switches">
+<meta property="og:image:alt" content="SwitchProof: test your card switch before your customers do">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
+ "@graph": [
   {
-   "@type": "ListItem",
-   "position": 1,
-   "name": "SwitchProof",
-   "item": "https://switchproof.online/"
-  },
-  {
-   "@type": "ListItem",
-   "position": 2,
-   "name": "Message formats",
-   "item": "https://switchproof.online/formats.html"
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Help and guide",
+     "item": "https://switchproof.online/help.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Message formats",
+     "item": "https://switchproof.online/formats.html"
+    }
+   ]
   }
  ]
 }
 </script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261225100332">
-<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
 </head>
-<body class="doc-page">
-
-<header class="doc-top"><div class="doc-top-in">
-  <a class="doc-brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg>SwitchProof</a>
-  <nav class="doc-nav" aria-label="SwitchProof">
-    <a href="features.html">Features</a><a href="help.html">Help</a><a href="formats.html" aria-current="page">Formats</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a><a href="./">Sign in</a>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
   </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
 </div></header>
-
-<main class="doc">
-  <h1>Message formats</h1>
-  <p class="doc-meta">How SwitchProof writes and reads your switch's messages</p>
-
-  <p class="doc-lead">Every switch speaks ISO 8583, but each writes it its own way: plain text or packed digits, ASCII or EBCDIC, a two-byte or four-digit length in front. A <b>message format</b> tells SwitchProof how your switch does it. Get it right once, and every test uses it.</p>
-
-  <div class="doc-box">
-    <p><b>Start with a real message.</b> Ask for one request from your switch's trace or log, as hex. With it you can check a format before anything is sent: SwitchProof reads it field by field and shows where it stops.</p>
-  </div>
-
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><a href="help.html">Help and guide</a></li><li><span aria-current="page">Message formats</span></li></ol></nav>
+<!-- /top -->
+<main id="main" class="doc">
+  <h1>ISO 8583 message formats</h1>
+  <p class="doc-meta">Tell SwitchProof how your switch writes its messages</p>
+  <h2 id="same">The same card number, four ways</h2>
+  <p>4000 0012 3456 7899, with its length in front:</p>
+  <div class="scroller"><table class="doc-tbl">
+    <thead><tr><th>Written as</th><th>Bytes</th></tr></thead>
+    <tbody>
+      <tr><td>ASCII text</td><td><code>31 36 34 30 30 30 30 30 31 32 33 34 35 36 37 38 39 39</code></td></tr>
+      <tr><td>EBCDIC text</td><td><code>F1 F6 F4 F0 F0 F0 F0 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 F9</code></td></tr>
+      <tr><td>Packed digits (BCD)</td><td><code>16 40 00 00 12 34 56 78 99</code></td></tr>
+      <tr><td>Packed, length in binary</td><td><code>10 40 00 00 12 34 56 78 99</code></td></tr>
+    </tbody>
+  </table></div>
   <h2 id="built-in">The built-in formats</h2>
   <table class="doc-tbl">
     <thead><tr><th>Format</th><th>For</th></tr></thead>
     <tbody>
-      <tr><td>FLEXCUBE</td><td>The Oracle FLEXCUBE ATM/POS switch interface (ISO 8583:1987). Checked byte for byte against the FLEXCUBE switch and used on bank UAT.</td></tr>
-      <tr><td>ISO 1987</td><td>The 1987 standard dictionary. Every field that is set is sent.</td></tr>
-      <tr><td>ISO 1993</td><td>The 1993 standard: message types 1xxx, function codes, 3-digit action codes.</td></tr>
-      <tr><td>ISO 2003</td><td>Message types 2xxx on the 1993 field layout.</td></tr>
+      <tr><td>FLEXCUBE</td><td>The Oracle FLEXCUBE switch interface, checked against a real one</td></tr>
+      <tr><td>ISO 1987</td><td>The 1987 standard</td></tr>
+      <tr><td>ISO 1993</td><td>Message types 1xxx, 3-digit action codes</td></tr>
+      <tr><td>ISO 2003</td><td>Message types 2xxx, fields as in 1993</td></tr>
     </tbody>
   </table>
-  <p>All four write plain text with a binary bitmap. If your switch does too and its fields match, pick one for your switch and you're done.</p>
+  <p>All four write ASCII text with a binary bitmap.</p>
 
-  <h2 id="steps">Making your own format</h2>
-  <p>In the console, open <b>Switches</b>, then <b>New format</b> under the message format.</p>
+  <h2 id="steps">Making your own format <span class="plan">Team</span></h2>
   <ol>
-    <li><b>Start from</b> the built-in format closest to your switch, and give it a name.</li>
-    <li><b>How your switch writes messages</b>: the settings below. Leave a setting alone if you're not sure.</li>
-    <li><b>Check with a message from your switch</b>: paste the hex. Each field shows what it reads as. Where reading stops, the field is marked with the reason and other formats to try. Change formats until every field reads, then <b>Save format</b>.</li>
+    <li>Get one request from your switch's log, as hex.</li>
+    <li>In the console, open <b>Switches</b>, then <b>New format</b> under the message format.</li>
+    <li><b>Start from</b> the built-in format closest to your switch.</li>
+    <li>Paste the hex under <b>Check with a message from your switch</b>.</li>
+    <li>Change the settings below until every field reads, then <b>Save format</b>.</li>
   </ol>
-  <p><b>See what SwitchProof sends</b> shows a sample balance inquiry in your format, part by part, to hold against your switch's specification. Nothing is sent to a switch from this dialog. Saving your own formats is part of the Team plan.</p>
+  <p><b>See what SwitchProof sends</b> shows a sample message in your format. Nothing is sent from this dialog.</p>
 
   <h2 id="wire">How your switch writes messages</h2>
   <table class="doc-tbl">
     <thead><tr><th>Setting</th><th>Choices</th><th>What it means</th></tr></thead>
     <tbody>
-      <tr><td>Text</td><td>ASCII, EBCDIC</td><td>The character set of text fields. EBCDIC is used by mainframe hosts; code pages cp037 (default), cp500 and cp1047 are under More settings.</td></tr>
-      <tr><td>Numbers</td><td>Text, Packed</td><td>Numeric fields as one character per digit, or two digits per byte (BCD). <code>12345</code> packed is <code>01 23 45</code>.</td></tr>
-      <tr><td>Field lengths</td><td>Text, Packed, Binary</td><td>The length in front of a variable field. A card number of 16 digits: text <code>3136</code>, packed <code>16</code>, binary <code>10</code>.</td></tr>
-      <tr><td>Bitmap</td><td>Binary, Hex</td><td>8 bytes for each half of the bitmap, or 16 hex characters.</td></tr>
-      <tr><td>Message length</td><td>2 bytes, 4 digits, Packed, 4 bytes</td><td>The length sent in front of every message. Most switches use 2 bytes.</td></tr>
-      <tr><td>Header</td><td>hex, or <code>text:</code> and characters</td><td>Bytes your switch expects before the message type, such as a TPDU <code>6000030000</code>, or <code>text:ISO016000010</code>.</td></tr>
+      <tr><td>Text</td><td>ASCII, EBCDIC</td><td>EBCDIC is for mainframes. Code page cp037, or cp500 and cp1047 under More settings.</td></tr>
+      <tr><td>Numbers</td><td>Text, Packed</td><td>One digit a byte, or two (BCD). <code>12345</code> packed is <code>01 23 45</code>.</td></tr>
+      <tr><td>Field lengths</td><td>Text, Packed, Binary</td><td>16 as text is <code>3136</code>, packed <code>16</code>, binary <code>10</code>.</td></tr>
+      <tr><td>Bitmap</td><td>Binary, Hex</td><td>8 bytes for each half, or 16 hex characters.</td></tr>
+      <tr><td>Message length</td><td>2 bytes, 4 digits, Packed, 4 bytes</td><td>In front of every message. Usually 2 bytes.</td></tr>
+      <tr><td>Header</td><td>hex, or <code>text:</code> and characters</td><td>Before the message type, such as a TPDU <code>6000030000</code>, or <code>text:ISO016000010</code>.</td></tr>
     </tbody>
   </table>
   <h3>More settings</h3>
   <table class="doc-tbl">
     <tbody>
-      <tr><td>Message type</td><td>4 characters, or packed into 2 bytes.</td></tr>
-      <tr><td>Odd packed digits</td><td>An odd number of digits gets a leading 0 (most switches) or a trailing F. Track data always gets a trailing F.</td></tr>
-      <tr><td>Reply header to skip</td><td>Bytes in front of the reply's message type that SwitchProof ignores.</td></tr>
-      <tr><td>Trailer</td><td>Hex sent after the message, such as <code>03</code>.</td></tr>
-      <tr><td>Length counts itself</td><td>The message length includes its own bytes.</td></tr>
+      <tr><th scope="row">Message type</th><td>4 characters, or 2 packed bytes.</td></tr>
+      <tr><th scope="row">Odd packed digits</th><td>A leading 0, or a trailing F. Track data always gets an F.</td></tr>
+      <tr><th scope="row">Reply header to skip</th><td>Bytes in front of the reply that SwitchProof ignores.</td></tr>
+      <tr><th scope="row">Trailer</th><td>Hex sent after the message, such as <code>03</code>.</td></tr>
+      <tr><th scope="row">Length counts itself</th><td>The message length includes its own bytes.</td></tr>
     </tbody>
   </table>
 
   <h2 id="fields">Field formats</h2>
-  <p>A field's format is its kind and its length, such as <code>LL:19</code>. In the check table you can type a new one over any field.</p>
+  <p>Kind, then length: <code>LL:19</code>. What each field holds is in the <a href="iso-8583-fields.html">list of all 128 fields</a>.</p>
   <table class="doc-tbl">
     <thead><tr><th>Kind</th><th>Is</th><th>Example</th></tr></thead>
     <tbody>
@@ -123,21 +168,23 @@
       <tr><td><code>LLB</code> <code>LLLB</code></td><td>Variable binary, length in bytes</td><td>F55 <code>LLLB:255</code></td></tr>
     </tbody>
   </table>
-  <p>One field can differ from the rest of the format: <code>N:12:text</code> keeps an amount as text in a format that packs numbers, <code>N:12:bcd</code> packs it in one that doesn't, and <code>:left</code> or <code>:right</code> sets where an odd number of packed digits is padded.</p>
-  <p>Chip data (F55) is shown as its EMV tags when the message is checked.</p>
+  <p>One field can differ from the rest: <code>N:12:text</code> is never packed, <code>N:12:bcd</code> always is. <code>:left</code> or <code>:right</code> says where an odd digit is padded.</p>
 
   <h2 id="reading">When a message doesn't read</h2>
-  <ul>
-    <li><b>A text field shows odd characters</b> (marked amber): it is probably packed or binary on your switch. Try <code>LLN</code> for digits, <code>LLZ</code> for track data.</li>
-    <li><b>"Length is not a number"</b> on a field: the field before it is usually a different size, so reading started in the wrong place. Try the formats offered for both.</li>
-    <li><b>"Cut short"</b>: a field is longer in the format than in the message, or the numbers aren't packed the same way.</li>
-    <li><b>Bytes left after the last field</b>: a field is shorter in the format than on your switch.</li>
-    <li><b>The bitmap lists fields the format doesn't know</b>: add them with a kind and length.</li>
-  </ul>
-  <p>Fix the first marked field first: the ones after it are read from wherever it ended.</p>
+  <p>Fix the first marked field first. The ones after it are read from wherever it ended.</p>
+  <table class="doc-tbl">
+    <thead><tr><th>You see</th><th>Try</th></tr></thead>
+    <tbody>
+      <tr><td>Odd characters in a text field</td><td><code>LLN</code> for digits, <code>LLZ</code> for track data</td></tr>
+      <tr><td>"Length is not a number"</td><td>Another size for the field before it</td></tr>
+      <tr><td>"Cut short"</td><td>A shorter field, or numbers packed the other way</td></tr>
+      <tr><td>Bytes left after the last field</td><td>A longer field</td></tr>
+      <tr><td>Fields the format doesn't know</td><td>Add them, with a kind and length</td></tr>
+    </tbody>
+  </table>
 
   <h2 id="file">Formats as files</h2>
-  <p>Each format you save is a file in the <code>profiles</code> folder of SwitchProof's data folder (<code>%USERPROFILE%\SwitchProof\profiles</code>), so it can be copied to another PC. A file with a mistake is named under the format list with what is wrong.</p>
+  <p>Each format is a file in <code>%USERPROFILE%\SwitchProof\profiles</code>. Copy it to share it.</p>
   <pre class="doc-code">{
   "id": "bank-x",
   "name": "Bank X switch",
@@ -150,15 +197,28 @@
   "replyMayChange": [37],
   "procCodes": { "REFUND": "200000" }
 }</pre>
-  <p><code>messages</code> limits a message type to the fields listed; without it, every field that is set is sent. <code>approved</code> lists the response codes that mean approved, and <code>partial</code> those that approve part of the amount (10 unless you say otherwise; 002 in 1993 and 2003). SwitchProof checks that a reply repeats its request's trace number (11) and RRN (37), and an approval also the amount (4) and currency (49): <code>replyMayChange</code> lists the ones your switch fills with a value of its own. <code>procCodes</code> sets your switch's processing code for a transaction type.</p>
-
-  <h2>Help</h2>
-  <p>Stuck on a format? Send the hex of one message, with card numbers replaced, to <a href="mailto:support@switchproof.online">support@switchproof.online</a>.</p>
+  <table class="doc-tbl">
+    <tbody>
+      <tr><th scope="row"><code>messages</code></th><td>Only these fields are sent for a message type. Without it, every field that is set.</td></tr>
+      <tr><th scope="row"><code>approved</code></th><td>The codes that mean approved</td></tr>
+      <tr><th scope="row"><code>partial</code></th><td>Approved for part of the amount: 10, or 002 in 1993 and 2003</td></tr>
+      <tr><th scope="row"><code>replyMayChange</code></th><td>A reply has to repeat fields 11 and 37, and an approval 4 and 49 too. List those your switch fills itself.</td></tr>
+      <tr><th scope="row"><code>procCodes</code></th><td>Your switch's processing code for a transaction type</td></tr>
+    </tbody>
+  </table>
+  <p>Stuck? Send the hex of one message, with card numbers replaced, to <a href="mailto:support@switchproof.online">support@switchproof.online</a>.</p>
 </main>
-
-<footer class="doc-foot"><div class="doc-foot-in">
-  <span>SwitchProof is a product of <a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a>, Burnaby, British Columbia, Canada · <a href="mailto:support@switchproof.online">support@switchproof.online</a></span>
-  <a href="features.html">Features</a><a href="help.html">Help</a><a href="formats.html">Formats</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
 </div></footer>
+<!-- /foot -->
 </body>
 </html>

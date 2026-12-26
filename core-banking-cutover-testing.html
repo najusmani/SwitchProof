@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- head: written by tools/site/frame.mjs -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core banking cutover: rehearse card stand-in · SwitchProof</title>
+<meta name="description" content="Rehearse the card side of a core banking cutover: stand-in approvals, the balance file, releasing the queue, and every transaction and account reconciled.">
+<link rel="canonical" href="https://switchproof.online/core-banking-cutover-testing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwitchProof">
+<meta property="og:title" content="Core banking cutover: rehearse card stand-in · SwitchProof">
+<meta property="og:description" content="Rehearse the card side of a core banking cutover: stand-in approvals, the balance file, releasing the queue, and every transaction and account reconciled.">
+<meta property="og:url" content="https://switchproof.online/core-banking-cutover-testing.html">
+<meta property="og:image" content="https://switchproof.online/card-cutover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rehearse the card side of a core banking cutover">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Features",
+     "item": "https://switchproof.online/features.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Core cutover rehearsal",
+     "item": "https://switchproof.online/core-banking-cutover-testing.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
+</head>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp here"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html" aria-current="page">Core cutover</a></li>
+      </ul></li>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
+  </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
+</div></header>
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><a href="features.html">Features</a></li><li><span aria-current="page">Core cutover rehearsal</span></li></ol></nav>
+<!-- /top -->
+<main id="main">
+<section class="hero plain"><div class="wrap">
+  <h1>Rehearse the card side of a core banking cutover</h1>
+  <p class="lead">Every approval made in stand-in has to reach the new core, once.</p>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="#checklist">Checklist for the night</a></p>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>One weekend, three phases</h2>
+<ol class="tl">
+<li><span class="tl-bar">Legacy Core</span><b>Until the cut-off</b><p>Balances go into a file.</p></li>
+<li class="mid"><span class="tl-bar">Stand-in</span><b>The switch is alone</b><p>It approves, and queues.</p></li>
+<li class="new"><span class="tl-bar">New Flexcube Core</span><b>The queue is released</b><p>Every approval is booked.</p></li>
+</ol>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<div class="row" style="padding-top:0"><div>
+  <h2>It adds up, or you see where it doesn't</h2>
+  <p>Every transaction, account and ledger.</p>
+</div>
+<div class="scroller"><table class="ref led"><caption>One account after the queue was released, with made-up numbers</caption><tbody>
+<tr><th scope="row">In the balance file</th><td class="mono">1,500.00</td></tr>
+<tr><th scope="row">Withdrawal, stand-in</th><td class="mono">&minus;50.00</td></tr>
+<tr><th scope="row">Purchase, stand-in</th><td class="mono">&minus;72.50</td></tr>
+<tr><th scope="row">Withdrawal, reversed</th><td class="mono">0.00</td></tr>
+<tr><th scope="row"><b>Should be</b></th><td class="mono"><b>1,377.50</b></td></tr>
+<tr><th scope="row"><b>In the New Flexcube Core</b></th><td class="mono"><b>1,305.00</b></td></tr>
+<tr class="off"><th scope="row"><b>The purchase was booked twice</b></th><td class="mono"><b>&minus;72.50</b></td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>What goes wrong on the night</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref stack2"><thead><tr><th scope="col">On the night</th><th scope="col">In the rehearsal</th></tr></thead><tbody>
+<tr><td><b>The balance file is old</b></td><td class="q">Balances are compared first</td></tr>
+<tr><td><b>The queue floods the core</b></td><td class="q">You set the pace, against the clock</td></tr>
+<tr><td><b>An approval is booked twice</b></td><td class="q">Some are sent twice on purpose</td></tr>
+<tr><td><b>An old purchase is settled</b></td><td class="q">Earlier authorizations are in the mix</td></tr>
+<tr><td><b>A reversal has no original</b></td><td class="q">Some are reversed in stand-in</td></tr>
+<tr><td><b>The totals are off</b></td><td class="q">The odd transaction is named</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>Nine steps <span class="plan">Enterprise</span></h2>
+<ol class="steps cols" style="margin-top:30px">
+<li><b>Switch to stand-in</b></li>
+<li><b>Load the balance file</b></li>
+<li><b>Customers use their cards</b></li>
+<li><b>Connect the New Flexcube Core</b></li>
+<li><b>Send samples</b></li>
+<li><b>Release the queue</b></li>
+<li><b>Reconcile</b></li>
+<li><b>Go fully online</b></li>
+<li><b>Clear what is open</b></li>
+</ol>
+<p style="margin-top:14px"><a class="more" href="help.html#standin">How each step works</a></p>
+</div></section>
+<section class="sec sheet"><div class="wrap">
+<h2 id="checklist">A checklist for the night</h2>
+<p class="cta"><button type="button" class="keyb" id="listPrint" hidden>Print the checklist</button></p>
+<div class="two">
+<div><h3 class="big">The weeks before</h3><ul class="boxes"><li>Stand-in limits agreed</li><li>Accounts without a balance: decided</li><li>Balance file loaded and compared, twice</li><li>Queue released at full size on UAT, and timed</li></ul></div>
+<div><h3 class="big">At the cut-off</h3><ul class="boxes"><li>Last transaction noted, with its RRN</li><li>Balance file taken after it, not before</li><li>Stand-in tried at a real machine</li><li>Open authorizations counted</li></ul></div>
+<div><h3 class="big">Before the release</h3><ul class="boxes"><li>Switch signed on to the new core</li><li>A few balances equal to the file</li><li>Ten advices sent, and found in the books</li><li>Somebody named who may stop it</li></ul></div>
+<div><h3 class="big">The morning after</h3><ul class="boxes"><li>Booked and rejected add up to the queue</li><li>Nothing booked twice</li><li>Ledgers equal to the switch totals</li><li>A withdrawal, a purchase and a reversal online</li></ul></div>
+</div>
+</div></section>
+<section class="ink end"><div class="wrap">
+  <h2>Do it once before it counts</h2>
+  <p class="cta"><a class="keyb go" href="help.html#standin">How the rehearsal works</a><a class="keyb" href="mailto:sales@switchproof.online?subject=Core%20cutover%20rehearsal">Write to us</a></p>
+</div></section>
+</main>
+<script>
+(function () {
+  var button = document.getElementById('listPrint'), page = document.documentElement;
+  button.hidden = false;
+  button.addEventListener('click', function () { page.classList.add('one-sheet'); window.print(); });
+  window.addEventListener('afterprint', function () { page.classList.remove('one-sheet'); });
+})();
+</script>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
+</div></footer>
+<!-- /foot -->
+</body>
+</html>

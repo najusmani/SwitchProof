@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- head: written by tools/site/frame.mjs -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 8583 response codes: field 39 list and meanings</title>
+<meta name="description" content="Every ISO 8583 response code in plain words: what 05, 51, 54, 55, 61, 91 and 96 mean, what to check when you see one, and the 1993 action code for each.">
+<link rel="canonical" href="https://switchproof.online/iso-8583-response-codes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SwitchProof">
+<meta property="og:title" content="ISO 8583 response codes: field 39 list and meanings">
+<meta property="og:description" content="Every ISO 8583 response code in plain words: what 05, 51, 54, 55, 61, 91 and 96 mean, what to check when you see one, and the 1993 action code for each.">
+<meta property="og:url" content="https://switchproof.online/iso-8583-response-codes.html">
+<meta property="og:image" content="https://switchproof.online/card-codes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ISO 8583 response codes in plain words">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SwitchProof",
+     "item": "https://switchproof.online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Response codes",
+     "item": "https://switchproof.online/iso-8583-response-codes.html"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "ISO 8583 response codes in plain words",
+   "description": "Every ISO 8583 response code in plain words: what 05, 51, 54, 55, 61, 91 and 96 mean, what to check when you see one, and the 1993 action code for each.",
+   "url": "https://switchproof.online/iso-8583-response-codes.html",
+   "image": "https://switchproof.online/card-codes.png",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://switchproof.online/#org",
+    "@type": "Organization",
+    "name": "TrustRoute Technologies"
+   },
+   "publisher": {
+    "@id": "https://switchproof.online/#org",
+    "@type": "Organization",
+    "name": "TrustRoute Technologies"
+   },
+   "isPartOf": {
+    "@id": "https://switchproof.online/#site"
+   }
+  }
+ ]
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { var t = JSON.parse(localStorage.getItem('ss.theme')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=20261227011602">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"></noscript>
+<script src="site.js?v=20261227011602" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app.html*"}},{"not":{"href_matches":"/*.csv"}}]},"eagerness":"moderate"}]}</script>
+<!-- /head -->
+</head>
+<body>
+<!-- top: written by tools/site/frame.mjs -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="./" aria-label="SwitchProof, home page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="nav-b" popovertarget="site-menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>Menu</button>
+    <ul class="menu" id="site-menu" popover>
+    <li class="grp"><button type="button" class="grp-b" popovertarget="m-product">Product</button><span class="grp-h">Product</span>
+      <ul class="sub" id="m-product" popover>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="iso-8583-simulator.html">Simulator</a></li>
+        <li><a href="iso-8583-load-testing.html">Load testing</a></li>
+        <li><a href="flexcube-switch-testing.html">Oracle FLEXCUBE</a></li>
+        <li><a href="core-banking-cutover-testing.html">Core cutover</a></li>
+      </ul></li>
+    <li class="grp here"><button type="button" class="grp-b" popovertarget="m-tools">Free tools</button><span class="grp-h">Free tools</span>
+      <ul class="sub" id="m-tools" popover>
+        <li><a href="iso-8583-decoder.html">Message decoder</a></li>
+        <li><a href="iso-8583-response-codes.html" aria-current="page">Response codes</a></li>
+        <li><a href="iso-8583-fields.html">Fields and bitmaps</a></li>
+        <li><a href="atm-pos-test-cases.html">45 test cases</a></li>
+      </ul></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li class="only-narrow"><a href="app.html">Sign in</a></li>
+    </ul>
+  </nav>
+  <div class="top-end"><a class="signin" href="app.html">Sign in</a><a class="keyb go sm" href="app.html?create" data-start>Start free</a></div>
+</div></header>
+<nav class="trail" aria-label="Where this page is"><ol><li><a href="./">SwitchProof</a></li><li><span aria-current="page">Response codes</span></li></ol></nav>
+<!-- /top -->
+<main id="main">
+<section class="hero plain"><div class="wrap">
+  <h1>ISO 8583 response codes in plain words</h1>
+  <p class="lead">What field 39 says, and what to check.</p>
+</div></section>
+<section class="sec" style="padding-top:clamp(12px,2vw,22px)"><div class="wrap">
+<form class="find" role="search" data-table="codes"><input type="search" placeholder="51, stolen, limit" aria-label="Find a response code" autocomplete="off"><output aria-live="polite"></output></form>
+<!-- codes: written by tools/site/tables.mjs -->
+<table class="ref stack codes" id="codes">
+<thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">What to check</th><th scope="col">1993 action code</th></tr></thead>
+<tbody>
+<tr class="yes"><th scope="row" id="c00"><a href="#c00">00</a></th><td><b>Approved</b></td><td class="q">Nothing. It went through.</td><td class="mono" data-l="1993:">000</td></tr>
+<tr><th scope="row" id="c01"><a href="#c01">01</a></th><td><b>Call the card issuer</b></td><td class="q">The issuer wants a call first. On a test switch: a block or a flag on the card.</td><td class="mono" data-l="1993:">107</td></tr>
+<tr><th scope="row" id="c02"><a href="#c02">02</a></th><td><b>Call the card issuer, special condition</b></td><td class="q">Like 01, with a reason only the issuer knows.</td><td class="mono" data-l="1993:">108</td></tr>
+<tr><th scope="row" id="c03"><a href="#c03">03</a></th><td><b>Unknown merchant</b></td><td class="q">The merchant number in field 42 isn't set up at the acquirer or the switch.</td><td class="mono" data-l="1993:">109</td></tr>
+<tr><th scope="row" id="c04"><a href="#c04">04</a></th><td><b>Keep the card</b></td><td class="q">The issuer wants the card back, without saying why. Check the card's status.</td><td class="mono" data-l="1993:">200</td></tr>
+<tr><th scope="row" id="c05"><a href="#c05">05</a></th><td><b>Do not honour</b></td><td class="q">No reason given. The issuer's log has it: a limit, a block, a failed check.</td><td class="mono" data-l="1993:">100</td></tr>
+<tr><th scope="row" id="c06"><a href="#c06">06</a></th><td><b>Error</b></td><td class="q">Something failed that has no better code. Look for the RRN in the switch log.</td><td class="mono" data-l="1993:">909</td></tr>
+<tr><th scope="row" id="c07"><a href="#c07">07</a></th><td><b>Keep the card, special condition</b></td><td class="q">Usually a fraud flag on the card.</td><td class="mono" data-l="1993:">207</td></tr>
+<tr class="yes"><th scope="row" id="c08"><a href="#c08">08</a></th><td><b>Approved, check identity</b></td><td class="q">Approved, if the merchant checks who is paying.</td><td class="mono" data-l="1993:">001</td></tr>
+<tr><th scope="row" id="c09"><a href="#c09">09</a></th><td><b>Still working on it</b></td><td class="q">The same request is being processed. Often a repeat that came too early.</td><td class="mono" data-l="1993:">923</td></tr>
+<tr class="yes"><th scope="row" id="c10"><a href="#c10">10</a></th><td><b>Approved for part of the amount</b></td><td class="q">Field 4 of the answer has the approved amount. The rest is paid another way.</td><td class="mono" data-l="1993:">002</td></tr>
+<tr class="yes"><th scope="row" id="c11"><a href="#c11">11</a></th><td><b>Approved, VIP</b></td><td class="q">Treat it as approved.</td><td class="mono" data-l="1993:">003</td></tr>
+<tr><th scope="row" id="c12"><a href="#c12">12</a></th><td><b>Invalid transaction</b></td><td class="q">The switch doesn't know this mix of processing code, message type and account types.</td><td class="mono" data-l="1993:">902</td></tr>
+<tr><th scope="row" id="c13"><a href="#c13">13</a></th><td><b>Invalid amount</b></td><td class="q">Zero, too large, or not a number. Check field 4 and the currency's decimals.</td><td class="mono" data-l="1993:">110</td></tr>
+<tr><th scope="row" id="c14"><a href="#c14">14</a></th><td><b>No such card number</b></td><td class="q">The number fails its check digit, or no card was issued with it.</td><td class="mono" data-l="1993:">111</td></tr>
+<tr><th scope="row" id="c15"><a href="#c15">15</a></th><td><b>No such issuer</b></td><td class="q">The first digits of the card number (the BIN) aren't in the routing table.</td><td class="mono" data-l="1993:">908</td></tr>
+<tr class="yes"><th scope="row" id="c16"><a href="#c16">16</a></th><td><b>Approved, update track 3</b></td><td class="q">Treat it as approved. Hardly ever used.</td><td class="mono" data-l="1993:">004</td></tr>
+<tr><th scope="row" id="c17"><a href="#c17">17</a></th><td><b>Customer cancelled</b></td><td class="q">The customer pressed Cancel. Mostly seen in reversals.</td><td class="mono" data-l="1993:"><span class="q">none</span></td></tr>
+<tr><th scope="row" id="c18"><a href="#c18">18</a></th><td><b>Customer dispute</b></td><td class="q">The customer disputes the transaction.</td><td class="mono" data-l="1993:"><span class="q">none</span></td></tr>
+<tr><th scope="row" id="c19"><a href="#c19">19</a></th><td><b>Send it again</b></td><td class="q">A temporary problem. Send a new transaction, with a new trace number.</td><td class="mono" data-l="1993:">903</td></tr>
+<tr><th scope="row" id="c20"><a href="#c20">20</a></th><td><b>Invalid answer</b></td><td class="q">The switch got something back it couldn't use.</td><td class="mono" data-l="1993:"><span class="q">none</span></td></tr>
+<tr><th scope="row" id="c21"><a href="#c21">21</a></th><td><b>Nothing was done</b></td><td class="q">Often a reversal for a transaction that was never found.</td><td class="mono" data-l="1993:"><span class="q">none</span></td></tr>
+<tr><th scope="row" id="c22"><a href="#c22">22</a></th><td><b>Suspected malfunction</b></td><td class="q">A terminal or a link misbehaved. Mostly a reason inside reversals.</td><td class="mono" data-l="1993:"><span class="q">none</span></td></tr>
+<tr><th scope="row" id="c23"><a href="#c23">23</a></th><td><b>Fee not accepted</b></td><td class="q">The fee in fields 28 to 31 is above what the issuer allows.</td><td class="mono" data-l="1993:">113</td></tr>
+<tr><th scope="row" id="c24"><a href="#c24">24</a></th><td><b>File updates not supported</b></td><td class="q">The receiver doesn't take file updates.</td><td class="mono" data-l="1993:">301</td></tr>
+<tr><th scope="row" id="c25"><a href="#c25">25</a></th><td><b>Record not found</b></td><td class="q">The original wasn't found. Compare fields 37, 11 and 90 with it.</td><td class="mono" data-l="1993:">302, 914</td></tr>
+<tr><th scope="row" id="c26"><a href="#c26">26</a></th><td><b>Duplicate record, old one replaced</b></td><td class="q">Only in file updates.</td><td class="mono" data-l="1993:">303</td></tr>
+<tr><th scope="row" id="c27"><a href="#c27">27</a></th><td><b>Field error in a file update</b></td><td class="q">Only in file updates.</td><td class="mono" data-l="1993:">304</td></tr>
+<tr><th scope="row" id="c28"><a href="#c28">28</a></th><td><b>File is locked</b></td><td class="q">Only in file updates. Try again later.</td><td class="mono" data-l="1993:">305</td></tr>
+<tr><th scope="row" id="c29"><a href="#c29">29</a></th><td><b>File update failed</b></td><td class="q">Only in file updates.</td><td class="mono" data-l="1993:">306</td></tr>
+<tr><th scope="row" id="c30"><a href="#c30">30</a></th><td><b>Format error</b></td><td class="q">A field is missing, too long, or in the wrong format. Field 44 may name it.</td><td class="mono" data-l="1993:">904</td></tr>
+<tr><th scope="row" id="c31"><a href="#c31">31</a></th><td><b>Bank not supported by the switch</b></td><td class="q">The acquirer or issuer isn't set up at the switch.</td><td class="mono" data-l="1993:">905</td></tr>
+<tr><th scope="row" id="c32"><a href="#c32">32</a></th><td><b>Completed in part</b></td><td class="q">Mostly inside reversals: only part of the cash came out.</td><td class="mono" data-l="1993:"><span class="q">none</span></td></tr>
+<tr><th scope="row" id="c33"><a href="#c33">33</a></th><td><b>Expired card, keep it</b></td><td class="q">The expiry date has passed, and the issuer wants the card back.</td><td class="mono" data-l="1993:">201</td></tr>
+<tr><th scope="row" id="c34"><a href="#c34">34</a></th><td><b>Suspected fraud, keep the card</b></td><td class="q">The issuer's fraud rules fired.</td><td class="mono" data-l="1993:">202</td></tr>
+<tr><th scope="row" id="c35"><a href="#c35">35</a></th><td><b>Call the acquirer, keep the card</b></td><td class="q">The merchant should ring its bank.</td><td class="mono" data-l="1993:">203</td></tr>
+<tr><th scope="row" id="c36"><a href="#c36">36</a></th><td><b>Restricted card, keep it</b></td><td class="q">The card may not be used here.</td><td class="mono" data-l="1993:">204</td></tr>
+<tr><th scope="row" id="c37"><a href="#c37">37</a></th><td><b>Call the acquirer's security, keep the card</b></td><td class="q">A security case at the acquirer.</td><td class="mono" data-l="1993:">205</td></tr>
+<tr><th scope="row" id="c38"><a href="#c38">38</a></th><td><b>Too many wrong PINs, keep the card</b></td><td class="q">The PIN try counter ran out. Reset it on the test card.</td><td class="mono" data-l="1993:">206</td></tr>
+<tr><th scope="row" id="c39"><a href="#c39">39</a></th><td><b>No credit account</b></td><td class="q">Field 3 asks for a credit account, and the card has none.</td><td class="mono" data-l="1993:">114</td></tr>
+<tr><th scope="row" id="c40"><a href="#c40">40</a></th><td><b>Function not supported</b></td><td class="q">The issuer doesn't offer this transaction.</td><td class="mono" data-l="1993:">115</td></tr>
+<tr><th scope="row" id="c41"><a href="#c41">41</a></th><td><b>Lost card, keep it</b></td><td class="q">Reported lost.</td><td class="mono" data-l="1993:">208</td></tr>
+<tr><th scope="row" id="c42"><a href="#c42">42</a></th><td><b>No universal account</b></td><td class="q">Field 3 asks for an account type the card doesn't have.</td><td class="mono" data-l="1993:">114</td></tr>
+<tr><th scope="row" id="c43"><a href="#c43">43</a></th><td><b>Stolen card, keep it</b></td><td class="q">Reported stolen.</td><td class="mono" data-l="1993:">209</td></tr>
+<tr><th scope="row" id="c44"><a href="#c44">44</a></th><td><b>No investment account</b></td><td class="q">Field 3 asks for an account type the card doesn't have.</td><td class="mono" data-l="1993:">114</td></tr>
+<tr><th scope="row" id="c51"><a href="#c51">51</a></th><td><b>Not enough money</b></td><td class="q">The available balance is too low. Holds and minimum balances count, not only the ledger balance.</td><td class="mono" data-l="1993:">116</td></tr>
+<tr><th scope="row" id="c52"><a href="#c52">52</a></th><td><b>No checking account</b></td><td class="q">Field 3 asks for a checking account (20), and the card has none.</td><td class="mono" data-l="1993:">114</td></tr>
+<tr><th scope="row" id="c53"><a href="#c53">53</a></th><td><b>No savings account</b></td><td class="q">Field 3 asks for a savings account (10), and the card has none.</td><td class="mono" data-l="1993:">114</td></tr>
+<tr><th scope="row" id="c54"><a href="#c54">54</a></th><td><b>Expired card</b></td><td class="q">The expiry date has passed, or differs from the issuer's record.</td><td class="mono" data-l="1993:">101</td></tr>
+<tr><th scope="row" id="c55"><a href="#c55">55</a></th><td><b>Wrong PIN</b></td><td class="q">When every card gets it, suspect the PIN key or the PIN block format.</td><td class="mono" data-l="1993:">117</td></tr>
+<tr><th scope="row" id="c56"><a href="#c56">56</a></th><td><b>No card record</b></td><td class="q">The issuer knows the BIN, but not this card.</td><td class="mono" data-l="1993:">118</td></tr>
+<tr><th scope="row" id="c57"><a href="#c57">57</a></th><td><b>Not allowed for this card</b></td><td class="q">The card product doesn't allow this transaction: cash, internet, foreign use.</td><td class="mono" data-l="1993:">119</td></tr>
+<tr><th scope="row" id="c58"><a href="#c58">58</a></th><td><b>Not allowed at this terminal</b></td><td class="q">The terminal or merchant type isn't allowed to do this. Check fields 18, 41 and 42.</td><td class="mono" data-l="1993:">120</td></tr>
+<tr><th scope="row" id="c59"><a href="#c59">59</a></th><td><b>Suspected fraud</b></td><td class="q">The issuer's fraud rules fired.</td><td class="mono" data-l="1993:">102, 129</td></tr>
+<tr><th scope="row" id="c60"><a href="#c60">60</a></th><td><b>Call the acquirer</b></td><td class="q">The merchant should ring its bank.</td><td class="mono" data-l="1993:">103</td></tr>
+<tr><th scope="row" id="c61"><a href="#c61">61</a></th><td><b>Over the withdrawal limit</b></td><td class="q">Over the daily or per-transaction limit. The balance may be fine.</td><td class="mono" data-l="1993:">121</td></tr>
+<tr><th scope="row" id="c62"><a href="#c62">62</a></th><td><b>Restricted card</b></td><td class="q">Blocked by region, by channel or by the issuer.</td><td class="mono" data-l="1993:">104</td></tr>
+<tr><th scope="row" id="c63"><a href="#c63">63</a></th><td><b>Security violation</b></td><td class="q">A MAC, key or message security check failed.</td><td class="mono" data-l="1993:">122</td></tr>
+<tr><th scope="row" id="c64"><a href="#c64">64</a></th><td><b>Wrong original amount</b></td><td class="q">The amount in a completion or reversal doesn't fit the original's.</td><td class="mono" data-l="1993:"><span class="q">none</span></td></tr>
+<tr><th scope="row" id="c65"><a href="#c65">65</a></th><td><b>Too many withdrawals</b></td><td class="q">The number allowed per day or period is used up.</td><td class="mono" data-l="1993:">123</td></tr>
+<tr><th scope="row" id="c66"><a href="#c66">66</a></th><td><b>Call the acquirer's security</b></td><td class="q">A security case at the acquirer.</td><td class="mono" data-l="1993:">105</td></tr>
+<tr><th scope="row" id="c67"><a href="#c67">67</a></th><td><b>Keep the card (cash machine)</b></td><td class="q">The machine must hold on to the card.</td><td class="mono" data-l="1993:"><span class="q">none</span></td></tr>
+<tr><th scope="row" id="c68"><a href="#c68">68</a></th><td><b>The answer came too late</b></td><td class="q">The transaction may still have been posted. Make sure a reversal went out.</td><td class="mono" data-l="1993:">911</td></tr>
+<tr><th scope="row" id="c75"><a href="#c75">75</a></th><td><b>Too many wrong PINs</b></td><td class="q">The PIN try counter ran out. Reset it on the test card.</td><td class="mono" data-l="1993:">106</td></tr>
+<tr><th scope="row" id="c90"><a href="#c90">90</a></th><td><b>End of day in progress</b></td><td class="q">The switch is closing its business day. Try again in a few minutes.</td><td class="mono" data-l="1993:">906</td></tr>
+<tr><th scope="row" id="c91"><a href="#c91">91</a></th><td><b>Issuer or switch not available</b></td><td class="q">The next system is down, signed off or too slow. Check the link and the sign-on.</td><td class="mono" data-l="1993:">907, 910, 912</td></tr>
+<tr><th scope="row" id="c92"><a href="#c92">92</a></th><td><b>No route</b></td><td class="q">Nothing in the routing table fits this card or institution.</td><td class="mono" data-l="1993:">908</td></tr>
+<tr><th scope="row" id="c93"><a href="#c93">93</a></th><td><b>Against the law</b></td><td class="q">The transaction isn't legal. Often used for sanctions and gambling rules.</td><td class="mono" data-l="1993:">124</td></tr>
+<tr><th scope="row" id="c94"><a href="#c94">94</a></th><td><b>Duplicate</b></td><td class="q">These numbers were seen before. Check that each trace number is used once.</td><td class="mono" data-l="1993:">913</td></tr>
+<tr><th scope="row" id="c95"><a href="#c95">95</a></th><td><b>Totals don't match</b></td><td class="q">Only in end-of-day reconciliation.</td><td class="mono" data-l="1993:">501, 915</td></tr>
+<tr><th scope="row" id="c96"><a href="#c96">96</a></th><td><b>System malfunction</b></td><td class="q">The switch or the host failed inside. Look for the RRN in both logs.</td><td class="mono" data-l="1993:">909</td></tr>
+</tbody></table>
+<!-- /codes -->
+<p class="fine" style="margin-top:20px">Codes with letters, such as 1A or N7, belong to a card scheme.</p>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2 id="1993">Three digits since 1993</h2>
+<div class="scroller" style="margin-top:26px"><table class="ref"><thead><tr><th scope="col">Starts with</th><th scope="col">Means</th><th scope="col">For example</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>Approved</td><td class="q">000 approved, 002 for part of the amount</td></tr>
+<tr><th scope="row">1</th><td>Declined, the customer keeps the card</td><td class="q">116 not enough money, 117 wrong PIN</td></tr>
+<tr><th scope="row">2</th><td>Declined, the machine keeps the card</td><td class="q">208 lost card, 209 stolen card</td></tr>
+<tr><th scope="row">3</th><td>About a file update</td><td class="q">300 done</td></tr>
+<tr><th scope="row">4</th><td>About a reversal</td><td class="q">400 accepted</td></tr>
+<tr><th scope="row">5</th><td>About reconciliation</td><td class="q">500 totals match</td></tr>
+<tr><th scope="row">8</th><td>About the network</td><td class="q">800 sign-on or echo accepted</td></tr>
+<tr><th scope="row">9</th><td>Not processed, or only noted</td><td class="q">904 format error, 911 issuer too late</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="ink end"><div class="wrap">
+  <h2>Expected 51, got 61?</h2>
+  <p class="cta"><a class="keyb go" href="app.html?create" data-start>Start free</a><a class="keyb" href="atm-pos-test-cases.html">45 test cases</a></p>
+</div></section>
+</main>
+<!-- foot: written by tools/site/frame.mjs -->
+<footer class="foot"><div class="foot-in">
+  <div class="foot-me"><a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M6 15.5l3.5-6 3 4.5 2.2-3.2L18 15.5"/></svg><span>SwitchProof</span></a>
+    <p>By TrustRoute Technologies, Burnaby, British Columbia, Canada</p>
+    <p><a href="mailto:support@switchproof.online">support@switchproof.online</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="iso-8583-simulator.html">ISO 8583 simulator</a></li><li><a href="iso-8583-load-testing.html">Load testing</a></li><li><a href="flexcube-switch-testing.html">FLEXCUBE switch testing</a></li><li><a href="core-banking-cutover-testing.html">Core cutover rehearsal</a></li><li><a href="pricing.html">Pricing</a></li></ul></nav>
+  <nav aria-label="Free tools"><h2>Free tools</h2><ul><li><a href="iso-8583-decoder.html">ISO 8583 message decoder</a></li><li><a href="iso-8583-response-codes.html">Response codes</a></li><li><a href="iso-8583-fields.html">Fields, message types, bitmaps</a></li><li><a href="atm-pos-test-cases.html">ATM and POS test cases</a></li></ul></nav>
+  <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="help.html">Help and guide</a></li><li><a href="formats.html">Message formats</a></li><li><a href="help.html#cli">Command line</a></li><li><a href="help.html#trouble">Troubleshooting</a></li></ul></nav>
+  <nav aria-label="Company"><h2>Company</h2><ul><li><a href="https://trustroutetechnologies.com" rel="noopener">TrustRoute Technologies</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refunds.html">Refunds</a></li></ul></nav>
+  <p class="foot-tm">Oracle and FLEXCUBE are trademarks of Oracle Corporation. Temenos and Finacle are trademarks of their owners. SwitchProof and TrustRoute Technologies are not affiliated with them.</p>
+</div></footer>
+<!-- /foot -->
+<script src="find.js?v=20261227011602" defer></script>
+</body>
+</html>

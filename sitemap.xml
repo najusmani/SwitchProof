@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://switchproof.online/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://switchproof.online/features.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://switchproof.online/formats.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://switchproof.online/help.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://switchproof.online/pricing.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://switchproof.online/privacy.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://switchproof.online/refunds.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://switchproof.online/terms.html</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://switchproof.online/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/atm-pos-test-cases.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/core-banking-cutover-testing.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/features.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/flexcube-switch-testing.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/formats.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/help.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/iso-8583-decoder.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/iso-8583-fields.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/iso-8583-load-testing.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/iso-8583-response-codes.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/iso-8583-simulator.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/pricing.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/privacy.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/refunds.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://switchproof.online/terms.html</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
